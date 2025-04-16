@@ -11,4 +11,4 @@ WORKDIR /src/tests/build
 
 RUN cmake .. && make
 
-CMD ["./runTests"]
+CMD ["./runTests"] 
