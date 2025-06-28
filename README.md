@@ -32,19 +32,12 @@ To simplify deployment and development, the system supports Docker Compose with 
 - react-app: Frontend UI built with React.
 
 ### Setup
-1. Clone the repository and navigate into it:
-
-```bash
-git clone https://github.com/liany2/Advanced-Programming---Gmail-Repository
-cd Advanced-Programming---Gmail-Repository
-```
-
-2. Build and start all services with Docker Compose:
+1. Build and start all services with Docker Compose:
 
 ```bash
 docker compose up --build
 ```
-3. Open the client in your browser:
+2. Open the client in your browser:
 Navigate to `http://localhost:3000` to access the client application.
 
 
@@ -180,7 +173,7 @@ You can also use advanced-search by clicking the filtering button.
 ### More Features
 
 #### Left Menu:
-![image](https://github.com/user-attachments/assets/fda393ad-5ecd-4291-93ba-32762402ea6b)
+![image](https://github.com/user-attachments/assets/2a8ee472-f5fa-4900-a68f-f9a63643a0e4)
 
 Includes all the folders and labels so that the user will be able to see all the relevant mails in there.
 
