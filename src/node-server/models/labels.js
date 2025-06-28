@@ -1,3 +1,4 @@
+const mailModel = require('./mails');
 let labelCounter = 0
 const labels = []
 
@@ -26,6 +27,25 @@ const deleteLabel = (id) => {
     labels.splice(index, 1)
     return true
 }
+const addLabelToMail = (mailId, labelId) => {
+  const mail = mailModel.getMailById(mailId);
+  if (!mail) {
+    return null;
+  }
+  if (!mail.labels) mail.labels = [];
+  if (!mail.labels.includes(labelId)) {
+    mail.labels.push(labelId);
+  }
+  return mail;
+};
 
 
-module.exports = {getAllLabelsForUser, createLabel, getLabelById, updateLabel, deleteLabel}
+const removeLabelFromMail = (mailId, labelId) => {
+  const mail = mailModel.getMailById(mailId);
+  if (!mail) return null;
+  mail.labels = mail.labels.filter(id => id !== labelId);
+  return mail;
+};
+
+
+module.exports = {getAllLabelsForUser, createLabel, getLabelById, updateLabel, deleteLabel, addLabelToMail, removeLabelFromMail}
