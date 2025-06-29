@@ -3,4 +3,8 @@
     <string name="next">Next</string>
     <string name="createAccount">Create account</string>
     <string name="enterYourEmail">Enter your email</string>
+    <string name="signIn">Sign in</string>
+    <string name="signInMsg">with your MeMail account</string>
+    <string name="meMailLogo">MeMail logo</string>
 </resources>
+
