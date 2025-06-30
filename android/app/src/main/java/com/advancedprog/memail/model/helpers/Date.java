@@ -11,6 +11,12 @@ public class Date {
         this.year = year;
     }
 
+    public Date(Date date) {
+        this.day = date.getDay();
+        this.month = date.getMonth();
+        this.year = date.getYear();
+    }
+
     public int getDay() {
         return day;
     }
