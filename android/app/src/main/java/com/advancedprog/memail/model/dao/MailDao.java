@@ -32,7 +32,7 @@ public interface MailDao {
     @Query("SELECT * FROM Mail WHERE sender = :userId ORDER BY time DESC")
     LiveData<List<Mail>> getSentForUser(int userId);
 
-    @Query("SELECT * FROM Mail WHERE ',' || labels || ',' LIKE '%,' || :labelId || ',%' ORDER BY time DESC")
+    @Query("SELECT * FROM Mail WHERE label = :labelId")
     LiveData<List<Mail>> getAllMailsForLabel(int labelId);
 
     @Insert
