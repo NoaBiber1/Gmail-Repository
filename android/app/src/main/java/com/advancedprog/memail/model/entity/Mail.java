@@ -5,9 +5,8 @@ import androidx.room.PrimaryKey;
 import java.util.Date;
 
 
-@Entity
+@Entity(primaryKeys = {"id", "label"})
 public class Mail {
-    @PrimaryKey
     private final int id;
 
     private final int sender;
@@ -28,10 +27,10 @@ public class Mail {
 
     private boolean isSpam;
 
-    private String labels;  //labels separated by ',' like: "1, 2, 3"
+    private final int label;
 
     public Mail(int id, int sender, int receiver, String title, String content, Date time,
-                String folder, boolean isRead, boolean isFavorite, boolean isSpam, String labels){
+                String folder, boolean isRead, boolean isFavorite, boolean isSpam, int label){
         this.id = id;
         this.sender = sender;
         this.receiver = receiver;
@@ -42,7 +41,7 @@ public class Mail {
         this.isRead = isRead;
         this.isFavorite = isFavorite;
         this.isSpam = isSpam;
-        this.labels = labels;
+        this.label = label;
     }
 
     public int getId() {
@@ -85,7 +84,7 @@ public class Mail {
         return isSpam;
     }
 
-    public String getLabels() {
-        return labels;
+    public int getLabel() {
+        return label;
     }
 }
