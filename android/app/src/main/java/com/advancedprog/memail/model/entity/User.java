@@ -13,10 +13,13 @@ public class User {
     private final int id;
     private final String name;
     private final String gender;
-    private final Date birthday;
+    private final int birthDay;
+    private final int birthMonth;
+    private final int birthYear;
     private final String username;
     private final String password;
-    private final Image avatar;
+    //file's path
+    private final String avatar;
 
     public User(
             int id,
@@ -25,12 +28,14 @@ public class User {
             Date birthday,
             String username,
             String password,
-            Image avatar
+            String avatar
     ) {
         this.id = id;
         this.name = name;
         this.gender = gender;
-        this.birthday = new Date(birthday);
+        this.birthDay = birthday.getDay();
+        this.birthMonth = birthday.getMonth();
+        this.birthYear = birthday.getYear();
         this.username = username;
         this.password = password;
         this.avatar = avatar;
@@ -48,8 +53,16 @@ public class User {
         return gender;
     }
 
-    public Date getBirthday() {
-        return birthday;
+    public int getBirthDay() {
+        return birthDay;
+    }
+
+    public int getBirthMonth() {
+        return birthMonth;
+    }
+
+    public int getBirthYear() {
+        return birthYear;
     }
 
     public String getUsername() {
@@ -60,7 +73,7 @@ public class User {
         return password;
     }
 
-    public Image getAvatar() {
+    public String getAvatar() {
         return avatar;
     }
 }
