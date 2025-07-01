@@ -1,6 +1,5 @@
 package com.advancedprog.memail.model.dao;
 
-import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
@@ -15,25 +14,25 @@ import java.util.List;
 public interface MailDao {
 
     @Query("SELECT * FROM Mail WHERE sender = :userId OR receiver = :userId ORDER BY time DESC")
-    LiveData<List<Mail>> getMailsForUser(int userId);
+    List<Mail> getMailsForUser(int userId);
 
     @Query("SELECT * FROM Mail WHERE  id = :id")
     Mail getMailByID(int id);
 
     @Query("SELECT * FROM Mail WHERE isSpam = true AND (sender = :userId OR receiver = :userId) ORDER BY time DESC")
-    LiveData<List<Mail>> getSpamMailsForUser(int userId);
+    List<Mail> getSpamMailsForUser(int userId);
 
     @Query("SELECT * FROM Mail WHERE isFavorite = true AND (sender = :userId OR receiver = :userId) ORDER BY time DESC")
-    LiveData<List<Mail>> getFavoriteMailsForUser(int userId);
+    List<Mail> getFavoriteMailsForUser(int userId);
 
     @Query("SELECT * FROM Mail WHERE receiver = :userId ORDER BY time DESC")
-    LiveData<List<Mail>> getInboxForUser(int userId);
+    List<Mail> getInboxForUser(int userId);
 
     @Query("SELECT * FROM Mail WHERE sender = :userId ORDER BY time DESC")
-    LiveData<List<Mail>> getSentForUser(int userId);
+    List<Mail> getSentForUser(int userId);
 
     @Query("SELECT * FROM Mail WHERE label = :labelId")
-    LiveData<List<Mail>> getAllMailsForLabel(int labelId);
+    List<Mail> getAllMailsForLabel(int labelId);
 
     @Insert
     void insert(Mail... mails);
