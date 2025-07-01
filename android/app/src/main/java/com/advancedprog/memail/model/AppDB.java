@@ -14,19 +14,19 @@ import com.advancedprog.memail.model.entity.Draft;
 import com.advancedprog.memail.model.entity.Label;
 import com.advancedprog.memail.model.entity.Mail;
 import com.advancedprog.memail.model.entity.User;
-
-@Database(entities = {User.class, Mail.class, Label.class, Draft.class}, version = 1)
+//TODO: import Token class
+@Database(entities = {User.class, Mail.class, Label.class, Draft.class, Token.class}, version = 1)
 public abstract class AppDB extends RoomDatabase {
     private static AppDB INSTANCE;
 
     //Dao getters
     public abstract UserDao userDao();
-
     public abstract MailDao mailDao();
-
     public abstract LabelDao labelDao();
-
     public abstract DraftDao draftDao();
+    //TODO: import TokenDao class
+    public abstract TokenDao tokenDao();
+
 
     //returns the single AppDB object if it exists, otherwise creates it.
     public static AppDB getInstance() {
