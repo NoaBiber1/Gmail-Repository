@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">MeMail</string>
+    <!-- Basic server url address -->
+    <string name="BaseUrl">http://10.0.2.2:9090/api</string>
 </resources>
