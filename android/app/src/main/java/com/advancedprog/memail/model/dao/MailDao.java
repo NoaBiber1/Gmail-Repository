@@ -34,8 +34,14 @@ public interface MailDao {
     @Query("SELECT * FROM Mail WHERE label = :labelId")
     List<Mail> getAllMailsForLabel(int labelId);
 
+    @Query("DELETE FROM Mail")
+    void clear();
+
     @Insert
     void insert(Mail... mails);
+
+    @Insert
+    void insert(List<Mail> mails);
 
     @Update
     void update(Mail... mails);

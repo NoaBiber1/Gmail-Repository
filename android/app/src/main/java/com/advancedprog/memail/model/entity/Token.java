@@ -6,8 +6,8 @@ import androidx.room.PrimaryKey;
 @Entity
 public class Token {
     @PrimaryKey(autoGenerate = true)
-    private final int id;
-    //actual bearer token
+    private int id;
+    //"Bearer + actual bearer token (this is the server's token requests template)
     private final String accessToken;
     //token owner id
     private final int ownerId;
@@ -40,5 +40,10 @@ public class Token {
     //determines if the token expired (1 hour has passed since its creation)
     public boolean isExpired() {
         return System.currentTimeMillis() >= expiresAt;
+    }
+
+    //used as the string we pass int the header for authentication
+    public String authHeader() {
+        return "Bearer " + accessToken;
     }
 }

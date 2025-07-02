@@ -46,8 +46,8 @@ public class TokenAPI {
         });
     }
 
-    public void logout(String accessToken) {
-        Call<Void> call = webServiceAPI.logout("Bearer " + accessToken);
+    public void logout(String accessTokenBearer) {
+        Call<Void> call = webServiceAPI.logout(accessTokenBearer);
         call.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> response) {
@@ -56,7 +56,7 @@ public class TokenAPI {
                     //clears expired tokens
                     tokenDao.deleteExpiredTokens(System.currentTimeMillis());
                     //finds the logging out user's token object and deletes his tokens
-                    token = tokenDao.getTokenByTokenStr(accessToken);
+                    token = tokenDao.getTokenByTokenStr(accessTokenBearer);
                     //user has a token scenario
                     if (token != null) {
                         tokenDao.clearUserTokens(token.getOwnerId());
