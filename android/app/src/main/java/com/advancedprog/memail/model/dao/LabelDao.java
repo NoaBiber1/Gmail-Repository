@@ -14,10 +14,10 @@ import java.util.List;
 @Dao
 public interface LabelDao {
     @Query("SELECT * FROM Label WHERE userId = :userId")
-    List<Label> getAllLabelsForUser(int userId);
+    List<Label> getAllLabels(int userId);
 
     @Query("SELECT * FROM Label WHERE  id = :id")
-    Mail getLabelByID(int id);
+    Label getLabelByID(int id);
 
     @Insert
     void insert(Label... labels);
@@ -33,4 +33,12 @@ public interface LabelDao {
 
     @Query("DELETE FROM Label WHERE id = :id")
     void deleteLabelById(int id);
+
+    //Delete all labels from the Room
+    @Query("DELETE FROM Label")
+    void deleteAll();
+
+    //Add all labels to the Room
+    @Insert
+    void insertList(List<Label> labels);
 }
