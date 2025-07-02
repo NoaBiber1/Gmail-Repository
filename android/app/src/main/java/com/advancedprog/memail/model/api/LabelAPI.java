@@ -23,6 +23,18 @@ public class LabelAPI {
     }
 
     public void get() {
-        Call<List<Label>> call = webServiceAPI.getPosts();
+        Call<List<Label>> call = webServiceAPI.getLabels();
+        call.enqueue(new Callback<List<Label>>(){
+            @Override
+            public void onResponse(Call<List<Label>> call, Response<List<Label>> response){
+                new Thread(() -> {
+                    dao.clear();
+                    dao.insertList(response.body());
+                    labelListData.labelValue(dao.get);
+                }).start();
+            }
+            @Override
+            public void onFailure(Call<List<Label>> call, Throwable t){}
+        });
     }
 }
