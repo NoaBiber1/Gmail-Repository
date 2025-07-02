@@ -1,7 +1,7 @@
 package com.advancedprog.memail.model.entity;
 
 import androidx.room.Entity;
-import androidx.room.PrimaryKey;
+
 import java.util.Date;
 
 
@@ -29,8 +29,11 @@ public class Mail {
 
     private final int label;
 
+    private Integer draftId;
+
     public Mail(int id, int sender, int receiver, String title, String content, Date time,
-                String folder, boolean isRead, boolean isFavorite, boolean isSpam, int label){
+                String folder, boolean isRead, boolean isFavorite, boolean isSpam, int label,
+                Integer draftId) {
         this.id = id;
         this.sender = sender;
         this.receiver = receiver;
@@ -42,6 +45,7 @@ public class Mail {
         this.isFavorite = isFavorite;
         this.isSpam = isSpam;
         this.label = label;
+        this.draftId = draftId;
     }
 
     public int getId() {
@@ -86,5 +90,9 @@ public class Mail {
 
     public int getLabel() {
         return label;
+    }
+
+    public Integer getDraftId() {
+        return draftId;
     }
 }

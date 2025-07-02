@@ -1,0 +1,103 @@
+package com.advancedprog.memail.model.route;
+
+import com.advancedprog.memail.model.entity.EnhancedMail;
+import com.advancedprog.memail.model.entity.Mail;
+
+import java.util.List;
+
+import retrofit2.Call;
+import retrofit2.http.Body;
+import retrofit2.http.DELETE;
+import retrofit2.http.GET;
+import retrofit2.http.Header;
+import retrofit2.http.PATCH;
+import retrofit2.http.POST;
+import retrofit2.http.Path;
+import retrofit2.http.Query;
+
+public interface MailRoute {
+
+    //sends a mail
+    @POST("mails/")
+    Call<Mail> sendMail(@Header("Authorization") String bearerToken, @Body Mail mail);
+
+    //gets last 50 mails of the user
+    @GET("mails/")
+    Call<List<Mail>> getAllMails(
+            @Header("Authorization") String bearerToken,
+            @Query("folder") String folder,
+            @Query("isSpam") Boolean isSpam,
+            @Query("isFavorite") Boolean isFavorite,
+            @Query("sender") Integer senderId,
+            @Query("labelId") Integer labelId
+    );
+
+    //advanced search
+    @GET("mails/advanced")
+    Call<List<Mail>> getAdvancedMails(
+            @Header("Authorization") String bearerToken,
+            @Query("folder") String folder,
+            @Query("isSpam") Boolean isSpam,
+            @Query("isFavorite") Boolean isFavorite,
+            @Query("sender") Integer senderId,
+            @Query("receiver") Integer receiverId,
+            @Query("subject") String subject,
+            @Query("includes") String includes,
+            @Query("excludes") String excludes
+    );
+
+    //get 50 mails which belongs to the label
+    @GET("mails/label/{labelId}")
+    Call<List<Mail>> getMailsForLabel(
+            @Header("Authorization") String bearerToken,
+            @Path("labelId") int labelId,
+            @Query("folder") String folder,
+            @Query("isSpam") Boolean isSpam,
+            @Query("isFavorite") Boolean isFavorite,
+            @Query("sender") Integer senderId,
+            @Query("receiver") Integer receiverId
+    );
+
+    //returns an enhanced mail (mail with sender and receiver info) for the given mail id
+    @GET("mails/{id}")
+    Call<EnhancedMail> getMailById(@Header("Authorization") String bearerToken, @Path("id") int id);
+
+    //updates a mail's title and content
+    @PATCH("mails/{id}")
+    Call<Void> updateMail(
+            @Header("Authorization") String bearerToken,
+            @Path("id") int id,
+            @Body Mail mail
+    );
+
+    //deletes the mail with the given id
+    @DELETE("mails/{id}")
+    Call<Void> deleteMail(@Header("Authorization") String bearerToken, @Path("id") int id);
+
+    //return mails which contain the given query in their title/content/sender name/receiver name
+    @GET("mails/search/{query}")
+    Call<List<Mail>> searchMails(
+            @Header("Authorization") String bearerToken,
+            @Path("query") String query,
+            @Query("labelId") Integer labelId
+    );
+
+    @PATCH("mails/{id}/isRead")
+    Call<Mail> setReadStatus(
+            @Header("Authorization") String bearerToken,
+            @Path("id") int id,
+            @Body Mail mail
+    );
+
+    @POST("mails/{id}/spam")
+    Call<Void> markAsSpam(@Header("Authorization") String bearerToken, @Path("id") int id);
+
+    @POST("mails/{id}/unspam")
+    Call<Void> unmarkAsSpam(@Header("Authorization") String bearerToken, @Path("id") int id);
+
+    @POST("mails/{id}/favorite")
+    Call<Void> markAsFavorite(@Header("Authorization") String bearerToken, @Path("id") int id);
+
+    @POST("mails/{id}/unfavorite")
+    Call<Void> unmarkAsFavorite(@Header("Authorization") String bearerToken, @Path("id") int id);
+}
