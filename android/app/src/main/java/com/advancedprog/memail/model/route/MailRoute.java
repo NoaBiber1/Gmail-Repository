@@ -50,7 +50,7 @@ public interface MailRoute {
     @GET("mails/label/{labelId}")
     Call<List<Mail>> getMailsForLabel(
             @Header("Authorization") String bearerToken,
-            @Path("labelId") int labelId,
+            @Path("labelId") Integer labelId,
             @Query("folder") String folder,
             @Query("isSpam") Boolean isSpam,
             @Query("isFavorite") Boolean isFavorite,

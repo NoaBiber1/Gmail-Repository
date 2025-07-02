@@ -7,11 +7,11 @@ import java.util.Date;
 
 @Entity(primaryKeys = {"id", "label"})
 public class Mail {
-    private final int id;
+    private final Integer id;
 
-    private final int sender;
+    private final Integer sender;
 
-    private final int receiver;
+    private final Integer receiver;
 
     private String title;
 
@@ -21,13 +21,13 @@ public class Mail {
 
     private String folder;
 
-    private boolean isRead;
+    private Boolean isRead;
 
-    private boolean isFavorite;
+    private Boolean isFavorite;
 
-    private boolean isSpam;
+    private Boolean isSpam;
 
-    private final int label;
+    private final Integer label;
 
     private Integer draftId;
 
@@ -48,15 +48,15 @@ public class Mail {
         this.draftId = draftId;
     }
 
-    public int getId() {
+    public Integer getId() {
         return id;
     }
 
-    public int getSender() {
+    public Integer getSender() {
         return sender;
     }
 
-    public int getReceiver() {
+    public Integer getReceiver() {
         return receiver;
     }
 
@@ -76,19 +76,31 @@ public class Mail {
         return folder;
     }
 
-    public boolean getIsRead() {
+    public Boolean getIsRead() {
         return isRead;
     }
 
-    public boolean getIsFavorite() {
+    public void setIsRead(boolean isRead) {
+        this.isRead = isRead;
+    }
+
+    public Boolean getIsFavorite() {
         return isFavorite;
     }
 
-    public boolean getIsSpam() {
+    public void setIsFavorite(boolean isFavorite) {
+        this.isFavorite = isFavorite;
+    }
+
+    public Boolean getIsSpam() {
         return isSpam;
     }
 
-    public int getLabel() {
+    public void setIsSpam(boolean isSpam) {
+        this.isSpam = isSpam;
+    }
+
+    public Integer getLabel() {
         return label;
     }
 
