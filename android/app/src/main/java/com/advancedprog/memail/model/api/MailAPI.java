@@ -122,12 +122,7 @@ public class MailAPI {
                     System.out.println(response.message());
                     return;
                 }
-                executor.execute(() -> {
-                    List<Mail> result = response.body() != null ? response.body() : new ArrayList<>();
-                    mailDao.clear();
-                    mailDao.insert(result);
-                    mailData.postValue(result);
-                });
+                executor.execute(() -> mailData.postValue(response.body()));
             }
 
             @Override
@@ -156,12 +151,7 @@ public class MailAPI {
                     System.out.println(response.message());
                     return;
                 }
-                executor.execute(() -> {
-                    List<Mail> result = response.body() != null ? response.body() : new ArrayList<>();
-                    mailDao.clear();
-                    mailDao.insert(result);
-                    mailData.postValue(result);
-                });
+                executor.execute(() -> mailData.postValue(response.body()));
             }
 
             @Override
@@ -202,7 +192,7 @@ public class MailAPI {
                     System.out.println(response.message());
                     return;
                 }
-                executor.execute(() -> mailDao.update(mail));
+                executor.execute(() -> mailDao.updateMailById(mail.getId(), mail.getTitle(), mail.getContent()));
             }
 
             @Override
@@ -222,7 +212,13 @@ public class MailAPI {
                     System.out.println(response.message());
                     return;
                 }
-                executor.execute(() -> mailDao.deleteById(id));
+                executor.execute(() -> {
+                    Mail deleted = mailDao.getMailByID(id);
+                    List<Mail> updated = mailData.getValue() != null ? mailData.getValue() : new ArrayList<>();
+                    updated.remove(deleted);
+                    mailDao.deleteById(id);
+                    mailData.postValue(updated);
+                });
             }
 
             @Override
@@ -243,12 +239,7 @@ public class MailAPI {
                     System.out.println(response.message());
                     return;
                 }
-                executor.execute(() -> {
-                    List<Mail> result = response.body();
-                    mailDao.clear();
-                    mailDao.insert(result);
-                    mailData.postValue(result);
-                });
+                executor.execute(() -> mailData.postValue(response.body()));
             }
 
             @Override
