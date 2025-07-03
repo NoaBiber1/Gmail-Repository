@@ -1,2 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+    <color name="black">#FFFFFFFF</color>
+    <color name="white">#FF000000</color>
+    <color name="btnBlue">#66B2FF</color>
+    <color name="btnBlueText">#FFFFFFFF</color>
+    <color name="btnWhite">#444</color>
+    <color name="btnWhiteText">#FFFFFFFF</color>
+    <color name="inputBackgroundTint">#444444</color>
+    <color name="inputTextColor">#FFFFFF</color>
+</resources>
