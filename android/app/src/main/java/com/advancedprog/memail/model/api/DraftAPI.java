@@ -21,11 +21,11 @@ public class DraftAPI {
     private final DraftRoute webServiceAPI;
     private final Executor executor;
 
-    public DraftAPI(MutableLiveData<List<Draft>> draftListData, DraftDao dao, Executor executor) {
+    public DraftAPI(MutableLiveData<List<Draft>> draftListData, DraftDao dao) {
         this.draftListData = draftListData;
         this.dao = dao;
         this.webServiceAPI = MeMailApplication.getRetrofit().create(DraftRoute.class);
-        this.executor = executor;
+        this.executor = MeMailApplication.getExecutor();
     }
 
     public void createDraft(Draft draft, Token token) {

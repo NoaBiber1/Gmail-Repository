@@ -1,5 +1,6 @@
 package com.advancedprog.memail.repository;
 
+import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.advancedprog.memail.model.AppDB;
@@ -22,7 +23,7 @@ public class LabelRepository {
         this.api = new LabelAPI(labelListData, dao);
     }
 
-    public MutableLiveData<List<Label>> getAll(){
+    public LiveData<List<Label>> getAll(){
         return labelListData;
     }
 
