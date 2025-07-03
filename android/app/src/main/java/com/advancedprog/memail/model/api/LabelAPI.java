@@ -22,12 +22,12 @@ public class LabelAPI {
     private final LabelRoute webServiceAPI;
     private final Executor executor;
 
-    public LabelAPI(MutableLiveData<List<Label>> labelListData, LabelDao dao, Executor executor) {
+    public LabelAPI(MutableLiveData<List<Label>> labelListData, LabelDao dao) {
         this.labelListData = labelListData;
         this.dao = dao;
         Retrofit retrofit = MeMailApplication.getRetrofit();
         this.webServiceAPI = retrofit.create(LabelRoute.class);
-        this.executor = executor;
+        this.executor = MeMailApplication.getExecutor();
     }
 
     public void getAllLabels(int userId, Token token) {

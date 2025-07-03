@@ -21,11 +21,11 @@ public class TokenAPI {
     private final TokenRoute webServiceAPI;
     private final Executor executor;
 
-    public TokenAPI(MutableLiveData<Token> tokenData, TokenDao tokenDao, Executor executor) {
+    public TokenAPI(MutableLiveData<Token> tokenData, TokenDao tokenDao) {
         this.tokenData = tokenData;
         this.tokenDao = tokenDao;
         this.webServiceAPI = MeMailApplication.getRetrofit().create(TokenRoute.class);
-        this.executor = executor;
+        this.executor = MeMailApplication.getExecutor();
     }
 
     public void login(User user) {

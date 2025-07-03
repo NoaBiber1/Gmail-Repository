@@ -26,12 +26,12 @@ public class MailAPI {
     private final Executor executor;
 
     public MailAPI(MutableLiveData<List<Mail>> mailData,
-                   MutableLiveData<EnhancedMail> enhancedMailData, MailDao mailDao, Executor executor) {
+                   MutableLiveData<EnhancedMail> enhancedMailData, MailDao mailDao) {
         this.mailData = mailData;
         this.enhancedMailData = enhancedMailData;
         this.mailDao = mailDao;
         this.webServiceAPI = MeMailApplication.getRetrofit().create(MailRoute.class);
-        this.executor = executor;
+        this.executor = MeMailApplication.getExecutor();
     }
 
     //sends a mail to another user
