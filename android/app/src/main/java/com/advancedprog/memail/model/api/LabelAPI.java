@@ -136,40 +136,4 @@ public class LabelAPI {
             }
         });
     }
-
-    public void addLabelToMail(int mailId, Label label, int userId, Token token) {
-        Call<Void> call = webServiceAPI.addLabelToMail(mailId, label, token.authHeader());
-        call.enqueue(new Callback<>() {
-            @Override
-            public void onResponse(Call<Void> call, Response<Void> response) {
-                if (!response.isSuccessful()) {
-                    System.out.println(response.message());
-                    return;
-                }
-                getAllLabels(userId, token);
-            }
-            @Override
-            public void onFailure(Call<Void> call, Throwable t) {
-                System.out.println(t.getMessage());
-            }
-        });
-    }
-
-    public void removeLabelFromMail(int mailId, int labelId, int userId, Token token) {
-        Call<Void> call = webServiceAPI.removeLabelFromMail(mailId, labelId, token.authHeader());
-        call.enqueue(new Callback<>() {
-            @Override
-            public void onResponse(Call<Void> call, Response<Void> response) {
-                if (!response.isSuccessful()) {
-                    System.out.println(response.message());
-                    return;
-                }
-                getAllLabels(userId, token);
-            }
-            @Override
-            public void onFailure(Call<Void> call, Throwable t) {
-                System.out.println(t.getMessage());
-            }
-        });
-    }
 }

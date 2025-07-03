@@ -41,4 +41,5 @@ public interface LabelDao {
     //Add all labels to the Room
     @Insert
     void insertList(List<Label> labels);
+
 }
