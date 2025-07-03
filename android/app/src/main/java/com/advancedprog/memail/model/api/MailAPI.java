@@ -12,6 +12,7 @@ import com.advancedprog.memail.model.route.MailRoute;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Executor;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -22,13 +23,15 @@ public class MailAPI {
     private final MutableLiveData<EnhancedMail> enhancedMailData;
     private final MailDao mailDao;
     private final MailRoute webServiceAPI;
+    private final Executor executor;
 
     public MailAPI(MutableLiveData<List<Mail>> mailData,
-                   MutableLiveData<EnhancedMail> enhancedMailData, MailDao mailDao) {
+                   MutableLiveData<EnhancedMail> enhancedMailData, MailDao mailDao, Executor executor) {
         this.mailData = mailData;
         this.enhancedMailData = enhancedMailData;
         this.mailDao = mailDao;
         this.webServiceAPI = MeMailApplication.getRetrofit().create(MailRoute.class);
+        this.executor = executor;
     }
 
     //sends a mail to another user
@@ -43,7 +46,7 @@ public class MailAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> {
+                executor.execute(() -> {
                     //mail sent successfully scenario
                     if (response.body() != null) {
                         Mail mail = response.body();
@@ -53,7 +56,7 @@ public class MailAPI {
                         mailDao.insert(mail);
                         mailData.postValue(mailList);
                     }
-                }).start();
+                });
             }
 
             @Override
@@ -83,12 +86,12 @@ public class MailAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> {
+                executor.execute(() -> {
                     List<Mail> mails = response.body() != null ? response.body() : new ArrayList<>();
                     mailDao.clear();
                     mailDao.insert(mails);
                     mailData.postValue(mails);
-                }).start();
+                });
             }
 
             @Override
@@ -119,12 +122,12 @@ public class MailAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> {
+                executor.execute(() -> {
                     List<Mail> result = response.body() != null ? response.body() : new ArrayList<>();
                     mailDao.clear();
                     mailDao.insert(result);
                     mailData.postValue(result);
-                }).start();
+                });
             }
 
             @Override
@@ -153,12 +156,12 @@ public class MailAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> {
+                executor.execute(() -> {
                     List<Mail> result = response.body() != null ? response.body() : new ArrayList<>();
                     mailDao.clear();
                     mailDao.insert(result);
                     mailData.postValue(result);
-                }).start();
+                });
             }
 
             @Override
@@ -179,7 +182,7 @@ public class MailAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> enhancedMailData.postValue(response.body())).start();
+                executor.execute(() -> enhancedMailData.postValue(response.body()));
             }
 
             @Override
@@ -199,7 +202,7 @@ public class MailAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> mailDao.update(mail)).start();
+                executor.execute(() -> mailDao.update(mail));
             }
 
             @Override
@@ -219,7 +222,7 @@ public class MailAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> mailDao.deleteById(id)).start();
+                executor.execute(() -> mailDao.deleteById(id));
             }
 
             @Override
@@ -240,12 +243,12 @@ public class MailAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> {
+                executor.execute(() -> {
                     List<Mail> result = response.body();
                     mailDao.clear();
                     mailDao.insert(result);
                     mailData.postValue(result);
-                }).start();
+                });
             }
 
             @Override
@@ -265,13 +268,13 @@ public class MailAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> {
+                executor.execute(() -> {
                     if (response.body() != null) {
                         //updates the mail's read status in our mailData
                         mail.setIsRead(response.body().getIsRead());
                         mailDao.update(mail);
                     }
-                }).start();
+                });
             }
 
             @Override
@@ -291,16 +294,16 @@ public class MailAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> {
+                executor.execute(() -> {
                     List<Mail> mails = mailData.getValue() != null ? mailData.getValue() : new ArrayList<>();
-                    for(Mail mail : mails) {
+                    for (Mail mail : mails) {
                         if (mail.getId() == id) {
                             mail.setIsSpam(true);
                             mailDao.update(mail);
                         }
                     }
                     mailData.postValue(new ArrayList<>(mails));
-                }).start();
+                });
             }
 
             @Override
@@ -320,16 +323,16 @@ public class MailAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> {
+                executor.execute(() -> {
                     List<Mail> mails = mailData.getValue() != null ? mailData.getValue() : new ArrayList<>();
-                    for(Mail mail : mails) {
+                    for (Mail mail : mails) {
                         if (mail.getId() == id) {
                             mail.setIsSpam(false);
                             mailDao.update(mail);
                         }
                     }
                     mailData.postValue(new ArrayList<>(mails));
-                }).start();
+                });
             }
 
             @Override
@@ -349,16 +352,16 @@ public class MailAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> {
+                executor.execute(() -> {
                     List<Mail> mails = mailData.getValue() != null ? mailData.getValue() : new ArrayList<>();
-                    for(Mail mail : mails) {
+                    for (Mail mail : mails) {
                         if (mail.getId() == id) {
                             mail.setIsFavorite(true);
                             mailDao.update(mail);
                         }
                     }
                     mailData.postValue(new ArrayList<>(mails));
-                }).start();
+                });
             }
 
             @Override
@@ -378,16 +381,16 @@ public class MailAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> {
+                executor.execute(() -> {
                     List<Mail> mails = mailData.getValue() != null ? mailData.getValue() : new ArrayList<>();
-                    for(Mail mail : mails) {
+                    for (Mail mail : mails) {
                         if (mail.getId() == id) {
                             mail.setIsFavorite(false);
                             mailDao.update(mail);
                         }
                     }
                     mailData.postValue(new ArrayList<>(mails));
-                }).start();
+                });
             }
 
             @Override

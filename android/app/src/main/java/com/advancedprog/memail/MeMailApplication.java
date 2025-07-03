@@ -3,10 +3,14 @@ package com.advancedprog.memail;
 import android.app.Application;
 import android.content.Context;
 
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 public class MeMailApplication extends Application {
+    private static Executor executor;
     private static MeMailApplication contextDummy;
     private static Retrofit retrofit;
 
@@ -19,6 +23,8 @@ public class MeMailApplication extends Application {
                 .baseUrl(contextDummy.getString(R.string.BaseUrl))
                 .addConverterFactory(GsonConverterFactory.create())
                 .build();
+
+        executor = Executors.newSingleThreadExecutor();
     }
 
     //returns the App's context
@@ -30,5 +36,7 @@ public class MeMailApplication extends Application {
         return retrofit;
     }
 
-
+    public static Executor getExecutor() {
+        return executor;
+    }
 }

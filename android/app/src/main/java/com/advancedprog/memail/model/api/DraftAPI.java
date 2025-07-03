@@ -9,6 +9,7 @@ import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.model.route.DraftRoute;
 
 import java.util.List;
+import java.util.concurrent.Executor;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -18,11 +19,13 @@ public class DraftAPI {
     private final MutableLiveData<List<Draft>> draftListData;
     private final DraftDao dao;
     private final DraftRoute webServiceAPI;
+    private final Executor executor;
 
-    public DraftAPI(MutableLiveData<List<Draft>> draftListData, DraftDao dao) {
+    public DraftAPI(MutableLiveData<List<Draft>> draftListData, DraftDao dao, Executor executor) {
         this.draftListData = draftListData;
         this.dao = dao;
         this.webServiceAPI = MeMailApplication.getRetrofit().create(DraftRoute.class);
+        this.executor = executor;
     }
 
     public void createDraft(Draft draft, Token token) {
@@ -34,11 +37,11 @@ public class DraftAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> {
+                executor.execute(() -> {
                     dao.insert(response.body());
                     List<Draft> updated = dao.getDraftsBySender(token.getOwnerId());
                     draftListData.postValue(updated);
-                }).start();
+                });
             }
 
             @Override
@@ -57,11 +60,11 @@ public class DraftAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> {
+                executor.execute(() -> {
                     dao.update(response.body());
                     List<Draft> updated = dao.getDraftsBySender(token.getOwnerId());
                     draftListData.postValue(updated);
-                }).start();
+                });
             }
 
             @Override
@@ -99,11 +102,11 @@ public class DraftAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> {
+                executor.execute(() -> {
                     dao.deleteDraft(id);
                     List<Draft> updated = dao.getDraftsBySender(token.getOwnerId());
                     draftListData.postValue(updated);
-                }).start();
+                });
             }
 
             @Override
@@ -122,11 +125,11 @@ public class DraftAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> {
-                    dao.insert(response.body()); // insert יכול לעדכן אם יש כאלה כבר
+                executor.execute(() -> {
+                    dao.insert(response.body());
                     List<Draft> updated = dao.getDraftsBySender(token.getOwnerId());
                     draftListData.postValue(updated);
-                }).start();
+                });
             }
 
             @Override
