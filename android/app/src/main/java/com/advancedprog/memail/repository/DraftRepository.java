@@ -1,0 +1,49 @@
+package com.advancedprog.memail.repository;
+
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+
+import com.advancedprog.memail.model.AppDB;
+import com.advancedprog.memail.model.api.DraftAPI;
+import com.advancedprog.memail.model.dao.DraftDao;
+import com.advancedprog.memail.model.entity.Draft;
+import com.advancedprog.memail.model.entity.Token;
+
+import java.util.List;
+
+public class DraftRepository {
+    private DraftDao dao;
+    private MutableLiveData<List<Draft>> draftListData;
+    private DraftAPI api;
+
+    public DraftRepository(){
+        AppDB db = AppDB.getInstance();
+        this.dao = db.draftDao();
+        this.draftListData = new MutableLiveData<List<Draft>>();
+        this.api = new DraftAPI(draftListData, dao);
+    }
+
+    public LiveData<List<Draft>> getAll(){
+        return draftListData;
+    }
+
+    public void createDraft(Draft draft, Token token) {
+        api.createDraft(draft, token);
+    }
+
+    public void updateDraft(int id, Draft draft, Token token) {
+        api.updateDraft(id, draft, token);
+    }
+
+    public void getDraftById(int id, MutableLiveData<Draft> draftData, Token token) {
+        api.getDraftById(id, draftData, token);
+    }
+
+    public void deleteDraft(int id, Token token) {
+        api.deleteDraft(id, token);
+    }
+
+    public void getAllDrafts(Token token) {
+        api.getAllDrafts(token);
+    }
+}
