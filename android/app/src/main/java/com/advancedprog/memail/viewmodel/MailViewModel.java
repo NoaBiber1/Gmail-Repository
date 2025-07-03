@@ -1,0 +1,82 @@
+package com.advancedprog.memail.viewmodel;
+
+import androidx.lifecycle.LiveData;
+
+import com.advancedprog.memail.model.entity.EnhancedMail;
+import com.advancedprog.memail.model.entity.Mail;
+import com.advancedprog.memail.model.entity.Token;
+import com.advancedprog.memail.repository.MailRepository;
+
+import java.util.List;
+
+public class MailViewModel {
+    MailRepository mailRepository;
+    LiveData<List<Mail>> mailData;
+    LiveData<EnhancedMail> enhancedMailData;
+
+    public MailViewModel() {
+        mailRepository = new MailRepository();
+        mailData = mailRepository.getAll();
+        enhancedMailData = mailRepository.getEnhanced();
+    }
+
+    public LiveData<List<Mail>> getAll() {
+        return mailData;
+    }
+
+    public LiveData<EnhancedMail> getEnhanced() {
+        return enhancedMailData;
+    }
+
+    public void sendMail(Token token, Mail mail) {
+        mailRepository.sendMail(token, mail);
+    }
+
+    public void getAllMails(Token token, Mail queryMail) {
+        mailRepository.getAllMails(token, queryMail);
+    }
+
+    public void getAdvancedMails(Token token, Mail queryMail, String includes, String excludes) {
+        mailRepository.getAdvancedMails(token, queryMail, includes, excludes);
+    }
+
+    public void getMailsForLabel(Token token, Mail queryMail) {
+        mailRepository.getMailsForLabel(token, queryMail);
+    }
+
+    public void getMailById(Token token, int id) {
+        mailRepository.getMailById(token, id);
+    }
+
+    public void updateMail(Token token, Mail mail) {
+        mailRepository.updateMail(token, mail);
+    }
+
+    public void deleteMail(Token token, int id) {
+        mailRepository.deleteMail(token, id);
+    }
+
+    public void searchMails(Token token, String query, Integer labelId) {
+        mailRepository.searchMails(token, query, labelId);
+    }
+
+    public void setReadStatus(Token token, Mail mail) {
+        mailRepository.setReadStatus(token, mail);
+    }
+
+    public void markAsSpam(Token token, int id) {
+        mailRepository.markAsSpam(token, id);
+    }
+
+    public void unmarkAsSpam(Token token, int id) {
+        mailRepository.unmarkAsSpam(token, id);
+    }
+
+    public void markAsFavorite(Token token, int id) {
+        mailRepository.markAsFavorite(token, id);
+    }
+
+    public void unmarkAsFavorite(Token token, int id) {
+        mailRepository.unmarkAsFavorite(token, id);
+    }
+}
