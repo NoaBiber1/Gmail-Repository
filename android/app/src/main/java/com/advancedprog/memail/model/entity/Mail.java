@@ -1,17 +1,17 @@
 package com.advancedprog.memail.model.entity;
 
 import androidx.room.Entity;
-import androidx.room.PrimaryKey;
+
 import java.util.Date;
 
 
 @Entity(primaryKeys = {"id", "label"})
 public class Mail {
-    private final int id;
+    private final Integer id;
 
-    private final int sender;
+    private final Integer sender;
 
-    private final int receiver;
+    private final Integer receiver;
 
     private String title;
 
@@ -21,16 +21,19 @@ public class Mail {
 
     private String folder;
 
-    private boolean isRead;
+    private Boolean isRead;
 
-    private boolean isFavorite;
+    private Boolean isFavorite;
 
-    private boolean isSpam;
+    private Boolean isSpam;
 
-    private final int label;
+    private final Integer label;
+
+    private Integer draftId;
 
     public Mail(int id, int sender, int receiver, String title, String content, Date time,
-                String folder, boolean isRead, boolean isFavorite, boolean isSpam, int label){
+                String folder, boolean isRead, boolean isFavorite, boolean isSpam, int label,
+                Integer draftId) {
         this.id = id;
         this.sender = sender;
         this.receiver = receiver;
@@ -42,17 +45,18 @@ public class Mail {
         this.isFavorite = isFavorite;
         this.isSpam = isSpam;
         this.label = label;
+        this.draftId = draftId;
     }
 
-    public int getId() {
+    public Integer getId() {
         return id;
     }
 
-    public int getSender() {
+    public Integer getSender() {
         return sender;
     }
 
-    public int getReceiver() {
+    public Integer getReceiver() {
         return receiver;
     }
 
@@ -72,19 +76,35 @@ public class Mail {
         return folder;
     }
 
-    public boolean getIsRead() {
+    public Boolean getIsRead() {
         return isRead;
     }
 
-    public boolean getIsFavorite() {
+    public void setIsRead(boolean isRead) {
+        this.isRead = isRead;
+    }
+
+    public Boolean getIsFavorite() {
         return isFavorite;
     }
 
-    public boolean getIsSpam() {
+    public void setIsFavorite(boolean isFavorite) {
+        this.isFavorite = isFavorite;
+    }
+
+    public Boolean getIsSpam() {
         return isSpam;
     }
 
-    public int getLabel() {
+    public void setIsSpam(boolean isSpam) {
+        this.isSpam = isSpam;
+    }
+
+    public Integer getLabel() {
         return label;
+    }
+
+    public Integer getDraftId() {
+        return draftId;
     }
 }

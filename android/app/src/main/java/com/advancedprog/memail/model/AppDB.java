@@ -1,20 +1,20 @@
 package com.advancedprog.memail.model;
 
-import android.content.Context;
-
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
+import com.advancedprog.memail.MeMailApplication;
 import com.advancedprog.memail.model.dao.DraftDao;
 import com.advancedprog.memail.model.dao.LabelDao;
 import com.advancedprog.memail.model.dao.MailDao;
+import com.advancedprog.memail.model.dao.TokenDao;
 import com.advancedprog.memail.model.dao.UserDao;
 import com.advancedprog.memail.model.entity.Draft;
 import com.advancedprog.memail.model.entity.Label;
 import com.advancedprog.memail.model.entity.Mail;
+import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.model.entity.User;
-//TODO: import Token class
 @Database(entities = {User.class, Mail.class, Label.class, Draft.class, Token.class}, version = 1)
 public abstract class AppDB extends RoomDatabase {
     private static AppDB INSTANCE;
@@ -24,7 +24,6 @@ public abstract class AppDB extends RoomDatabase {
     public abstract MailDao mailDao();
     public abstract LabelDao labelDao();
     public abstract DraftDao draftDao();
-    //TODO: import TokenDao class
     public abstract TokenDao tokenDao();
 
 
@@ -33,7 +32,6 @@ public abstract class AppDB extends RoomDatabase {
         //instance doesn't exist scenario
         if (INSTANCE == null) {
             INSTANCE = Room.databaseBuilder(
-                    //TODO: import class
                             MeMailApplication.appContext(),
                             AppDB.class,
                             "memail.db"
