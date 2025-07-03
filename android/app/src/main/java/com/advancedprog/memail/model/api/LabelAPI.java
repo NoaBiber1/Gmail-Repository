@@ -9,6 +9,7 @@ import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.model.route.LabelRoute;
 
 import java.util.List;
+import java.util.concurrent.Executor;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -19,12 +20,14 @@ public class LabelAPI {
     private final MutableLiveData<List<Label>> labelListData;
     private final LabelDao dao;
     private final LabelRoute webServiceAPI;
+    private final Executor executor;
 
-    public LabelAPI(MutableLiveData<List<Label>> labelListData, LabelDao dao) {
+    public LabelAPI(MutableLiveData<List<Label>> labelListData, LabelDao dao, Executor executor) {
         this.labelListData = labelListData;
         this.dao = dao;
         Retrofit retrofit = MeMailApplication.getRetrofit();
         this.webServiceAPI = retrofit.create(LabelRoute.class);
+        this.executor = executor;
     }
 
     public void getAllLabels(int userId, Token token) {
@@ -36,12 +39,12 @@ public class LabelAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> {
+                executor.execute(() -> {
                     dao.deleteAll();
                     dao.insertList(response.body());
                     List<Label> updated = dao.getAllLabels(userId);
                     labelListData.postValue(updated);
-                }).start();
+                });
             }
             @Override
             public void onFailure(Call<List<Label>> call, Throwable t) {
@@ -77,11 +80,11 @@ public class LabelAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> {
+                executor.execute(() -> {
                     dao.insert(response.body());
                     List<Label> updated = dao.getAllLabels(userId);
                     labelListData.postValue(updated);
-                }).start();
+                });
             }
             @Override
             public void onFailure(Call<Label> call, Throwable t) {
@@ -99,11 +102,11 @@ public class LabelAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> {
+                executor.execute(() -> {
                     dao.update(response.body());
                     List<Label> updated = dao.getAllLabels(userId);
                     labelListData.postValue(updated);
-                }).start();
+                });
             }
             @Override
             public void onFailure(Call<Label> call, Throwable t) {
@@ -121,11 +124,11 @@ public class LabelAPI {
                     System.out.println(response.message());
                     return;
                 }
-                new Thread(() -> {
+                executor.execute(() -> {
                     dao.deleteLabelById(labelId);
                     List<Label> updated = dao.getAllLabels(userId);
                     labelListData.postValue(updated);
-                }).start();
+                });
             }
             @Override
             public void onFailure(Call<Void> call, Throwable t) {

@@ -9,6 +9,8 @@ import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.model.entity.User;
 import com.advancedprog.memail.model.route.TokenRoute;
 
+import java.util.concurrent.Executor;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -17,11 +19,13 @@ public class TokenAPI {
     private final MutableLiveData<Token> tokenData;
     private final TokenDao tokenDao;
     private final TokenRoute webServiceAPI;
+    private final Executor executor;
 
-    public TokenAPI(MutableLiveData<Token> tokenData, TokenDao tokenDao) {
+    public TokenAPI(MutableLiveData<Token> tokenData, TokenDao tokenDao, Executor executor) {
         this.tokenData = tokenData;
         this.tokenDao = tokenDao;
         this.webServiceAPI = MeMailApplication.getRetrofit().create(TokenRoute.class);
+        this.executor = executor;
     }
 
     public void login(User user) {
@@ -29,7 +33,7 @@ public class TokenAPI {
         call.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
-                new Thread(() -> {
+                executor.execute(() -> {
                     long hourMs = 3600000;
                     long currTimeMs = System.currentTimeMillis();
                     long expiration = currTimeMs + hourMs;
@@ -37,7 +41,7 @@ public class TokenAPI {
                     tokenDao.deleteExpiredTokens(System.currentTimeMillis());
                     tokenDao.insert(token);
                     tokenData.postValue(token);
-                }).start();
+                });
             }
 
             @Override
@@ -51,7 +55,7 @@ public class TokenAPI {
         call.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> response) {
-                new Thread(() -> {
+                executor.execute(() -> {
                     Token token;
                     //clears expired tokens
                     tokenDao.deleteExpiredTokens(System.currentTimeMillis());
@@ -61,7 +65,7 @@ public class TokenAPI {
                     if (token != null) {
                         tokenDao.clearUserTokens(token.getOwnerId());
                     }
-                }).start();
+                });
             }
 
             @Override

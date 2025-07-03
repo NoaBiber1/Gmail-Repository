@@ -27,6 +27,9 @@ public interface DraftDao {
     @Insert
     void insert(Draft... drafts);
 
+    @Insert
+    void insert(List<Draft> drafts);
+
     @Update
     void update(Draft... drafts);
 
