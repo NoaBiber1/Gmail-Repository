@@ -4,15 +4,10 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.advancedprog.memail.model.AppDB;
-import com.advancedprog.memail.model.api.LabelAPI;
 import com.advancedprog.memail.model.api.TokenAPI;
-import com.advancedprog.memail.model.dao.LabelDao;
 import com.advancedprog.memail.model.dao.TokenDao;
-import com.advancedprog.memail.model.entity.Label;
 import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.model.entity.User;
-
-import java.util.List;
 
 public class TokenRepository {
     private TokenDao tokenDao;
