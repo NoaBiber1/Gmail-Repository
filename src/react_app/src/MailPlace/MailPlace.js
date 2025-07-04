@@ -7,6 +7,7 @@ import './MailPlace.css';
 
 function MailPlace({ token, currentUserEmail, selectedMailId, searchResults }) {
   const [openedMail, setOpenedMail] = useState(null);
+  const [isLoadingMail, setIsLoadingMail] = useState(false);
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
@@ -27,6 +28,7 @@ function MailPlace({ token, currentUserEmail, selectedMailId, searchResults }) {
         return;
       }
 
+      setIsLoadingMail(true);
       try {
         const endpoint = folderParam === 'drafts'
           ? `http://localhost:9090/api/draft/${selectedMailId}`
@@ -41,25 +43,27 @@ function MailPlace({ token, currentUserEmail, selectedMailId, searchResults }) {
 
         const enriched = folderParam === 'drafts'
           ? {
-            ...data,
-            folder: 'drafts',
-            isRead: false,
-            isFavorite: false,
-            isSpam: false,
-            labels: [],
-            attachments: [],
-            senderEmail: currentUserEmail,
-            senderName: 'Me',
-            receiverEmail: data.receiver,
-            receiverName: data.receiver,
-            isDraft: true,
-          }
+              ...data,
+              folder: 'drafts',
+              isRead: false,
+              isFavorite: false,
+              isSpam: false,
+              labels: [],
+              attachments: [],
+              senderEmail: currentUserEmail,
+              senderName: 'Me',
+              receiverEmail: data.receiver,
+              receiverName: data.receiver,
+              isDraft: true,
+            }
           : data;
 
         setOpenedMail(enriched);
       } catch (err) {
         console.error(err);
         setOpenedMail(null);
+      } finally {
+        setIsLoadingMail(false);
       }
     };
 
@@ -96,7 +100,7 @@ function MailPlace({ token, currentUserEmail, selectedMailId, searchResults }) {
 
   return (
     <div className="MailPlace">
-      {!openedMail && (
+      {!openedMail && !isLoadingMail && (
         <div className="mail-list-wrapper">
           <MailList
             token={token}
@@ -108,6 +112,12 @@ function MailPlace({ token, currentUserEmail, selectedMailId, searchResults }) {
             mailsOverride={searchResults}
             onOpenMail={handleOpenMail}
           />
+        </div>
+      )}
+
+      {isLoadingMail && (
+        <div className="mail-window-wrapper">
+          <p style={{ padding: '16px' }}>Loading mail...</p>
         </div>
       )}
 
