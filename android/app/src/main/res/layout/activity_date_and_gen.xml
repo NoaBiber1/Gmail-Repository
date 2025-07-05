@@ -12,11 +12,11 @@
         style="@style/logoHeader"
         android:layout_marginBottom="38dp"
         android:contentDescription="@string/memail_s_logo"
+        android:src="@drawable/cropped_logo"
         app:layout_constraintBottom_toTopOf="@+id/dateAndGenMsg"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/cropped_logo" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/dateAndGenMsg"
@@ -40,7 +40,7 @@
         android:entries="@array/gender_options"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/linearLayout" />
+        app:layout_constraintTop_toBottomOf="@+id/dateLayout" />
 
     <Button
         android:id="@+id/dateAndGenBtn"
@@ -56,7 +56,7 @@
         app:layout_constraintVertical_bias="0.997" />
 
     <LinearLayout
-        android:id="@+id/linearLayout"
+        android:id="@+id/dateLayout"
         android:layout_width="360dp"
         android:layout_height="80dp"
         android:layout_marginTop="30dp"
