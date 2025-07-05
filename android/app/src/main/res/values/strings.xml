@@ -18,10 +18,27 @@
     <string name="basic_information">Basic information</string>
     <string name="enter_your_birthday_and_gender">Enter your birthday and gender</string>
     <string name="enter_your_birthday">Enter your birthday</string>
+    <string name="day">Day</string>
+    <string name="year">Year</string>
     <string-array name="gender_options">
         <item>Select your gender</item>
         <item>Male</item>
         <item>Female</item>
         <item>Rather not say</item>
+    </string-array>
+    <string-array name="month_options">
+        <item>Month</item>
+        <item>January</item>
+        <item>February</item>
+        <item>March</item>
+        <item>April</item>
+        <item>May</item>
+        <item>June</item>
+        <item>July</item>
+        <item>August</item>
+        <item>September</item>
+        <item>October</item>
+        <item>November</item>
+        <item>December</item>
     </string-array>
 </resources>

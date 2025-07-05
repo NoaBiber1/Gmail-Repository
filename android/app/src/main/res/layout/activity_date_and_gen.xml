@@ -34,23 +34,13 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/dateAndGenMsg" />
 
-    <EditText
-        android:id="@+id/chooseBirthday"
-        style="@style/birthdayTextField"
-        android:hint="@string/enter_your_birthday"
-        android:importantForAutofill="no"
-        app:layout_constraintBottom_toTopOf="@+id/chooseGender"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/dateAndGenInstruction" />
-
     <Spinner
         android:id="@+id/chooseGender"
         style="@style/genderTextField"
         android:entries="@array/gender_options"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/chooseBirthday" />
+        app:layout_constraintTop_toBottomOf="@+id/linearLayout" />
 
     <Button
         android:id="@+id/dateAndGenBtn"
@@ -64,5 +54,40 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.997" />
+
+    <LinearLayout
+        android:id="@+id/linearLayout"
+        android:layout_width="360dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="30dp"
+        android:layout_marginBottom="20dp"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toTopOf="@+id/chooseGender"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/dateAndGenInstruction">
+
+        <EditText
+            android:id="@+id/chooseDay"
+            style="@style/birthdayTextField"
+            android:ems="10"
+            android:hint="@string/day"
+            android:importantForAutofill="no"
+            android:inputType="numberDecimal" />
+
+        <Spinner
+            android:id="@+id/chooseMonth"
+            style="@style/birthdayTextField"
+            android:entries="@array/month_options"/>
+
+        <EditText
+            android:id="@+id/chooseYear"
+            style="@style/birthdayTextField"
+            android:ems="10"
+            android:hint="@string/year"
+            android:importantForAutofill="no"
+            android:inputType="numberDecimal" />
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
