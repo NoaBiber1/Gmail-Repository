@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".view.DateAndGenActivity">
+
+    <ImageView
+        android:id="@+id/dateAndGenLogo"
+        style="@style/logoHeader"
+        android:layout_marginBottom="38dp"
+        android:contentDescription="@string/memail_s_logo"
+        app:layout_constraintBottom_toTopOf="@+id/dateAndGenMsg"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/cropped_logo" />
+
+    <TextView
+        android:id="@+id/dateAndGenMsg"
+        style="@style/registerHeader"
+        android:text="@string/basic_information"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/dateAndGenLogo" />
+
+    <TextView
+        android:id="@+id/dateAndGenInstruction"
+        style="@style/registerInstruction"
+        android:text="@string/enter_your_birthday_and_gender"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/dateAndGenMsg" />
+
+    <EditText
+        android:id="@+id/chooseBirthday"
+        style="@style/birthdayTextField"
+        android:hint="@string/enter_your_birthday"
+        app:layout_constraintBottom_toTopOf="@+id/chooseGender"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/dateAndGenInstruction" />
+
+    <Spinner
+        android:id="@+id/chooseGender"
+        style="@style/genderTextField"
+        android:entries="@array/gender_options"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/chooseBirthday" />
+
+    <Button
+        android:id="@+id/dateAndGenBtn"
+        style="@style/nextBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/next"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.985"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.997" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
