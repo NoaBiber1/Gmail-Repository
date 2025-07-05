@@ -2,4 +2,16 @@
     <string name="app_name">MeMail</string>
     <!-- Basic server url address -->
     <string name="BaseUrl">http://10.0.2.2:9090/api/</string>
+    <string name="next">Next</string>
+    <string name="createAccount">Create account</string>
+    <string name="enterYourEmail">Enter your email</string>
+    <string name="signIn">Sign in</string>
+    <string name="signInMsg">with your MeMail account</string>
+    <string name="meMailLogo">MeMail logo</string>
+
+    <!--Register Page strings-->
+    <string name="create_a_memail_account">Create a MeMail Account</string>
+    <string name="enter_your_name">Enter your name</string>
+    <string name="first_name">First name</string>
+    <string name="last_name_optional">Last name (optional)</string>
 </resources>
