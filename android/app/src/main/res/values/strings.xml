@@ -14,4 +14,5 @@
     <string name="enter_your_name">Enter your name</string>
     <string name="first_name">First name</string>
     <string name="last_name_optional">Last name (optional)</string>
+    <string name="memail_s_logo">MeMail\'s logo</string>
 </resources>

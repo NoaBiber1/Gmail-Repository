@@ -1,26 +1,46 @@
 package com.advancedprog.memail.view;
 
+import android.app.Activity;
 import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import android.widget.Button;
+import android.widget.EditText;
 
 import com.advancedprog.memail.R;
 
-public class EnterNameActivity extends AppCompatActivity {
+public class EnterNameActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_enter_name);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        Button chooseNameBtn = findViewById(R.id.chooseNameBtn);
+
+        chooseNameBtn.setOnClickListener(view -> {
+            EditText chooseName = findViewById(R.id.chooseName);
+            EditText chooseSurname = findViewById(R.id.chooseSurname);
+            String firstName = chooseName.getText().toString();
+            String surname =  chooseSurname.getText().toString();
+            String fullName;
+
+            //no name entered scenario, a fitting warning will be shown
+            if(firstName.isEmpty()) {
+                chooseName.setError("Enter first name");
+            } else { //valid name chosen scenario
+                fullName = this.createFullName(firstName, surname);
+                getIntent().putExtra("name", fullName);
+                setResult(RESULT_OK, getIntent());
+                finish();
+            }
         });
+    }
+
+    //creates the full name's string based on the user input
+    private String createFullName(String firstName, String surname) {
+        if(surname.isEmpty()) {
+            return firstName;
+        } else {
+            return firstName + " " + surname;
+        }
     }
 }
