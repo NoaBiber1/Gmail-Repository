@@ -20,6 +20,10 @@
     <string name="enter_your_birthday">Enter your birthday</string>
     <string name="day">Day</string>
     <string name="year">Year</string>
+    <string name="choose_your_memail_address">Choose your MeMail address</string>
+    <string name="create_your_unique_memail_address">Create your unique MeMail address</string>
+    <string name="create_a_memail_address">Create a MeMail address</string>
+    <string name="you_can_use_letter_numbers_periods"><![CDATA[You can use letter, numbers & periods]]></string>
     <string-array name="gender_options">
         <item>Select your gender</item>
         <item>Male</item>
