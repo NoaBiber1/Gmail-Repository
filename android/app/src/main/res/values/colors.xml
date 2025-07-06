@@ -2,4 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="btnBlue">#0d6efd</color>
+    <color name="btnBlueText">#FFFFFFFF</color>
+    <color name="btnWhite">#FFFFFFFF</color>
+    <color name="btnWhiteText">#0d6efd</color>
+    <color name="inputBackgroundTint">#cccccc</color>
+    <color name="inputTextColor">#000000</color>
 </resources>

@@ -2,4 +2,12 @@
     <string name="app_name">MeMail</string>
     <!-- Basic server url address -->
     <string name="BaseUrl">http://10.0.2.2:9090/api/</string>
+    <string name="next">Next</string>
+    <string name="createAccount">Create account</string>
+    <string name="enterYourEmail">Enter your email</string>
+    <string name="enterYourPassword">Enter your password</string>
+    <string name="signIn">Sign in</string>
+    <string name="signInMsg">with your MeMail account</string>
+    <string name="meMailLogo">MeMail logo</string>
+    <string name="goodToSeeYou">Good to see you!</string>
 </resources>
