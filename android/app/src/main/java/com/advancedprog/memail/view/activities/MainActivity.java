@@ -1,4 +1,4 @@
-package com.advancedprog.memail.view;
+package com.advancedprog.memail.view.activities;
 
 import android.app.Activity;
 import android.content.Intent;
