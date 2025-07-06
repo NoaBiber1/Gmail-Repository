@@ -9,6 +9,7 @@ import android.widget.TextView;
 
 import com.advancedprog.memail.R;
 import com.advancedprog.memail.model.helpers.Date;
+import com.advancedprog.memail.view.adapters.HintAdapter;
 
 public class DateAndGenActivity extends Activity {
 
@@ -17,15 +18,28 @@ public class DateAndGenActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_date_and_gen);
 
+        //we set our hint adapters
+        Spinner chooseMonth = findViewById(R.id.chooseMonth);
+        Spinner chooseGender = findViewById(R.id.chooseGender);
+
+        String[] months = getResources().getStringArray(R.array.month_options);
+        String[] genders = getResources().getStringArray(R.array.gender_options);
+
+        HintAdapter monthHintAdapter = new HintAdapter(this, months);
+        HintAdapter genderHintAdapter = new HintAdapter(this, genders);
+
+        chooseMonth.setAdapter(monthHintAdapter);
+        chooseGender.setAdapter(genderHintAdapter);
+
         Intent intent = new Intent(this, EnterNameActivity.class);
         startActivity(intent);
 
         Button dateAndGenBtn = findViewById(R.id.dateAndGenBtn);
+        //user wish to proceed to next registration page scenario
         dateAndGenBtn.setOnClickListener(view -> {
             TextView chooseDay = findViewById(R.id.chooseDay);
-            Spinner chooseMonth = findViewById(R.id.chooseMonth);
             TextView chooseYear = findViewById(R.id.chooseYear);
-            Spinner chooseGender = findViewById(R.id.chooseGender);
+
             int day = textViewToNum(chooseDay), year = textViewToNum(chooseYear);
             int month = Date.monthToNum(chooseMonth.getSelectedItem().toString());
             boolean isDateValid = Date.validateDate(day, month, year);
