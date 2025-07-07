@@ -30,8 +30,8 @@ public class EnterMailActivity extends AppCompatActivity {
         this.nextButton = findViewById(R.id.nextButton);
 
         createAccountButton.setOnClickListener(v -> { //Go to register page
-            Intent intent = new Intent(EnterMailActivity.this, RegisterPageActivity.class);
-            startActivity(intent);
+            //Intent intent = new Intent(EnterMailActivity.this, RegisterPageActivity.class);
+            //startActivity(intent);
         });
 
         nextButton.setOnClickListener(v -> {
