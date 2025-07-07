@@ -8,7 +8,7 @@
     tools:context=".view.activities.ChoosePassActivity">
 
     <ImageView
-        android:id="@+id/chooseMailLogo"
+        android:id="@+id/choosePassLogo"
         style="@style/logoHeader"
         android:layout_marginBottom="38dp"
         android:contentDescription="@string/memail_s_logo"
@@ -24,7 +24,7 @@
         android:text="@string/create_a_strong_password"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/chooseMailLogo" />
+        app:layout_constraintTop_toBottomOf="@+id/choosePassLogo" />
 
     <TextView
         android:id="@+id/passInstruction"
@@ -54,7 +54,7 @@
         app:layout_constraintVertical_bias="0.065" />
 
     <Button
-        android:id="@+id/chooseMailBtn"
+        android:id="@+id/choosePassBtn"
         style="@style/nextBtn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
