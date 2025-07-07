@@ -5,9 +5,11 @@
     <string name="next">Next</string>
     <string name="createAccount">Create account</string>
     <string name="enterYourEmail">Enter your email</string>
+    <string name="enterYourPassword">Enter your password</string>
     <string name="signIn">Sign in</string>
     <string name="signInMsg">with your MeMail account</string>
     <string name="meMailLogo">MeMail logo</string>
+    <string name="goodToSeeYou">Good to see you!</string>
 
     <!--Register Page strings-->
     <string name="create_a_memail_account">Create a MeMail Account</string>
