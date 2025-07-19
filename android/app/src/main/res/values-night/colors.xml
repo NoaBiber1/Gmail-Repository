@@ -8,4 +8,6 @@
     <color name="btnWhiteText">#FFFFFFFF</color>
     <color name="inputBackgroundTint">#444444</color>
     <color name="inputTextColor">#FFFFFF</color>
+    <color name="mailItemTimeColor">#FFFFFFFF</color>
+    <color name="mailItemContentColor">#FFFFFFFF</color>
 </resources>
