@@ -52,5 +52,4 @@ public class LabelListAdapter  extends RecyclerView.Adapter<LabelListAdapter.Lab
         this.labels = labels;
         notifyDataSetChanged();
     }
-
 }
