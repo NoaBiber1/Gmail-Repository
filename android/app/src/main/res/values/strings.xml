@@ -14,4 +14,5 @@
     <string name="defaultTime">10:00 AM</string>
     <string name="defaultTitle">Title</string>
     <string name="defaultContent">Content...</string>
+    <string name="defaultLabelName">Label Name</string>
 </resources>
