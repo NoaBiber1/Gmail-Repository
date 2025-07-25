@@ -10,4 +10,8 @@
     <string name="signInMsg">with your MeMail account</string>
     <string name="meMailLogo">MeMail logo</string>
     <string name="goodToSeeYou">Good to see you!</string>
+    <string name="defaultSenderName">Sender Name</string>
+    <string name="defaultTime">10:00 AM</string>
+    <string name="defaultTitle">Title</string>
+    <string name="defaultContent">Content...</string>
 </resources>
