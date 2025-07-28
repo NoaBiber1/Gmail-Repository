@@ -22,11 +22,11 @@ function MailPlace({ token, currentUserEmail, selectedMailId, searchResults }) {
   const shouldSendIsFavorite = isFavoriteParam === true || (isFavoriteParam === false && !foldersWithoutFavoriteFilter.includes(folderParam));
 
   React.useEffect(() => {
+      console.log('selectedMailId =', selectedMailId);
+
     const fetchMail = async () => {
-      if (!selectedMailId) {
-        setOpenedMail(null);
-        return;
-      }
+      if (!selectedMailId) return;
+
 
       setIsLoadingMail(true);
       try {
