@@ -8,6 +8,6 @@
     <string name="enterYourPassword">Enter your password</string>
     <string name="signIn">Sign in</string>
     <string name="signInMsg">with your MeMail account</string>
-    <string name="meMailLogo">MeM ail logo</string>
+    <string name="meMailLogo">MeMail logo</string>
     <string name="goodToSeeYou">Good to see you!</string>
 </resources>
