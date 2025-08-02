@@ -1,0 +1,77 @@
+package com.advancedprog.memail.view;
+
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.EditText;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.advancedprog.memail.R;
+import com.advancedprog.memail.adapters.MailListAdapter;
+import com.advancedprog.memail.model.entity.Mail;
+import com.advancedprog.memail.model.entity.Token;
+import com.advancedprog.memail.viewmodel.MailViewModel;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class MailListActivity extends AppCompatActivity {
+
+    private RecyclerView recyclerView;
+    private MailListAdapter adapter;
+    private MailViewModel mailViewModel;
+    private EditText searchInput;
+
+    private Token token;
+    private int userId;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_mail_list);
+
+        recyclerView = findViewById(R.id.recyclerViewMails);
+        searchInput = findViewById(R.id.editTextSearch);
+
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        adapter = new MailListAdapter(new ArrayList<>());
+        recyclerView.setAdapter(adapter);
+
+        mailViewModel = new ViewModelProvider(this).get(MailViewModel.class);
+
+        // Get token and user ID from intent
+        String jwtToken = getIntent().getStringExtra("token");
+        userId = getIntent().getIntExtra("userId", -1);
+        token = new Token(0, jwtToken, 0, System.currentTimeMillis() + 3600000);
+
+        // Observe mails
+        mailViewModel.getAll().observe(this, mails -> {
+            if (mails != null) {
+                adapter.setMails(mails);
+            }
+        });
+
+        // Initial load
+        mailViewModel.getAllMails(token, new Mail());
+
+        // Search listener
+        searchInput.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+                String query = editable.toString();
+                if (query.isEmpty()) {
+                    mailViewModel.getAllMails(token, new Mail());
+                } else {
+                    mailViewModel.searchMails(token, query, null);
+                }
+            }
+        });
+    }
+}
