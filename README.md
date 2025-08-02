@@ -10,8 +10,8 @@ This project implements a modular fullstack Gmail-like mail system with:
 -  A **Node.js + Express REST API** to manage users, mails, labels, spam filtering, and favorites.
 -  A **React Frontend** simulating a Gmail-style user interface.
 - **Bootstrap** - A CSS framework for building responsive desktop websites
-> The system uses the MVC architecture and allows real-time validation between the Node.js backend and the C++ server over TCP.
-> -  An **Android App** built with MVVM + Room + Retrofit to send, receive, and search emails on mobile.
+- An **Android App** built with MVVM + Room + Retrofit to send, receive, and search emails on mobile.
+- The system uses the MVC architecture and allows real-time validation between the Node.js backend and the C++ server over TCP.
 -  **MongoDB** used for persistent storage of users, mails, labels, and drafts.
 
 
