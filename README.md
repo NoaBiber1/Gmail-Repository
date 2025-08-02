@@ -11,6 +11,11 @@ This project implements a modular fullstack Gmail-like mail system with:
 -  A **React Frontend** simulating a Gmail-style user interface.
 - **Bootstrap** - A CSS framework for building responsive desktop websites
 > The system uses the MVC architecture and allows real-time validation between the Node.js backend and the C++ server over TCP.
+> -  An **Android App** built with MVVM + Room + Retrofit to send, receive, and search emails on mobile.
+-  **MongoDB** used for persistent storage of users, mails, labels, and drafts.
+
+
+ןמ
 
 ---
 
@@ -21,6 +26,7 @@ This project implements a modular fullstack Gmail-like mail system with:
 - Custom routing in React using React Router.
 - Drafts and real-time spam filtering logic.
 - Advanced filters on backend (`/api/mails?isSpam=true&isFavorite=false`, etc).
+- MongoDB persistence with Mongoose (Node.js).
 
 ---
 
@@ -37,9 +43,13 @@ To simplify deployment and development, the system supports Docker Compose with 
 ```bash
 docker compose up --build
 ```
-2. Open the client in your browser:
+2. Open the client in your browser (for the react app):
 Navigate to `http://localhost:3000` to access the client application.
 
+3. Running Android App
+- Clone the project and open the Android module in Android Studio (branch Main)
+-  Make sure the backend is running (Docker Compose in step 1)
+- Click ▶️ Run from the top toolbar in Android Studio.
 
 
 ### Ports
@@ -73,7 +83,7 @@ curl -X GET "http://localhost:9090/api/mails/advanced?folder=inbox&isFavorite=tr
 ---
 
 
-##  User Operations
+##  User Operations Via React App
 
 ### Registration and Login
 
@@ -198,3 +208,6 @@ Located in the user window.
 
 When a user starts composing an email and leaves the window, the email is saved as a draft.
 Later, the user can continue writing and finish the email, or alternatively delete the draft.
+
+##  User Operations Via Android App - TODO
+
