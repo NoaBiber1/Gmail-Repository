@@ -1,3 +1,6 @@
+### Registration and Login
+Our app allows users to easily register and log in, both via the React and Android platforms, ensuring secure access to their MeMail account with a seamless authentication process.
+
 ### Registration and Login Via React App
 
 #### Create A New MeMail User:
