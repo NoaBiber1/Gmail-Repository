@@ -1,6 +1,6 @@
 const Mail = require('../models/mails');
 const User = require('../models/users');
-const Label = require('../models/labels'); // ודא שהשם תואם למודל שלך
+const Label = require('../models/labels');
 
 function authorizeOwnership(resource, userId, res) {
   if (resource.userId.toString() !== userId) {
