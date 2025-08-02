@@ -1,4 +1,4 @@
-### Registration and Login
+### Registration and Login Via React App
 
 #### Create A New MeMail User:
 <img width="750" height="300" alt="image" src="https://github.com/user-attachments/assets/579a6b8d-e92e-46d6-94fa-a532f1258655" />
@@ -12,3 +12,6 @@ Registers a new user by providing a unique username and password, creating an ac
 
 Authenticates an existing user by verifying their credentials and returning a valid access token.
 > To log in, you can go to the following API: `http://localhost:3000/login`
+
+
+### Registration and Login Via Android App
