@@ -15,7 +15,7 @@ This project implements a modular fullstack Gmail-like mail system with:
 -  **MongoDB** used for persistent storage of users, mails, labels, and drafts.
 
 
-ןמ
+
 
 ---
 
