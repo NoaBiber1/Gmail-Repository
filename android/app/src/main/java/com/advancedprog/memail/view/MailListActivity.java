@@ -20,6 +20,8 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
 import java.util.List;
+import android.widget.ImageButton;
+import android.widget.PopupMenu;
 
 public class MailListActivity extends AppCompatActivity {
 
@@ -83,6 +85,27 @@ public class MailListActivity extends AppCompatActivity {
             intent.putExtra("userId", userId);
             startActivity(intent);
         });
+
+        ImageButton userButton = findViewById(R.id.buttonUser);
+
+        userButton.setOnClickListener(v -> {
+            PopupMenu popup = new PopupMenu(MailListActivity.this, userButton);
+            popup.getMenuInflater().inflate(R.menu.user_menu, popup.getMenu());
+            popup.setOnMenuItemClickListener(item -> {
+                if (item.getItemId() == R.id.menu_logout) {
+                    // TODO:go back to login
+                    Toast.makeText(MailListActivity.this, "Logout, in future will go back to login", Toast.LENGTH_SHORT).show();
+                    /*Intent intent = new Intent(MailListActivity.this, LoginActivity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    return true;*/
+                }
+                return false;
+            });
+            popup.show();
+        });
+
+
     }
 
 }
