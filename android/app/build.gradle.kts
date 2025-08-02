@@ -38,7 +38,7 @@ dependencies {
     implementation(libs.constraintlayout)
     implementation(libs.room.common.jvm)
     implementation(libs.room.runtime.android)
-    annotationProcessor(libs.room.compiler) // ✅ זה מה שהיה חסר
+    annotationProcessor(libs.room.compiler)
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
     testImplementation(libs.junit)
