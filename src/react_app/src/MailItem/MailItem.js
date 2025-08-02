@@ -92,8 +92,16 @@ function MailItem({ mail, folder, isSelected, whenSelected, onMailDeleted, onMai
   return (
     <div
       className={`MailItem ${mailState.folder} ${isRead ? 'read' : 'unread'}`}
-      onClick={handleClick}
-    >
+onClick={(e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  handleClick();
+}}
+  onKeyDown={(e) => {
+    if (e.key === 'Enter') handleClick();
+  }}
+>
+
       <div className="MailItem-left">
         <input
           type="checkbox"

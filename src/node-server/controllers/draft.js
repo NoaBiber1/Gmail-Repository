@@ -1,35 +1,59 @@
-const draftModel = require('../models/draft');
+const Draft = require('../models/draft');
 
-exports.createDraft = (req, res) => {
+exports.createDraft = async (req, res) => {
   const { title = '', content = '', receiver = '' } = req.body;
   const sender = req.user.id;
-  const draft = draftModel.createDraft(title, content, receiver, sender);
-  res.status(201).json(draft);
+  try {
+    const draft = new Draft({ title, content, receiver, sender });
+    await draft.save();
+    res.status(201).json(draft);
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to create draft' });
+  }
 };
 
-exports.updateDraft = (req, res) => {
+exports.updateDraft = async (req, res) => {
   const { id } = req.params;
   const { title, content, receiver } = req.body;
   const sender = req.user.id;
-  const updated = draftModel.updateDraft(id, sender, title, content, receiver);
-  if (!updated) return res.status(404).json({ error: 'Draft not found' });
-  res.status(200).json(updated);
+  try {
+    const updated = await Draft.findOneAndUpdate(
+      { _id: id, sender },
+      { title, content, receiver },
+      { new: true }
+    );
+    if (!updated) return res.status(404).json({ error: 'Draft not found' });
+    res.status(200).json(updated);
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to update draft' });
+  }
 };
 
-exports.getDraftById = (req, res) => {
-  const draft = draftModel.getDraftById(req.params.id, req.user.id);
-  if (!draft) return res.status(404).json({ error: 'Draft not found' });
-  res.json(draft);
+exports.getDraftById = async (req, res) => {
+  try {
+    const draft = await Draft.findOne({ _id: req.params.id, sender: req.user.id });
+    if (!draft) return res.status(404).json({ error: 'Draft not found' });
+    res.json(draft);
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch draft' });
+  }
 };
 
-exports.deleteDraft = (req, res) => {
-  const success = draftModel.deleteDraft(req.params.id, req.user.id);
-  if (!success) return res.status(404).json({ error: 'Draft not found' });
-  res.status(204).send();
+exports.deleteDraft = async (req, res) => {
+  try {
+    const result = await Draft.deleteOne({ _id: req.params.id, sender: req.user.id });
+    if (result.deletedCount === 0) return res.status(404).json({ error: 'Draft not found' });
+    res.status(204).send();
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to delete draft' });
+  }
 };
 
-exports.getAllDrafts = (req, res) => {
-  const sender = req.user.id;
-  const drafts = draftModel.getDraftsBySender(sender);
-  res.json(drafts);
+exports.getAllDrafts = async (req, res) => {
+  try {
+    const drafts = await Draft.find({ sender: req.user.id });
+    res.json(drafts);
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch drafts' });
+  }
 };

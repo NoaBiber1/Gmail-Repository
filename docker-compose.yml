@@ -1,4 +1,14 @@
 services:
+  mongo:
+    image: mongo:latest
+    container_name: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - gmail-net
+
   cpp-server:
     build:
       context: ./src
@@ -24,6 +34,7 @@ services:
       - gmail-net
     depends_on:
       - cpp-server
+      - mongo  # ← נוספה תלות גם על mongo
 
   react-app:
     working_dir: /app
@@ -42,3 +53,6 @@ services:
 networks:
   gmail-net:
     driver: bridge
+
+volumes:
+  mongo-data:
