@@ -1,4 +1,4 @@
-### Managing emails
+### Managing emails Via React App
 
 #### Send A New Mail:
 Sends a new email by specifying the recipient, subject, and content. The mail is saved in the "Sent" folder.
