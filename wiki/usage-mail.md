@@ -1,3 +1,6 @@
+### Managing emails
+our app enables the users managing emails across various platforms, allowing you to efficiently send, edit, organize, and search your emails with ease
+
 ### Managing emails Via React App
 
 #### Send A New Mail:
