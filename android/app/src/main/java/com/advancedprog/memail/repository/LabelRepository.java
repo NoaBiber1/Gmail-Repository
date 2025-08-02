@@ -12,19 +12,17 @@ import com.advancedprog.memail.model.entity.Token;
 import java.util.List;
 
 public class LabelRepository {
-    private LabelDao dao;
-    private MutableLiveData<List<Label>> labelListData;
-    private LabelAPI api;
+    private final LabelDao dao;
+    private final LabelAPI api;
 
-    public LabelRepository(){
+    public LabelRepository() {
         AppDB db = AppDB.getInstance();
         this.dao = db.labelDao();
-        this.labelListData = new MutableLiveData<List<Label>>();
-        this.api = new LabelAPI(labelListData, dao);
+        this.api = new LabelAPI(dao);
     }
 
-    public LiveData<List<Label>> getAll(){
-        return labelListData;
+    public LiveData<List<Label>> getAll(int userId){
+        return dao.getAllLabels(userId);
     }
 
     public void getAllLabels(int userId, Token token) {
