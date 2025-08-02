@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
-    
+
     <application
         android:name=".MeMailApplication"
         android:allowBackup="true"
@@ -16,15 +16,20 @@
         android:theme="@style/Theme.MeMail"
         tools:targetApi="31"
         android:usesCleartextTraffic="true">
+
+        <!-- הפעילות הראשית -->
         <activity
             android:name=".view.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- הפעילות של כתיבת מייל -->
+        <activity android:name=".view.ComposeMailActivity" />
+
     </application>
 
 </manifest>

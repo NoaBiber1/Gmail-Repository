@@ -12,7 +12,7 @@ import com.advancedprog.memail.model.entity.User;
 import com.advancedprog.memail.viewmodel.TokenViewModel;
 
 public class EnterPasswordActivity extends AppCompatActivity {
-    private EditText passwordEditText;
+/*    private EditText passwordEditText;
     private Button nextButton;
     private String email;
 
@@ -50,5 +50,5 @@ public class EnterPasswordActivity extends AppCompatActivity {
             }
         });
 
-    }
+    }*/
 }
