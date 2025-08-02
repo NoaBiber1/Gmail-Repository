@@ -29,6 +29,7 @@
 
         <!-- הפעילות של כתיבת מייל -->
         <activity android:name=".view.ComposeMailActivity" />
+        <activity android:name=".view.MailListActivity" />
 
     </application>
 
