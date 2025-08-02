@@ -1,21 +1,14 @@
-const users = require('./users')  //get all the users
-const blacklistedTokens = new Set();
+const mongoose = require('mongoose');
 
-const login = (username, password) => {
-    const user = users.getAllUsers().find(u => u.username === username && u.password === password);
-    if (!user) {  //user not found
-        return null;
-    }
-    return user;
-}
+const tokenSchema = new mongoose.Schema({
+  token: { type: String, required: true },
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  createdAt: { type: Date, default: Date.now, expires: '7d' }
+});
 
-const blacklistToken = (token) => {
-  blacklistedTokens.add(token);
+tokenSchema.statics.isTokenBlacklisted = async function (token) {
+  const found = await this.findOne({ token });
+  return !!found;
 };
 
-const isTokenBlacklisted = (token) => {
-  return blacklistedTokens.has(token);
-};
-
-
-module.exports = {  blacklistToken,  isTokenBlacklisted,  login};
+module.exports = mongoose.model('Token', tokenSchema);

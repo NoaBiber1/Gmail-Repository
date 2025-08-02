@@ -3,6 +3,7 @@ package com.advancedprog.memail.model;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
+import androidx.room.TypeConverters;
 
 import com.advancedprog.memail.MeMailApplication;
 import com.advancedprog.memail.model.dao.DraftDao;
@@ -15,7 +16,11 @@ import com.advancedprog.memail.model.entity.Label;
 import com.advancedprog.memail.model.entity.Mail;
 import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.model.entity.User;
+import com.advancedprog.memail.model.helpers.Converters;
+
 @Database(entities = {User.class, Mail.class, Label.class, Draft.class, Token.class}, version = 1)
+@TypeConverters({Converters.class})
+
 public abstract class AppDB extends RoomDatabase {
     private static AppDB INSTANCE;
 

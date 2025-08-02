@@ -12,7 +12,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class EnterMailActivity extends AppCompatActivity {
 
-    private boolean isValidEmail(CharSequence email) {
+/*    private boolean isValidEmail(CharSequence email) {
         return email != null && Patterns.EMAIL_ADDRESS.matcher(email).matches(); //todo check if we can use Android SDK
     }
 
@@ -29,7 +29,7 @@ public class EnterMailActivity extends AppCompatActivity {
         this.createAccountButton = findViewById(R.id.createAccountButton);
         this.nextButton = findViewById(R.id.nextButton);
 
-        createAccountButton.setOnClickListener(v -> { //Go to register page
+         createAccountButton.setOnClickListener(v -> { //Go to register page
             Intent intent = new Intent(EnterMailActivity.this, RegisterPageActivity.class);
             startActivity(intent);
         });
@@ -46,5 +46,5 @@ public class EnterMailActivity extends AppCompatActivity {
                 Toast.makeText(EnterMailActivity.this, "Invalid email", Toast.LENGTH_SHORT).show();
             }
         });
-    }
+    }*/
 }
