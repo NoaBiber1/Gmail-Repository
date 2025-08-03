@@ -10,6 +10,47 @@
     <string name="signInMsg">with your MeMail account</string>
     <string name="meMailLogo">MeMail logo</string>
     <string name="goodToSeeYou">Good to see you!</string>
+
+    <!--Register Page strings-->
+    <string name="create_a_memail_account">Create a MeMail Account</string>
+    <string name="enter_your_name">Enter your name</string>
+    <string name="first_name">First name</string>
+    <string name="last_name_optional">Last name (optional)</string>
+    <string name="memail_s_logo">MeMail\'s logo</string>
+    <string name="basic_information">Basic information</string>
+    <string name="enter_your_birthday_and_gender">Enter your birthday and gender</string>
+    <string name="enter_your_birthday">Enter your birthday</string>
+    <string name="day">Day</string>
+    <string name="year">Year</string>
+    <string name="choose_your_memail_address">Choose your MeMail address</string>
+    <string name="create_your_unique_memail_address">Create your unique MeMail address</string>
+    <string name="create_a_memail_address">Create a MeMail address</string>
+    <string name="you_can_use_letter_numbers_periods"><![CDATA[You can use letter, numbers & periods]]></string>
+    <string name="create_a_strong_password">Create a strong password</string>
+    <string name="create_a_strong_password_with_a_mix_of_letters_numbers_and_symbols">Create a strong password with a mix of letters, numbers and symbols</string>
+    <string name="password">Password</string>
+    <string name="pass_syntax_instructions">Your password must be 8-20 characters long, contain letters and numbers, and must not contain spaces, special characters, or emoji.</string>
+    <string-array name="gender_options">
+        <item>Select your gender</item>
+        <item>Male</item>
+        <item>Female</item>
+        <item>Rather not say</item>
+    </string-array>
+    <string-array name="month_options">
+        <item>Month</item>
+        <item>January</item>
+        <item>February</item>
+        <item>March</item>
+        <item>April</item>
+        <item>May</item>
+        <item>June</item>
+        <item>July</item>
+        <item>August</item>
+        <item>September</item>
+        <item>October</item>
+        <item>November</item>
+        <item>December</item>
+    </string-array>
     <string name="defaultSenderName">Sender Name</string>
     <string name="defaultTime">10:00 AM</string>
     <string name="defaultTitle">Title</string>

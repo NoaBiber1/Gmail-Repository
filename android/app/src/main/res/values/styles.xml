@@ -47,6 +47,56 @@
         <item name="android:layout_marginBottom">16dp</item>
     </style>
 
+    <!--Register Page assets-->
+    <style name="registerHeader">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">38dp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">25sp</item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="registerInstruction">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/gray</item>
+    </style>
+
+    <style name="logoHeader">
+        <item name="android:layout_width">201dp</item>
+        <item name="android:layout_height">96dp</item>
+        <item name="android:layout_marginTop">52dp</item>
+    </style>
+
+    <style name="nextBtn">
+        <item name="android:backgroundTint">@color/btnBlue</item>
+        <item name="android:textColor">@color/btnBlueText</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="genderTextField">
+        <item name="android:textColor">@color/gray</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:layout_width">340dp</item>
+        <item name="android:layout_height">60dp</item>
+        <item name="android:layout_marginTop">20dp</item>
+    </style>
+
+    <style name="birthdayTextField">
+        <item name="android:textColor">@color/gray</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:layout_width">100dp</item>
+        <item name="android:layout_height">60dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:layout_margin">10dp</item>
+        <item name="android:layout_weight">1</item>
+    </style>
+
+
     <style name="mailItemSenderName">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_weight">1</item>
