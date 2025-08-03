@@ -3,16 +3,13 @@ package com.advancedprog.memail.adapters;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.advancedprog.memail.R;
-import com.advancedprog.memail.model.entity.Label;
 import com.advancedprog.memail.model.entity.LabelMenuItem;
-import com.advancedprog.memail.model.entity.MenuItem;
 
 import java.util.ArrayList;
 import java.util.List;

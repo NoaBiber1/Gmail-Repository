@@ -15,4 +15,5 @@
     <string name="defaultTitle">Title</string>
     <string name="defaultContent">Content...</string>
     <string name="defaultLabelName">Label Name</string>
+    <string name="addLabelButton">New Label</string>
 </resources>
