@@ -6,12 +6,20 @@ import android.os.Bundle;
 import android.util.Patterns;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
 
 import java.util.regex.Matcher;
 
+import com.advancedprog.memail.MeMailApplication;
 import com.advancedprog.memail.R;
-import com.advancedprog.memail.model.api.UserAPI;
 import com.advancedprog.memail.model.helpers.ValidateMailSelection;
+import com.advancedprog.memail.model.route.UserRoute;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class ChooseMailActivity extends Activity {
 
@@ -29,28 +37,39 @@ public class ChooseMailActivity extends Activity {
             boolean isSyntaxValid = m.matches();
             String invalidSyntaxMsg = "Sorry, only letters (a-z), numbers (0-9), and periods (.) are allowed.";
             String mailTakenMsg = "That mail address is taken. Try another.";
-            UserAPI api = UserAPI.getUserAPI();
 
             if (!isSyntaxValid) {
                 chooseMail.setError(invalidSyntaxMsg);
+                return;
             }
 
+            UserRoute route = MeMailApplication.getRetrofit().create(UserRoute.class);
             //checks with the server if the mail address is already taken
-            api.isAddressTaken(new ValidateMailSelection(mail));
-            if(api.isTaken()) {
-                chooseMail.setError(mailTakenMsg);
-            }
+            Call<Void> call = route.isAddressTaken(new ValidateMailSelection(mail));
+            call.enqueue(new Callback<>() {
+                @Override
+                public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> response) {
+                    //address is already taken scenario
+                    if (!response.isSuccessful()) {
+                        chooseMail.setError(mailTakenMsg);
+                        return;
+                    }
+                    //address is available scenario
+                    Intent intent = new Intent(ChooseMailActivity.this,
+                            ChoosePassActivity.class);
+                    intent.putExtras(getIntent());
+                    intent.putExtra("username", mail);
+                    startActivity(intent);
+                    finish();
+                }
 
-            if (isSyntaxValid && !api.isTaken()) {
-                getIntent().putExtra("username", mail);
-                setResult(RESULT_OK, getIntent());
-
-                //starts the next activity and passes current and previous data
-                Intent intent = new Intent(this, ChoosePassActivity.class);
-                intent.putExtras(getIntent());
-                startActivity(intent);
-                finish();
-            }
+                @Override
+                public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
+                    Toast.makeText(ChooseMailActivity.this,
+                        "Network error, please try again",
+                        Toast.LENGTH_SHORT).show();
+                }
+            });
         });
     }
 }
