@@ -31,9 +31,6 @@ public class DateAndGenActivity extends Activity {
         chooseMonth.setAdapter(monthHintAdapter);
         chooseGender.setAdapter(genderHintAdapter);
 
-        Intent intent = new Intent(this, EnterNameActivity.class);
-        startActivity(intent);
-
         Button dateAndGenBtn = findViewById(R.id.dateAndGenBtn);
         //user wish to proceed to next registration page scenario
         dateAndGenBtn.setOnClickListener(view -> {
@@ -47,11 +44,16 @@ public class DateAndGenActivity extends Activity {
 
             //valid input scenario
             if (isDateValid && !gender.equals(noGenSelected)) {
-                getIntent().putExtra("birthDay", day);
-                getIntent().putExtra("birthMonth", month);
-                getIntent().putExtra("birthYear", year);
+                getIntent().putExtra("day", day);
+                getIntent().putExtra("month", month);
+                getIntent().putExtra("year", year);
                 getIntent().putExtra("gender", gender);
                 setResult(RESULT_OK, getIntent());
+
+                //starts the next activity and passes current and previous data
+                Intent intent = new Intent(this, ChooseMailActivity.class);
+                intent.putExtras(getIntent());
+                startActivity(intent);
                 finish();
             }
             //invalid date and gender scenario
