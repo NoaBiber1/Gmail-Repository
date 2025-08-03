@@ -21,26 +21,18 @@ public class EnterNameActivity extends Activity {
             EditText chooseSurname = findViewById(R.id.chooseSurname);
             String firstName = chooseName.getText().toString();
             String surname =  chooseSurname.getText().toString();
-            String fullName;
 
             //no name entered scenario, a fitting warning will be shown
             if(firstName.isEmpty()) {
                 chooseName.setError("Enter first name");
             } else { //valid name chosen scenario
-                fullName = this.createFullName(firstName, surname);
-                getIntent().putExtra("name", fullName);
+                getIntent().putExtra("name", firstName);
+                if(!surname.isEmpty()) {
+                    getIntent().putExtra("surname", firstName);
+                }
                 setResult(RESULT_OK, getIntent());
                 finish();
             }
         });
-    }
-
-    //creates the full name's string based on the user input
-    private String createFullName(String firstName, String surname) {
-        if(surname.isEmpty()) {
-            return firstName;
-        } else {
-            return firstName + " " + surname;
-        }
     }
 }

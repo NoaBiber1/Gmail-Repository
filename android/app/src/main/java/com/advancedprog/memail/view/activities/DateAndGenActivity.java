@@ -47,9 +47,9 @@ public class DateAndGenActivity extends Activity {
 
             //valid input scenario
             if (isDateValid && !gender.equals(noGenSelected)) {
-                getIntent().putExtra("birthDay", day);
-                getIntent().putExtra("birthMonth", month);
-                getIntent().putExtra("birthYear", year);
+                getIntent().putExtra("day", day);
+                getIntent().putExtra("month", month);
+                getIntent().putExtra("year", year);
                 getIntent().putExtra("gender", gender);
                 setResult(RESULT_OK, getIntent());
                 finish();
