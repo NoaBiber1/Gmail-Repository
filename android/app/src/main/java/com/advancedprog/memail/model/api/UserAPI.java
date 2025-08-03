@@ -65,4 +65,12 @@ public class UserAPI {
             }
         });
     }
+
+    public static UserAPI getUserAPI() {
+        return new UserAPI(new MutableLiveData<>(false));
+    }
+
+    public Boolean isTaken() {
+        return isTakenData.getValue();
+    }
 }

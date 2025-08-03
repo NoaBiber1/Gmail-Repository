@@ -10,6 +10,8 @@ import android.widget.EditText;
 import java.util.regex.Matcher;
 
 import com.advancedprog.memail.R;
+import com.advancedprog.memail.model.api.UserAPI;
+import com.advancedprog.memail.model.helpers.ValidateMailSelection;
 
 public class ChooseMailActivity extends Activity {
 
@@ -27,19 +29,25 @@ public class ChooseMailActivity extends Activity {
             String mail = chooseMail.getText().toString();
             //using java's regex library, we check if the chosen mail is valid (syntax wise)
             Matcher m = Patterns.EMAIL_ADDRESS.matcher(mail);
-            boolean isSyntaxValid = m.matches(), isTaken = false;
+            boolean isSyntaxValid = m.matches();
             String invalidSyntaxMsg = "Sorry, only letters (a-z), numbers (0-9), and periods (.) are allowed.";
             String mailTakenMsg = "That mail address is taken. Try another.";
+            UserAPI api = UserAPI.getUserAPI();
 
-            if (isSyntaxValid && !isTaken) {
+            if (!isSyntaxValid) {
+                chooseMail.setError(invalidSyntaxMsg);
+            }
+
+            //checks with the server if the mail address is already taken
+            api.isAddressTaken(new ValidateMailSelection(mail));
+            if(api.isTaken()) {
+                chooseMail.setError(mailTakenMsg);
+            }
+
+            if (isSyntaxValid && !api.isTaken()) {
                 getIntent().putExtra("username", mail);
                 setResult(RESULT_OK, getIntent());
                 finish();
-            }
-            if (!isSyntaxValid) {
-                chooseMail.setError(invalidSyntaxMsg);
-            } else if(isTaken) { //TODO: check if a mail address is already taken via server
-                chooseMail.setError(mailTakenMsg);
             }
         });
     }

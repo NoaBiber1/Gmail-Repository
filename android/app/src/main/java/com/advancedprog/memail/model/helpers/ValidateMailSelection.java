@@ -7,8 +7,9 @@ public class ValidateMailSelection {
     public int step;
     public String username;
 
-    public ValidateMailSelection(int step, String username) {
-        this.step = step;
+    public ValidateMailSelection(String username) {
+        //fitting step for server request
+        this.step = 2;
         this.username = username;
     }
 }
