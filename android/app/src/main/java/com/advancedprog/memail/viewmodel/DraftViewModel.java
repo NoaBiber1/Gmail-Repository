@@ -2,6 +2,7 @@ package com.advancedprog.memail.viewmodel;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.ViewModel;
 
 import com.advancedprog.memail.model.entity.Draft;
 import com.advancedprog.memail.model.entity.Token;
@@ -9,7 +10,7 @@ import com.advancedprog.memail.repository.DraftRepository;
 
 import java.util.List;
 
-public class DraftViewModel {
+public class DraftViewModel extends ViewModel {
     DraftRepository draftRepository;
     LiveData<List<Draft>> draftData;
 

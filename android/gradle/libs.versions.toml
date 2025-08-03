@@ -1,5 +1,5 @@
 [versions]
-agp = "8.7.1"
+agp = "8.7.3"
 junit = "4.13.2"
 junitVersion = "1.2.1"
 espressoCore = "3.6.1"
@@ -10,6 +10,7 @@ constraintlayout = "2.1.4"
 retrofit = "2.9.0"
 roomCommonJvm = "2.7.2"
 roomRuntimeAndroid = "2.7.2"
+roomCompiler = "2.7.2" # ✅ הוספת השורה הזו
 
 [libraries]
 converter-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "retrofit" }
@@ -23,7 +24,7 @@ constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayo
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 room-common-jvm = { group = "androidx.room", name = "room-common-jvm", version.ref = "roomCommonJvm" }
 room-runtime-android = { group = "androidx.room", name = "room-runtime-android", version.ref = "roomRuntimeAndroid" }
+room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "roomCompiler" } # ✅ הוספת השורה הזו
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-

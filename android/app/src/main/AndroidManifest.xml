@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
-
+    
     <application
         android:name=".MeMailApplication"
         android:allowBackup="true"
@@ -37,6 +37,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- הפעילות של כתיבת מייל -->
+        <activity android:name=".view.ComposeMailActivity" />
+        <activity android:name=".view.MailListActivity" />
+
     </application>
 
 </manifest>

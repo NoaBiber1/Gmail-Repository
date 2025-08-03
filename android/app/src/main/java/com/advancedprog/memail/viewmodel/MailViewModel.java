@@ -1,6 +1,7 @@
 package com.advancedprog.memail.viewmodel;
 
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.ViewModel;
 
 import com.advancedprog.memail.model.entity.EnhancedMail;
 import com.advancedprog.memail.model.entity.Mail;
@@ -9,7 +10,7 @@ import com.advancedprog.memail.repository.MailRepository;
 
 import java.util.List;
 
-public class MailViewModel {
+public class MailViewModel extends ViewModel {
     MailRepository mailRepository;
     LiveData<List<Mail>> mailData;
     LiveData<EnhancedMail> enhancedMailData;

@@ -1,40 +1,51 @@
 const jwt = require('jsonwebtoken');
-const tokenModel = require('../models/tokens');
+const bcrypt = require('bcrypt');
+const User = require('../models/users');
+const Token = require('../models/tokens');
 require('dotenv').config();
 
-const SECRET_KEY = process.env.JWT_SECRET; // secert is saved in .env
+const SECRET_KEY = process.env.JWT_SECRET;
 
-exports.login = (req, res) => {
+exports.login = async (req, res) => {
   const { username, password } = req.body;
 
-  // validation 
   if (!username || !password) {
     return res.status(400).json({ error: 'Username and password are required' });
   }
 
-  // check if user exists
-const user = tokenModel.login(username, password);
-  if (!user) {
-    return res.status(401).json({ error: 'Invalid username or password' });
+  try {
+    const user = await User.findOne({ username });
+    if (!user) {
+      return res.status(401).json({ error: 'Invalid username or password' });
+    }
+
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch) {
+      return res.status(401).json({ error: 'Invalid username or password' });
+    }
+
+    const token = jwt.sign(
+      { id: user._id.toString(), username: user.username },
+      SECRET_KEY,
+      { expiresIn: '1h' }
+    );
+
+    // לא שומרים במסד בזמן login — רק מחזירים ללקוח
+    res.status(200).json({ token });
+  } catch (err) {
+    res.status(500).json({ error: 'Internal server error' });
   }
-
-  // create JWT
-  const token = jwt.sign(
-    { id: user.id, username: user.username },
-    SECRET_KEY,
-    { expiresIn: '1h' }
-  );
-
-  //return the token only (not the pass)
-  res.status(200).json({ token });
 };
 
-
-exports.logout = (req, res) => {
+exports.logout = async (req, res) => {
   const token = req.headers['authorization']?.split(' ')[1];
   if (token) {
-    tokenModel.blacklistToken(token);
+    try {
+      const payload = jwt.verify(token, SECRET_KEY);
+      await Token.create({ token, userId: payload.id }); // סימון הטוקן כמבוטל
+    } catch (err) {
+      // טוקן לא תקין? מתעלמים
+    }
   }
-  res.status(200).json({ message: "Logout successful" });
+  res.status(200).json({ message: 'Logout successful' });
 };
-

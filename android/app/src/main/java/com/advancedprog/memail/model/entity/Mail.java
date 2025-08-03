@@ -1,23 +1,25 @@
 package com.advancedprog.memail.model.entity;
 
 import androidx.room.Entity;
+import androidx.room.PrimaryKey;
 
 import java.util.Date;
 
 
-@Entity(primaryKeys = {"id", "label"})
+@Entity
 public class Mail {
-    private final Integer id;
+    @PrimaryKey
+    private Integer id;
 
-    private final Integer sender;
+    private Integer sender;
 
-    private final Integer receiver;
+    private Integer receiver;
 
     private String title;
 
     private String content;
 
-    private final Date time;
+    private Date time;
 
     private String folder;
 
@@ -27,7 +29,7 @@ public class Mail {
 
     private Boolean isSpam;
 
-    private final Integer label;
+    private Integer label;
 
     private Integer draftId;
 
@@ -46,6 +48,20 @@ public class Mail {
         this.isSpam = isSpam;
         this.label = label;
         this.draftId = draftId;
+    }
+    public Mail() {
+        this.id = 0;
+        this.sender = 0;
+        this.receiver = 0;
+        this.title = "";
+        this.content = "";
+        this.time = new Date();
+        this.folder = "";
+        this.isRead = false;
+        this.isFavorite = false;
+        this.isSpam = false;
+        this.label = 0;
+        this.draftId = null;
     }
 
     public Integer getId() {
@@ -107,4 +123,40 @@ public class Mail {
     public Integer getDraftId() {
         return draftId;
     }
+public void setSender(Integer sender) {
+    this.sender = sender;
 }
+
+public void setReceiver(Integer receiver) {
+    this.receiver = receiver;
+}
+
+public void setTitle(String title) {
+    this.title = title;
+}
+
+public void setContent(String content) {
+    this.content = content;
+}
+
+public void setTime(Date time) {
+    this.time = time;
+}
+
+public void setFolder(String folder) {
+    this.folder = folder;
+}
+
+public void setLabel(Integer label) {
+    this.label = label;
+}
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public void setDraftId(Integer draftId) {
+        this.draftId = draftId;
+    }
+
+}
+
