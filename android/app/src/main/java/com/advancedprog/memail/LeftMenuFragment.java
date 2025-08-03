@@ -72,6 +72,16 @@ public class LeftMenuFragment extends Fragment {
             adapter.setItems(allItems);
         });
 
+        adapter.setOnLabelClickListener(item -> {
+            if (item.getType() == LabelMenuItem.TYPE_FIXED_FOLDER) {
+                String folder = item.getName();
+                ((MailListActivity) requireActivity()).loadMailsByFolder(folder);
+            } else {
+                int labelId = Integer.parseInt(item.getId());
+                ((MailListActivity) requireActivity()).loadMailsByLabel(labelId);
+            }
+        });
+
         return view;
     }
 }
