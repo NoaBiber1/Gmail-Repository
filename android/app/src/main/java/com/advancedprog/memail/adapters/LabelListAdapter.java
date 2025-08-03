@@ -21,6 +21,16 @@ public class LabelListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
     private static final int TYPE_FIXED_FOLDER = LabelMenuItem.TYPE_FIXED_FOLDER;
     private static final int TYPE_USER_LABEL = LabelMenuItem.TYPE_USER_LABEL;
 
+    private OnLabelClickListener listener;
+
+    public interface OnLabelClickListener {
+        void onLabelClick(LabelMenuItem item);
+    }
+
+    public void setOnLabelClickListener(OnLabelClickListener listener) {
+        this.listener = listener;
+    }
+
     public void setItems(List<LabelMenuItem> items) {
         this.items = items;
         notifyDataSetChanged();
@@ -50,8 +60,18 @@ public class LabelListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
         LabelMenuItem item = items.get(position);
         if (holder instanceof FixedFolderViewHolder) {
             ((FixedFolderViewHolder) holder).bind(item);
+            holder.itemView.setOnClickListener(v -> {
+                if (listener != null) {
+                    listener.onLabelClick(item);
+                }
+            });
         } else if (holder instanceof UserLabelViewHolder) {
             ((UserLabelViewHolder) holder).bind(item);
+            holder.itemView.setOnClickListener(v -> {
+                if (listener != null) {
+                    listener.onLabelClick(item);
+                }
+            });
         }
     }
 
