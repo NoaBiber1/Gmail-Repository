@@ -18,7 +18,7 @@ public class MainActivity extends AppCompatActivity {
 
         // TODO: remove these lines - just for test
         String jwtToken = getIntent().getStringExtra("token");
-        Intent intent = new Intent(this, ComposeMailActivity.class);
+        Intent intent = new Intent(this, MailListActivity.class);
         startActivity(intent);
 
         setContentView(R.layout.activity_main);

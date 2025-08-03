@@ -10,4 +10,5 @@
     <color name="inputTextColor">#000000</color>
     <color name="mailItemTimeColor">#888888</color>
     <color name="mailItemContentColor">#555555</color>
+    <color name="purple_500">#6200EE</color>
 </resources>
