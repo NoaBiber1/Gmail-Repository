@@ -11,17 +11,14 @@ import com.advancedprog.memail.repository.LabelRepository;
 import java.util.List;
 
 public class LabelViewModel extends ViewModel {
+    private final LabelRepository repository;
 
-    private LabelRepository repository;
-    private LiveData<List<Label>> labels;
-
-    public LabelViewModel(){
+    public LabelViewModel() {
         this.repository = new LabelRepository();
-        this.labels = repository.getAll();
     }
 
-    public LiveData<List<Label>> getLabels() {
-        return labels;
+    public LiveData<List<Label>> getLabels(int userId) {
+        return repository.getAll(userId);
     }
 
     public void getAllLabels(int userId, Token token) {
@@ -42,5 +39,9 @@ public class LabelViewModel extends ViewModel {
 
     public void deleteLabel(int labelId, int userId, Token token) {
         repository.deleteLabel(labelId, userId, token);
+    }
+
+    public void refreshFromServer(int userId, Token token) {
+        repository.getAllLabels(userId, token);
     }
 }

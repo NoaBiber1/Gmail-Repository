@@ -1,5 +1,6 @@
 package com.advancedprog.memail.model.dao;
 
+import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
@@ -7,17 +8,16 @@ import androidx.room.Query;
 import androidx.room.Update;
 
 import com.advancedprog.memail.model.entity.Label;
-import com.advancedprog.memail.model.entity.Mail;
 
 import java.util.List;
 
 @Dao
 public interface LabelDao {
     @Query("SELECT * FROM Label WHERE userId = :userId")
-    List<Label> getAllLabels(int userId);
+    LiveData<List<Label>> getAllLabels(int userId);
 
-    @Query("SELECT * FROM Label WHERE  id = :id")
-    Label getLabelByID(int id);
+    @Query("SELECT * FROM Label WHERE id = :id")
+    LiveData<Label> getLabelByID(int id);
 
     @Insert
     void insert(Label... labels);
