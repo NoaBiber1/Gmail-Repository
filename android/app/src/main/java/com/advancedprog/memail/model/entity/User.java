@@ -20,6 +20,7 @@ public class User {
     private String username;
     private String password;
     private String confirmPassword;
+    private String avatar = "temp";
 
     public User(Intent intent) {
         Bundle extras = intent.getExtras();
@@ -47,7 +48,8 @@ public class User {
                         ", year=" + year +
                         ", username=" + username +
                         ", password=" + password +
-                        ", confirmPassword=" + confirmPassword);
+                        ", confirmPassword=" + confirmPassword +
+                        ", avatar =" + avatar);
 
     }
 
@@ -60,7 +62,8 @@ public class User {
             int year,
             String username,
             String password,
-            String confirmPassword
+            String confirmPassword,
+            String avatar
     ) {
         this.name = name;
         this.surname = surname;
@@ -71,6 +74,7 @@ public class User {
         this.username = username;
         this.password = password;
         this.confirmPassword = confirmPassword;
+        this.avatar = avatar;
     }
 
     public int getId() {
@@ -111,6 +115,10 @@ public class User {
 
     public String getConfirmPassword() {
         return confirmPassword;
+    }
+
+    public  String getAvatar() {
+        return avatar;
     }
 
     public void setId(int id) {

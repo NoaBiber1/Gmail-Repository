@@ -1,6 +1,7 @@
 package com.advancedprog.memail.view.activities;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -21,6 +22,7 @@ public class EnterNameActivity extends Activity {
             EditText chooseSurname = findViewById(R.id.chooseSurname);
             String firstName = chooseName.getText().toString();
             String surname =  chooseSurname.getText().toString();
+            boolean isDone = false;
 
             //no name entered scenario, a fitting warning will be shown
             if(firstName.isEmpty()) {
@@ -31,6 +33,12 @@ public class EnterNameActivity extends Activity {
                     getIntent().putExtra("surname", firstName);
                 }
                 setResult(RESULT_OK, getIntent());
+                isDone = true;
+            }
+            if(isDone) {
+                Intent intent = new Intent(this, DateAndGenActivity.class);
+                intent.putExtras(getIntent());
+                startActivity(intent);
                 finish();
             }
         });

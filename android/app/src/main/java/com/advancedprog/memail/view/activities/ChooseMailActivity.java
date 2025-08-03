@@ -20,9 +20,6 @@ public class ChooseMailActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_choose_mail);
 
-        Intent intent = new Intent(this, DateAndGenActivity.class);
-        startActivity(intent);
-
         Button btn = findViewById(R.id.chooseMailBtn);
         btn.setOnClickListener(view -> {
             EditText chooseMail = findViewById(R.id.chooseMail);
@@ -47,6 +44,11 @@ public class ChooseMailActivity extends Activity {
             if (isSyntaxValid && !api.isTaken()) {
                 getIntent().putExtra("username", mail);
                 setResult(RESULT_OK, getIntent());
+
+                //starts the next activity and passes current and previous data
+                Intent intent = new Intent(this, ChoosePassActivity.class);
+                intent.putExtras(getIntent());
+                startActivity(intent);
                 finish();
             }
         });
