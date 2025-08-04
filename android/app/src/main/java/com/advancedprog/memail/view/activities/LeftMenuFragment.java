@@ -1,4 +1,4 @@
-package com.advancedprog.memail;
+package com.advancedprog.memail.view.activities;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -18,6 +18,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.advancedprog.memail.adapters.LabelListAdapter;
 import com.advancedprog.memail.model.entity.LabelMenuItem;
 import com.advancedprog.memail.viewmodel.LabelViewModel;
+
+import com.advancedprog.memail.R;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -77,7 +79,7 @@ public class LeftMenuFragment extends Fragment {
                 String folder = item.getName();
                 ((MailListActivity) requireActivity()).loadMailsByFolder(folder);
             } else {
-                int labelId = Integer.parseInt(item.getId());
+                int labelId = item.getLabel().getId();
                 ((MailListActivity) requireActivity()).loadMailsByLabel(labelId);
             }
         });

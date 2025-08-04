@@ -38,9 +38,8 @@
             </intent-filter>
         </activity>
 
-        <!-- הפעילות של כתיבת מייל -->
         <activity android:name=".view.ComposeMailActivity" />
-        <activity android:name=".view.MailListActivity" />
+        <activity android:name=".view.activities.MailListActivity" />
 
     </application>
 

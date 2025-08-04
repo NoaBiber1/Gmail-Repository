@@ -1,4 +1,4 @@
-package com.advancedprog.memail.view;
+package com.advancedprog.memail.view.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -15,11 +15,12 @@ import com.advancedprog.memail.R;
 import com.advancedprog.memail.adapters.MailListAdapter;
 import com.advancedprog.memail.model.entity.Mail;
 import com.advancedprog.memail.model.entity.Token;
+import com.advancedprog.memail.view.ComposeMailActivity;
 import com.advancedprog.memail.viewmodel.MailViewModel;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
-import java.util.List;
+
 import android.widget.ImageButton;
 import android.widget.PopupMenu;
 
