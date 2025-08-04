@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.util.Log;
 
 import androidx.room.Entity;
+import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
 @Entity
@@ -78,6 +79,7 @@ public class User {
     }
 
     //Login constructor
+    @Ignore
     public User(String username, String password) {
         this.username = username;
         this.password = password;

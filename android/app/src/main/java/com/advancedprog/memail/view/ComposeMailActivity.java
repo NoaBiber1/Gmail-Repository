@@ -88,7 +88,7 @@ public class ComposeMailActivity extends AppCompatActivity {
             }*/
 
             //TODO: develop one more endPoint to send mail by emails
-            Mail mail = new Mail(1, userId, 1, subject, body, new Date(), "sent", false, false, false, 0, 0);
+            Mail mail = new Mail(userId, 1, subject, body, new Date(), "sent", false, false, false, 0, 0);
             mailViewModel.sendMail(token, mail);
             Toast.makeText(this, "Mail sent to: " + to, Toast.LENGTH_SHORT).show();
             finish();

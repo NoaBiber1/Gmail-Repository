@@ -1,6 +1,7 @@
 package com.advancedprog.memail.model.entity;
 
 import androidx.room.Entity;
+import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
 import java.util.Date;
@@ -8,7 +9,7 @@ import java.util.Date;
 
 @Entity
 public class Mail {
-    @PrimaryKey
+    @PrimaryKey(autoGenerate = true)
     private Integer id;
 
     private Integer sender;
@@ -33,10 +34,9 @@ public class Mail {
 
     private Integer draftId;
 
-    public Mail(int id, int sender, int receiver, String title, String content, Date time,
+    public Mail(int sender, int receiver, String title, String content, Date time,
                 String folder, boolean isRead, boolean isFavorite, boolean isSpam, int label,
                 Integer draftId) {
-        this.id = id;
         this.sender = sender;
         this.receiver = receiver;
         this.title = title;
@@ -49,8 +49,8 @@ public class Mail {
         this.label = label;
         this.draftId = draftId;
     }
+    @Ignore
     public Mail() {
-        this.id = 0;
         this.sender = 0;
         this.receiver = 0;
         this.title = "";
@@ -61,6 +61,38 @@ public class Mail {
         this.isFavorite = false;
         this.isSpam = false;
         this.label = 0;
+        this.draftId = null;
+    }
+
+    //folder query
+    @Ignore
+    public Mail(int receiver, String folder) {
+        this.sender = 0;
+        this.receiver = receiver;
+        this.title = "";
+        this.content = "";
+        this.time = new Date();
+        this.folder = folder;
+        this.isRead = false;
+        this.isFavorite = false;
+        this.isSpam = false;
+        this.label = 0;
+        this.draftId = null;
+    }
+
+    //label query
+    @Ignore
+    public Mail(int receiver, Integer label) {
+        this.sender = 0;
+        this.receiver = receiver;
+        this.title = "";
+        this.content = "";
+        this.time = new Date();
+        this.folder = "";
+        this.isRead = false;
+        this.isFavorite = false;
+        this.isSpam = false;
+        this.label = label;
         this.draftId = null;
     }
 

@@ -94,20 +94,26 @@ public class MailListActivity extends AppCompatActivity {
             popup.getMenuInflater().inflate(R.menu.user_menu, popup.getMenu());
             popup.setOnMenuItemClickListener(item -> {
                 if (item.getItemId() == R.id.menu_logout) {
-                    // TODO:go back to login
-                    Toast.makeText(MailListActivity.this, "Logout, in future will go back to login", Toast.LENGTH_SHORT).show();
-                    /*Intent intent = new Intent(MailListActivity.this, LoginActivity.class);
+                    Intent intent = new Intent(MailListActivity.this, EnterMailActivity.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
-                    return true;*/
+                    finish();
+                    return true;
                 }
                 return false;
             });
             popup.show();
         });
-
-
     }
 
+    public void loadMailsByFolder(int userId, String folder) {
+        Mail query = new Mail(userId, folder);
+        mailViewModel.getAllMails(token, query);
+    }
+
+    public void loadMailsByLabel(int userId, Integer labelId) {
+        Mail query = new Mail(userId, labelId);
+        mailViewModel.getMailsForLabel(token, query);
+    }
 }
 

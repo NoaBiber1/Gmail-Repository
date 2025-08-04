@@ -77,10 +77,10 @@ public class LeftMenuFragment extends Fragment {
         adapter.setOnLabelClickListener(item -> {
             if (item.getType() == LabelMenuItem.TYPE_FIXED_FOLDER) {
                 String folder = item.getName();
-                ((MailListActivity) requireActivity()).loadMailsByFolder(folder);  //todo add method at maillist activity
+                ((MailListActivity) requireActivity()).loadMailsByFolder(userId, folder);
             } else {
                 int labelId = item.getLabel().getId();
-                ((MailListActivity) requireActivity()).loadMailsByLabel(labelId); //todo add method at maillist activity
+                ((MailListActivity) requireActivity()).loadMailsByLabel(userId, labelId);
             }
         });
 
