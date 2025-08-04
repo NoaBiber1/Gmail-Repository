@@ -85,6 +85,7 @@ public class MailWindowActivity extends AppCompatActivity {
     }
 
     private void setTopBtnsOnClick() {
+        EnhancedMail mail = mvm.getEnhanced().getValue();
         ImageButton back = findViewById(R.id.btn_back);
         ImageButton favorite = findViewById(R.id.btn_favorite);
         ImageButton delete = findViewById(R.id.btn_delete);
@@ -101,13 +102,16 @@ public class MailWindowActivity extends AppCompatActivity {
             mvm.deleteMail(token, id);
             finish();
         });
+        if(mail == null) {
+            return;
+        }
         //marks the mail as read/unread
         markUnread.setOnClickListener(v -> mvm.setReadStatus(token, mvm.getEnhanced().getValue()));
         //marks/unmarks the mail as spam
         markAsSpam(spam);
         //shows label menu and lets you add a label to the mail
         label.setOnClickListener(v -> {
-            List<Label> labels = lvm.getLabels().getValue();
+            List<Label> labels = lvm.getLabels(mail.getReceiver()).getValue();
             if (labels == null) {
                 return;
             }
@@ -118,10 +122,6 @@ public class MailWindowActivity extends AppCompatActivity {
             }
 
             menu.setOnMenuItemClickListener(item -> {
-                EnhancedMail mail = mvm.getEnhanced().getValue();
-                if(mail == null ) {
-                    return false;
-                }
                 Label chosenLabel = labels.get(item.getItemId());
                 lvm.updateLabel(chosenLabel.getId(), chosenLabel, mail.getReceiver(), token);
                 return true;

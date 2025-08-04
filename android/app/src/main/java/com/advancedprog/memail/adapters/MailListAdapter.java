@@ -3,6 +3,7 @@ package com.advancedprog.memail.adapters;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.TextView;
 
 import java.text.SimpleDateFormat;
@@ -13,15 +14,19 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.advancedprog.memail.R;
 import com.advancedprog.memail.model.entity.Mail;
+import com.advancedprog.memail.model.entity.Token;
+import com.advancedprog.memail.viewmodel.MailViewModel;
 
 import java.util.List;
 
 public class MailListAdapter extends RecyclerView.Adapter<MailListAdapter.MailViewHolder> {
 
     private List<Mail> mails;
+    private final Token token;
 
-    public MailListAdapter(List<Mail> mails) {
+    public MailListAdapter(List<Mail> mails, Token token) {
         this.mails = mails;
+        this.token = token;
     }
 
     @NonNull
@@ -34,12 +39,31 @@ public class MailListAdapter extends RecyclerView.Adapter<MailListAdapter.MailVi
 
     @Override
     public void onBindViewHolder(@NonNull MailViewHolder holder, int position) {
+        MailViewModel mvm = new MailViewModel();
         Mail mail = mails.get(position);
         holder.senderName.setText(String.valueOf(mail.getSender()));
         SimpleDateFormat sdf = new SimpleDateFormat("HH:mm", Locale.getDefault());
         holder.mailTime.setText(sdf.format(mail.getTime()));
         holder.mailTitle.setText(mail.getTitle());
         holder.mailContent.setText(mail.getContent());
+        holder.favorite.setOnClickListener(v -> {
+            if(mail.getIsFavorite()) {
+                holder.favorite.setImageResource(R.drawable.baseline_unfavorite_24);
+                mvm.unmarkAsFavorite(token, mail.getId());
+            } else {
+                holder.favorite.setImageResource(R.drawable.baseline_favorite_24);
+                mvm.markAsFavorite(token, mail.getId());
+            }
+        });
+        holder.delete.setOnClickListener(v -> mvm.deleteMail(token, mail.getId()));
+        holder.markUnread.setOnClickListener(v -> mvm.setReadStatus(token, mail));
+        holder.spam.setOnClickListener(v -> {
+            if(mail.getIsSpam()) {
+                mvm.unmarkAsSpam(token, mail.getId());
+            } else {
+                mvm.markAsSpam(token, mail.getId());
+            }
+        });
     }
 
     @Override
@@ -52,6 +76,10 @@ public class MailListAdapter extends RecyclerView.Adapter<MailListAdapter.MailVi
         TextView mailTime;
         TextView mailTitle;
         TextView mailContent;
+        ImageButton favorite;
+        ImageButton delete;
+        ImageButton markUnread;
+        ImageButton spam;
 
         public MailViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -59,6 +87,10 @@ public class MailListAdapter extends RecyclerView.Adapter<MailListAdapter.MailVi
             mailTime = itemView.findViewById(R.id.mailTime);
             mailTitle = itemView.findViewById(R.id.mailTitle);
             mailContent = itemView.findViewById(R.id.mailContent);
+            favorite = itemView.findViewById(R.id.item_favorite);
+            delete = itemView.findViewById(R.id.item_delete);
+            markUnread = itemView.findViewById(R.id.item_unread);
+            spam = itemView.findViewById(R.id.item_spam);
         }
     }
 
