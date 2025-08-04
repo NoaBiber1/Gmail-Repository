@@ -1,4 +1,4 @@
-package com.advancedprog.memail.view;
+package com.advancedprog.memail.view.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -15,11 +15,12 @@ import com.advancedprog.memail.R;
 import com.advancedprog.memail.adapters.MailListAdapter;
 import com.advancedprog.memail.model.entity.Mail;
 import com.advancedprog.memail.model.entity.Token;
+import com.advancedprog.memail.view.ComposeMailActivity;
 import com.advancedprog.memail.viewmodel.MailViewModel;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
-import java.util.List;
+
 import android.widget.ImageButton;
 import android.widget.PopupMenu;
 
@@ -48,9 +49,8 @@ public class MailListActivity extends AppCompatActivity {
         mailViewModel = new ViewModelProvider(this).get(MailViewModel.class);
 
         // Get token and user ID from intent
-        String jwtToken = getIntent().getStringExtra("token");
+        token = (Token) getIntent().getSerializableExtra("token");
         userId = getIntent().getIntExtra("userId", -1);
-        token = new Token(0, jwtToken, 0, System.currentTimeMillis() + 3600000);
 
         // Observe mails
         mailViewModel.getAll().observe(this, mails -> {
@@ -77,13 +77,14 @@ public class MailListActivity extends AppCompatActivity {
                 }
             }
         });
-        FloatingActionButton fab = findViewById(R.id.fabCompose);  // ← חדש
+        FloatingActionButton fab = findViewById(R.id.fabCompose);
 
         fab.setOnClickListener(view -> {
-            Intent intent = new Intent(MailListActivity.this, ComposeMailActivity.class); // החלף לשם הפעילות שלך
-            intent.putExtra("token", jwtToken);
+            Intent intent = new Intent(MailListActivity.this, ComposeMailActivity.class);
+            intent.putExtra("token", token);
             intent.putExtra("userId", userId);
             startActivity(intent);
+            finish();
         });
 
         ImageButton userButton = findViewById(R.id.buttonUser);

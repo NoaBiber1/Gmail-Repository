@@ -1,4 +1,4 @@
-package com.advancedprog.memail;
+package com.advancedprog.memail.view.activities;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -18,6 +18,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.advancedprog.memail.adapters.LabelListAdapter;
 import com.advancedprog.memail.model.entity.LabelMenuItem;
 import com.advancedprog.memail.viewmodel.LabelViewModel;
+
+import com.advancedprog.memail.R;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -50,7 +52,7 @@ public class LeftMenuFragment extends Fragment {
         addLabelButton.setOnClickListener(v -> {
             requireActivity().getSupportFragmentManager()
                     .beginTransaction()
-                    .replace(R.id.fragment_container, new AddLabelFragment())
+                    .replace(R.id.fragment_container, new AddLabelFragment()) //todo create container at maillist activity xml
                     .addToBackStack(null)
                     .commit();
         });
@@ -75,10 +77,10 @@ public class LeftMenuFragment extends Fragment {
         adapter.setOnLabelClickListener(item -> {
             if (item.getType() == LabelMenuItem.TYPE_FIXED_FOLDER) {
                 String folder = item.getName();
-                ((MailListActivity) requireActivity()).loadMailsByFolder(folder);
+                ((MailListActivity) requireActivity()).loadMailsByFolder(folder);  //todo add method at maillist activity
             } else {
-                int labelId = Integer.parseInt(item.getId());
-                ((MailListActivity) requireActivity()).loadMailsByLabel(labelId);
+                int labelId = item.getLabel().getId();
+                ((MailListActivity) requireActivity()).loadMailsByLabel(labelId); //todo add method at maillist activity
             }
         });
 

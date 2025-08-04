@@ -9,7 +9,7 @@ import androidx.room.PrimaryKey;
 
 @Entity
 public class User {
-    @PrimaryKey(autoGenerate = true)
+    @PrimaryKey
     private int id;
     private String name;
     private String surname = "";
@@ -75,6 +75,12 @@ public class User {
         this.password = password;
         this.confirmPassword = confirmPassword;
         this.avatar = avatar;
+    }
+
+    //Login constructor
+    public User(String username, String password) {
+        this.username = username;
+        this.password = password;
     }
 
     public int getId() {

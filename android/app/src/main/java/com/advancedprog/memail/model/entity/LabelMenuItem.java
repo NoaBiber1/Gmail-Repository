@@ -6,7 +6,6 @@ public class LabelMenuItem {
 
     private int type;
     private String name;
-
     private Label label;
 
 
