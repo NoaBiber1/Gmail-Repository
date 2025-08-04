@@ -43,7 +43,7 @@ public class MailListActivity extends AppCompatActivity {
         searchInput = findViewById(R.id.editTextSearch);
 
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new MailListAdapter(new ArrayList<>());
+        adapter = new MailListAdapter(new ArrayList<>(), token);
         recyclerView.setAdapter(adapter);
 
         mailViewModel = new ViewModelProvider(this).get(MailViewModel.class);
