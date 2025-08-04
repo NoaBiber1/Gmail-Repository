@@ -10,9 +10,9 @@ import com.advancedprog.memail.repository.MailRepository;
 import java.util.List;
 
 public class MailViewModel {
-    MailRepository mailRepository;
-    LiveData<List<Mail>> mailData;
-    LiveData<EnhancedMail> enhancedMailData;
+    private final MailRepository mailRepository;
+    private final LiveData<List<Mail>> mailData;
+    private final LiveData<EnhancedMail> enhancedMailData;
 
     public MailViewModel() {
         mailRepository = new MailRepository();

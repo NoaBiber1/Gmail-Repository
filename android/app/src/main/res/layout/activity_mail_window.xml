@@ -42,7 +42,7 @@
                 android:minWidth="48dp"
                 android:minHeight="48dp"
                 android:layout_marginStart="8dp"
-                android:src="@drawable/baseline_favorite_24"
+                android:src="@drawable/baseline_unfavorite_24"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="@color/white"
                 android:contentDescription="@string/mark_favorite"/>
