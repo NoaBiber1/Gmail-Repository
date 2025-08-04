@@ -35,10 +35,10 @@ public class ComposeMailActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_compose_mail);
 
-        String jwtToken = getIntent().getStringExtra("token");
+        Token jwtToken = (Token) getIntent().getSerializableExtra("token");
         int userId = getIntent().getIntExtra("userId", -1);
-        long expiresAt = System.currentTimeMillis() + 3600000; // שעה קדימה
-        Token token = new Token(0, jwtToken, 0, expiresAt);
+        long expiresAt = System.currentTimeMillis() + 3600000;
+        Token token = new Token(jwtToken, expiresAt);
 
         MailViewModel mailViewModel = new ViewModelProvider(this).get(MailViewModel.class);
 

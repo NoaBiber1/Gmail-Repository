@@ -45,7 +45,8 @@ public class EnterPasswordActivity extends AppCompatActivity {
         tokenViewModel.getTokens().observe(this, token -> {
             if (token != null && token.getAccessToken() != null) {
                 Intent mainIntent = new Intent(this, MailListActivity.class);
-                mainIntent.putExtra("token", token.getAccessToken());
+                mainIntent.putExtra("token", token);
+                mainIntent.putExtra("userId", token.getOwnerId());
                 startActivity(mainIntent);
                 finish();
             } else {
