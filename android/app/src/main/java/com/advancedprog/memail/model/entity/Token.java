@@ -3,8 +3,10 @@ package com.advancedprog.memail.model.entity;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
+import java.io.Serializable;
+
 @Entity
-public class Token {
+public class Token implements Serializable {
     @PrimaryKey(autoGenerate = true)
     private int id;
     //"Bearer + actual bearer token (this is the server's token requests template)

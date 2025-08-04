@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
-    
+
     <application
         android:name=".MeMailApplication"
         android:allowBackup="true"
@@ -14,8 +14,11 @@
         android:roundIcon="@drawable/full_logo"
         android:supportsRtl="true"
         android:theme="@style/Theme.MeMail"
-        tools:targetApi="31"
-        android:usesCleartextTraffic="true">
+        android:usesCleartextTraffic="true"
+        tools:targetApi="31">
+        <activity
+            android:name=".view.MailWindowActivity"
+            android:exported="false" />
         <activity
             android:name=".view.MainActivity"
             android:exported="true">
