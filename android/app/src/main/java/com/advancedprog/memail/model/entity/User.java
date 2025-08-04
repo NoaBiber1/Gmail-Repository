@@ -1,44 +1,86 @@
 package com.advancedprog.memail.model.entity;
 
-import android.media.Image;
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
 
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
-import com.advancedprog.memail.model.helpers.Date;
-
 @Entity
 public class User {
     @PrimaryKey
-    private final int id;
-    private final String name;
-    private final String gender;
-    private final int birthDay;
-    private final int birthMonth;
-    private final int birthYear;
-    private final String username;
-    private final String password;
-    //file's path
-    private final String avatar;
+    private int id;
+    private String name;
+    private String surname = "";
+    private String gender;
+    private int day;
+    private int month;
+    private int year;
+    private String username;
+    private String password;
+    private String confirmPassword;
+    private String avatar = "temp";
+
+    public User(Intent intent) {
+        Bundle extras = intent.getExtras();
+        if(extras == null) {
+            return;
+        }
+        this.name = extras.getString("name");
+        if(extras.getString("surname") != null) {
+            this.surname = extras.getString("surname");
+        }
+        this.gender = extras.getString("gender");
+        this.day = extras.getInt("day");
+        this.month = extras.getInt("month");
+        this.year = extras.getInt("year");
+        this.username = extras.getString("username");
+        this.password = extras.getString("password");
+        this.confirmPassword = extras.getString("password");
+        // 1-liner you can paste right after you fill the fields
+        Log.d("RegisterDebug",
+                "name=" + name +
+                        ", surname=" + surname +
+                        ", gender=" + gender +
+                        ", day=" + day +
+                        ", month=" + month +
+                        ", year=" + year +
+                        ", username=" + username +
+                        ", password=" + password +
+                        ", confirmPassword=" + confirmPassword +
+                        ", avatar =" + avatar);
+
+    }
 
     public User(
-            int id,
             String name,
+            String surname,
             String gender,
-            Date birthday,
+            int day,
+            int month,
+            int year,
             String username,
             String password,
+            String confirmPassword,
             String avatar
     ) {
-        this.id = id;
         this.name = name;
+        this.surname = surname;
         this.gender = gender;
-        this.birthDay = birthday.getDay();
-        this.birthMonth = birthday.getMonth();
-        this.birthYear = birthday.getYear();
+        this.day = day;
+        this.month = month;
+        this.year = year;
         this.username = username;
         this.password = password;
+        this.confirmPassword = confirmPassword;
         this.avatar = avatar;
+    }
+
+    //Login constructor
+    public User(String username, String password) {
+        this.username = username;
+        this.password = password;
     }
 
     public int getId() {
@@ -49,20 +91,24 @@ public class User {
         return name;
     }
 
+    public String getSurname() {
+        return surname;
+    }
+
     public String getGender() {
         return gender;
     }
 
-    public int getBirthDay() {
-        return birthDay;
+    public int getDay() {
+        return day;
     }
 
-    public int getBirthMonth() {
-        return birthMonth;
+    public int getMonth() {
+        return month;
     }
 
-    public int getBirthYear() {
-        return birthYear;
+    public int getYear() {
+        return year;
     }
 
     public String getUsername() {
@@ -73,8 +119,16 @@ public class User {
         return password;
     }
 
-    public String getAvatar() {
+    public String getConfirmPassword() {
+        return confirmPassword;
+    }
+
+    public  String getAvatar() {
         return avatar;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 }
 

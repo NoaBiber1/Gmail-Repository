@@ -23,6 +23,14 @@ public class Token implements Serializable {
         this.expiresAt = expiresAt;
     }
 
+    //Copy constructor without expiration time
+    public Token(Token t, long expiresAt) {
+        this.id = t.id;
+        this.accessToken = t.accessToken;
+        this.ownerId = t.ownerId;
+        this.expiresAt = expiresAt;
+    }
+
     public int getId() {
         return id;
     }

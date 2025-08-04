@@ -172,7 +172,7 @@ export default function MainPage({ token }) {
         <TopPanel
           onUserClick={handleUserClick}
           userBtnRef={topPanelUserBtnRef}
-          avatar={userData.avatar}
+          avatar={userData.avatarUrl}
           token={token}
           onSearchResults={setSearchResults}
         />
@@ -215,7 +215,7 @@ export default function MainPage({ token }) {
               onClose={handleUserWindowClose}
               username={userData.username}
               name={userData.name}
-              avatar={userData.avatar}
+              avatar={userData.avatarUrl}
             />
           </div>
         </div>

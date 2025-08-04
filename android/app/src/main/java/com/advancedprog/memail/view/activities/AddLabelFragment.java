@@ -1,4 +1,4 @@
-package com.advancedprog.memail;
+package com.advancedprog.memail.view.activities;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -14,6 +14,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.advancedprog.memail.R;
 import com.advancedprog.memail.model.entity.Label;
 import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.viewmodel.LabelViewModel;

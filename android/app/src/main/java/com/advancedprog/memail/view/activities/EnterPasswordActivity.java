@@ -1,4 +1,4 @@
-package com.advancedprog.memail;
+package com.advancedprog.memail.view.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -6,6 +6,9 @@ import android.widget.Button;
 import android.widget.EditText;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.advancedprog.memail.R;
+
 import androidx.lifecycle.ViewModelProvider;
 
 import com.advancedprog.memail.model.entity.User;
@@ -15,6 +18,7 @@ public class EnterPasswordActivity extends AppCompatActivity {
     private EditText passwordEditText;
     private Button nextButton;
     private String email;
+    private TokenViewModel tokenViewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -22,33 +26,32 @@ public class EnterPasswordActivity extends AppCompatActivity {
         setContentView(R.layout.activity_enterpassword);
 
         tokenViewModel = new ViewModelProvider(this).get(TokenViewModel.class);
-        Intent intent = getIntent();
 
-        this.email = intent.getStringExtra("email"); //Get the email from the previous activity
-        this.passwordEditText=findViewById(R.id.passwordEditText);
-        this.nextButton=findViewById(R.id.nextButton);
+        this.email = getIntent().getStringExtra("email");  //Get the email from the previous activity
+        this.passwordEditText = findViewById(R.id.passwordEditText);
+        this.nextButton = findViewById(R.id.nextButton);
 
         nextButton.setOnClickListener(v -> {
             String password = passwordEditText.getText().toString().trim();
 
             if (!password.isEmpty()) {
-                User user = new User(this.email, password);  //todo check
-                tokenViewModel.login(user);  //todo check
+                User user = new User(email, password);
+                tokenViewModel.login(user);
             } else {
                 passwordEditText.setError("Enter password");
             }
         });
 
         tokenViewModel.getTokens().observe(this, token -> {
-            if (token != null && token.getToken() != null) {
-                Intent mainIntent = new Intent(this, MainPageActivity.class);
-                mainIntent.putExtra("token", token.getToken());
+            if (token != null && token.getAccessToken() != null) {
+                Intent mainIntent = new Intent(this, MailListActivity.class);
+                mainIntent.putExtra("token", token);
+                mainIntent.putExtra("userId", token.getOwnerId());
                 startActivity(mainIntent);
                 finish();
             } else {
                 passwordEditText.setError("Invalid credentials");
             }
         });
-
     }
 }

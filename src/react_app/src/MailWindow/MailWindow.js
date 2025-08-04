@@ -1,23 +1,51 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './MailWindow.css';
 import MailRow from '../MailRow/MailRow';
 import NewMailWindow from '../NewMailWindow/NewMailWindow';
 import '../CustomLabelMenu/NewCustomLabelWindow.css';
 
 export default function MailWindow({ mail, currentUserEmail, onMailDeleted, onBack, token }) {
+  const [mailState, setMail] = useState(null);
   const [showDetails, setShowDetails] = useState(false);
-  const [mailState, setMail] = useState(mail);
   const [labels, setLabels] = useState([]);
   const [selectedLabels, setSelectedLabels] = useState([]);
   const [showLabelSidebar, setShowLabelSidebar] = useState(false);
   const [isLoadingLabels, setIsLoadingLabels] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
-  const [editedTitle, setEditedTitle] = useState(mailState.title);
-  const [editedContent, setEditedContent] = useState(mailState.content);
+  const [editedTitle, setEditedTitle] = useState('');
+  const [editedContent, setEditedContent] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState(null);
   const [isReplying, setIsReplying] = useState(false);
   const [isForwarding, setIsForwarding] = useState(false);
+  const labelPopupRef = useRef(null);
+
+  useEffect(() => {
+    if (mail) {
+      setMail(mail);
+      setEditedTitle(mail.title);
+      setEditedContent(mail.content);
+    }
+  }, [mail]);
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (labelPopupRef.current && !labelPopupRef.current.contains(event.target)) {
+        setShowLabelSidebar(false);
+      }
+    }
+
+    if (showLabelSidebar) {
+      document.addEventListener('mousedown', handleClickOutside);
+    } else {
+      document.removeEventListener('mousedown', handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [showLabelSidebar]);
+
+  if (!mailState) return null;
 
   const loadLabels = () => {
     if (!token) return;
@@ -102,24 +130,6 @@ export default function MailWindow({ mail, currentUserEmail, onMailDeleted, onBa
   };
 
   const isToMe = mailState.receiverEmail === currentUserEmail;
-  const labelPopupRef = useRef(null);
-
-  React.useEffect(() => {
-    function handleClickOutside(event) {
-      if (labelPopupRef.current && !labelPopupRef.current.contains(event.target)) {
-        setShowLabelSidebar(false);
-      }
-    }
-
-    if (showLabelSidebar) {
-      document.addEventListener('mousedown', handleClickOutside);
-    } else {
-      document.removeEventListener('mousedown', handleClickOutside);
-    }
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, [showLabelSidebar]);
 
   return (
     <div className="mail-window">
@@ -209,13 +219,11 @@ export default function MailWindow({ mail, currentUserEmail, onMailDeleted, onBa
         <NewMailWindow
           index={0}
           title={'FWD: ' + mailState.title}
-          content={"---------- Forwarded message ---------\nFrom: " + mailState.senderEmail + "\n" +
-            mailState.content}
+          content={`---------- Forwarded message ---------\nFrom: ${mailState.senderEmail}\n${mailState.content}`}
           attachments={mailState.attachments}
           onClose={() => setIsForwarding(false)}
         />
       )}
-
 
       {isEditing ? (
         <>

@@ -1,4 +1,4 @@
-package com.advancedprog.memail;
+package com.advancedprog.memail.view.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -9,11 +9,13 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.advancedprog.memail.R;
+
 
 public class EnterMailActivity extends AppCompatActivity {
 
-    private boolean isValidEmail(CharSequence email) {
-        return email != null && Patterns.EMAIL_ADDRESS.matcher(email).matches(); //todo check if we can use Android SDK
+   private boolean isValidEmail(CharSequence email) {
+        return email != null && Patterns.EMAIL_ADDRESS.matcher(email).matches();
     }
 
     private EditText emailEditText;
@@ -29,8 +31,8 @@ public class EnterMailActivity extends AppCompatActivity {
         this.createAccountButton = findViewById(R.id.createAccountButton);
         this.nextButton = findViewById(R.id.nextButton);
 
-        createAccountButton.setOnClickListener(v -> { //Go to register page
-            Intent intent = new Intent(EnterMailActivity.this, RegisterPageActivity.class);
+         createAccountButton.setOnClickListener(v -> { //Go to register page
+            Intent intent = new Intent(EnterMailActivity.this, EnterNameActivity.class);
             startActivity(intent);
         });
 

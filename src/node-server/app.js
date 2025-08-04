@@ -12,6 +12,12 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 // All routes centralized here
 const apiRoutes = require('./routes');
 app.use('/api', apiRoutes);
+const mongoose = require('mongoose');
+require('dotenv').config();
+
+mongoose.connect(process.env.CONNECTION_STRING)
+  .then(() => console.log("Connected to MongoDB"))
+  .catch(err => console.error("MongoDB connection error:", err));
 
 // 404 handler
 app.use((req, res) => {
