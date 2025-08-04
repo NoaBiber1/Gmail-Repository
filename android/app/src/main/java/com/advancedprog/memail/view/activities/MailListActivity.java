@@ -84,7 +84,6 @@ public class MailListActivity extends AppCompatActivity {
             intent.putExtra("token", token);
             intent.putExtra("userId", userId);
             startActivity(intent);
-            finish();
         });
 
         ImageButton userButton = findViewById(R.id.buttonUser);
