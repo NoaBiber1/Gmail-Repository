@@ -39,6 +39,8 @@ public class MailListActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mail_list);
 
+        token = (Token) getIntent().getSerializableExtra("token");
+        userId = getIntent().getIntExtra("userId", -1);
         recyclerView = findViewById(R.id.recyclerViewMails);
         searchInput = findViewById(R.id.editTextSearch);
 

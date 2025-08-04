@@ -39,6 +39,10 @@ public class ComposeMailActivity extends AppCompatActivity {
         int userId = getIntent().getIntExtra("userId", -1);
         long expiresAt = System.currentTimeMillis() + 3600000;
         Token token = new Token(jwtToken, expiresAt);
+        //forward/reply scenario
+        String receiver = getIntent().getStringExtra("receiver");
+        String title = getIntent().getStringExtra("title");
+        String content = getIntent().getStringExtra("content");
 
         MailViewModel mailViewModel = new ViewModelProvider(this).get(MailViewModel.class);
 
@@ -48,6 +52,16 @@ public class ComposeMailActivity extends AppCompatActivity {
         sendButton = findViewById(R.id.sendButton);
         btnAttach = findViewById(R.id.btnAttach);
         btnClose = findViewById(R.id.btnClose);
+
+        if(receiver != null) {
+            editTextTo.setText(receiver);
+        }
+        if(title != null) {
+            editTextSubject.setText(title);
+        }
+        if(content != null) {
+            editTextBody.setText(content);
+        }
 
         btnClose.setOnClickListener(v -> {
             String to = editTextTo.getText().toString().trim();
@@ -80,12 +94,6 @@ public class ComposeMailActivity extends AppCompatActivity {
             }
 
             int receiverId;
-            /*  try {
-                receiverId = Integer.parseInt(to);
-            } catch (NumberFormatException e) {
-                editTextTo.setError("Recipient ID must be numeric");
-                return;
-            }*/
 
             //TODO: develop one more endPoint to send mail by emails
             Mail mail = new Mail(userId, 1, subject, body, new Date(), "sent", false, false, false, 0, 0);
