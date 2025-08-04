@@ -2,10 +2,11 @@ package com.advancedprog.memail.model.entity;
 
 import androidx.room.Entity;
 
+import java.io.Serializable;
 import java.util.Date;
 
 @Entity
-public class EnhancedMail extends Mail {
+public class EnhancedMail extends Mail implements Serializable {
     private String senderEmail;
     private String receiverEmail;
     private String senderName;
