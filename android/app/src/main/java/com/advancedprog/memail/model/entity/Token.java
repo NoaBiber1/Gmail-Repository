@@ -3,6 +3,8 @@ package com.advancedprog.memail.model.entity;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
+import com.google.gson.annotations.SerializedName;
+
 import java.io.Serializable;
 
 @Entity
@@ -10,14 +12,16 @@ public class Token implements Serializable {
     @PrimaryKey(autoGenerate = true)
     private int id;
     //"Bearer + actual bearer token (this is the server's token requests template)
-    private final String accessToken;
+    @SerializedName("token")
+    private String accessToken;
     //token owner id
-    private final int ownerId;
+    private int ownerId;
     //each token in our program expires after 1 hour
-    private final long expiresAt;
+    private long expiresAt;
 
-    public Token(int id, String accessToken, int ownerId, long expiresAt) {
-        this.id = id;
+    public Token() {}
+
+    public Token(String accessToken, int ownerId, long expiresAt) {
         this.accessToken = accessToken;
         this.ownerId = ownerId;
         this.expiresAt = expiresAt;
@@ -55,5 +59,21 @@ public class Token implements Serializable {
     //used as the string we pass int the header for authentication
     public String authHeader() {
         return "Bearer " + accessToken;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setAccessToken(String accessToken) {
+        this.accessToken = accessToken;
+    }
+
+    public void setOwnerId(int ownerId) {
+        this.ownerId = ownerId;
+    }
+
+    public void setExpiresAt(long expiresAt) {
+        this.expiresAt = expiresAt;
     }
 }
