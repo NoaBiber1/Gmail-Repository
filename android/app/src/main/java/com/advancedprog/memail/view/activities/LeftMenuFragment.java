@@ -24,6 +24,29 @@ import com.advancedprog.memail.R;
 import java.util.ArrayList;
 import java.util.List;
 
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.advancedprog.memail.R;
+import com.advancedprog.memail.adapters.LabelListAdapter;
+import com.advancedprog.memail.model.entity.LabelMenuItem;
+import com.advancedprog.memail.viewmodel.LabelViewModel;
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class LeftMenuFragment extends Fragment {
     private RecyclerView recyclerView;
     private LabelListAdapter adapter;
@@ -52,7 +75,7 @@ public class LeftMenuFragment extends Fragment {
         addLabelButton.setOnClickListener(v -> {
             requireActivity().getSupportFragmentManager()
                     .beginTransaction()
-                    .replace(R.id.fragment_container, new AddLabelFragment()) //todo create container at maillist activity xml
+                    .replace(R.id.leftMenuContainer, new AddLabelFragment())
                     .addToBackStack(null)
                     .commit();
         });
