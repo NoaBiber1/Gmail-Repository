@@ -209,5 +209,98 @@ Located in the user window.
 When a user starts composing an email and leaves the window, the email is saved as a draft.
 Later, the user can continue writing and finish the email, or alternatively delete the draft.
 
-##  User Operations Via Android App - TODO
+_________________________
+##  User Operations Via Android App
+
+### Registration and Login
+
+#### Create A New MeMail User:
+<img width="232" height="475" alt="image" src="https://github.com/user-attachments/assets/13c21036-d6dc-4cab-b0cb-26ac1e766aa4" />
+
+
+Registers a new user by providing a unique username and password, creating an account in the system.
+
+#### Login To MeMail:
+<img width="236" height="471" alt="image" src="https://github.com/user-attachments/assets/0bf503b6-bb7e-4ecf-8128-549e47ff2564" />
+
+Authenticates an existing user by verifying their credentials and returning a valid access token.
+
+
+
+### Managing emails
+
+#### Send A New Mail:
+Sends a new email by specifying the recipient, subject, and content. The mail is saved in the "Sent" folder.
+
+
+1. After login, find the "Compose" button on the corrner in the rigt of the screen, press it.
+<img width="128" height="190" alt="image" src="https://github.com/user-attachments/assets/43dc9ea7-1a2c-4f07-9976-47268d5819e0" />
+  
+2. A new mail window will be opened - fill the relevant fields and write there the mail content. Then press the "Send" button.
+<img width="236" height="473" alt="image" src="https://github.com/user-attachments/assets/a14007f3-c518-4e4c-a85e-3d906205a6df" />
+
+
+
+#### Mark / Remove Mail From Favorites:
+look for the "favorite" section in the left pane:
+<img width="232" height="100" alt="image" src="https://github.com/user-attachments/assets/b03dcc7c-f683-42ad-b7c4-d540aa6c17f0" />
+
+you can marks an email as a favorite for quick access, or removes it from the favorites list.
+
+
+#### Mark / Remove Mail As Spam:
+<img width="236" height="125" alt="image" src="https://github.com/user-attachments/assets/b522e7e0-36a6-4c93-9500-ce6da41a1522" />
+
+Flags an email as spam, moving it to the "Spam" folder, it can also be unmarked. These actions remove/ adds all the URLs to black list.
+> ***Note:*** All future mails that will contain blacklisted URLs will go to spam automatically.
+
+
+
+#### Add A New Label:
+in the left pane look for this button:
+<img width="129" height="131" alt="image" src="https://github.com/user-attachments/assets/95653922-e3cb-4a45-88a3-2acad6987132" />
+
+Add a new label for future mail assignments.
+
+#TODO:
+#### Assign Label / Remove Assignment To Mail:
+![image](https://github.com/user-attachments/assets/43cd6cad-a3b6-489f-aaf5-787b85de8ba3) 
+![image](https://github.com/user-attachments/assets/77537e96-ba04-49dd-98af-ce41a4e16544)
+
+By clicking the 3-dots located at the top-right corner of the mail window, you can:
+* Add a specific label to an email to categorize or organize it for easier retrieval.
+* Detach a label from an email, removing its association with that category.
+
+#### Search For A Mail:
+<img width="247" height="122" alt="image" src="https://github.com/user-attachments/assets/f19764ad-7061-4580-94a6-51ee73c3d67c" />
+
+Allows searching for emails based on content and subject.
+You can also use advanced-search by clicking the filtering button.
+
+
+
+
+### More Features
+
+#### Left Menu:
+<img width="116" height="182" alt="image" src="https://github.com/user-attachments/assets/51a97452-d899-4aba-851e-cabf65aa2b70" />
+
+Includes all the folders and labels so that the user will be able to see all the relevant mails in there.
+
+#### logout buttum:
+<img width="157" height="134" alt="image" src="https://github.com/user-attachments/assets/0fe3e8c9-0347-4400-8dca-7a6e92153588" />
+
+In this window the user can see all his relevant information such as name, email address, and avatar.
+This window also contains a *log out button*.
+
+#### Log Out Button:
+![image](https://github.com/user-attachments/assets/77f6ad5c-6041-465a-a178-2fef80a11feb)
+
+Located in the user window.
+
+#### Drafts handling:
+<img width="107" height="206" alt="image" src="https://github.com/user-attachments/assets/806bf3c6-8eed-4ed0-8e0d-1fd5fbcde349" />
+
+When a user starts composing an email and leaves the window, the email is saved as a draft.
+Later, the user can continue writing and finish the email, or alternatively delete the draft.
 
