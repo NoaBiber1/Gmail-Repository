@@ -296,7 +296,7 @@ This window also contains a *log out button*.
 #### Log Out Button:
 ![image](https://github.com/user-attachments/assets/77f6ad5c-6041-465a-a178-2fef80a11feb)
 
-Located in the user window.
+Located in the right corner window.
 
 #### Drafts handling:
 <img width="107" height="206" alt="image" src="https://github.com/user-attachments/assets/806bf3c6-8eed-4ed0-8e0d-1fd5fbcde349" />
