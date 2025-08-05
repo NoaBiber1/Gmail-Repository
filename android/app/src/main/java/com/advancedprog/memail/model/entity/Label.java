@@ -5,8 +5,8 @@ import androidx.room.PrimaryKey;
 
 @Entity
 public class Label {
-    @PrimaryKey(autoGenerate = true)
-    private int id;
+    @PrimaryKey
+    private final int id;
 
     private String name;
 
@@ -22,10 +22,6 @@ public class Label {
         return id;
     }
 
-    public void setId(int id) {
-        this.id = id;
-    }
-
     public String getName() {
         return name;
     }
@@ -33,4 +29,5 @@ public class Label {
     public String getUserId() {
         return userId;
     }
+
 }
