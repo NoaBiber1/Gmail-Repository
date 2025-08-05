@@ -74,3 +74,55 @@ By clicking the 3-dots located at the top-right corner of the mail window, you c
 
 Allows searching for emails based on content and subject.
 You can also use advanced-search by clicking the filtering button.
+
+
+### Managing emails Via Android App
+### Managing emails
+
+#### Send A New Mail:
+Sends a new email by specifying the recipient, subject, and content. The mail is saved in the "Sent" folder.
+
+
+1. After login, find the "Compose" button on the corrner in the rigt of the screen, press it.
+<img width="128" height="190" alt="image" src="https://github.com/user-attachments/assets/43dc9ea7-1a2c-4f07-9976-47268d5819e0" />
+  
+2. A new mail window will be opened - fill the relevant fields and write there the mail content. Then press the "Send" button.
+<img width="236" height="473" alt="image" src="https://github.com/user-attachments/assets/a14007f3-c518-4e4c-a85e-3d906205a6df" />
+
+
+
+#### Mark / Remove Mail From Favorites:
+look for the "favorite" section in the left pane:
+<img width="232" height="100" alt="image" src="https://github.com/user-attachments/assets/b03dcc7c-f683-42ad-b7c4-d540aa6c17f0" />
+
+you can marks an email as a favorite for quick access, or removes it from the favorites list.
+
+
+#### Mark / Remove Mail As Spam:
+<img width="236" height="125" alt="image" src="https://github.com/user-attachments/assets/b522e7e0-36a6-4c93-9500-ce6da41a1522" />
+
+Flags an email as spam, moving it to the "Spam" folder, it can also be unmarked. These actions remove/ adds all the URLs to black list.
+> ***Note:*** All future mails that will contain blacklisted URLs will go to spam automatically.
+
+
+
+#### Add A New Label:
+in the left pane look for this button:
+<img width="129" height="131" alt="image" src="https://github.com/user-attachments/assets/95653922-e3cb-4a45-88a3-2acad6987132" />
+
+Add a new label for future mail assignments.
+
+#TODO:
+#### Assign Label / Remove Assignment To Mail:
+![image](https://github.com/user-attachments/assets/43cd6cad-a3b6-489f-aaf5-787b85de8ba3) 
+![image](https://github.com/user-attachments/assets/77537e96-ba04-49dd-98af-ce41a4e16544)
+
+By clicking the 3-dots located at the top-right corner of the mail window, you can:
+* Add a specific label to an email to categorize or organize it for easier retrieval.
+* Detach a label from an email, removing its association with that category.
+
+#### Search For A Mail:
+<img width="247" height="122" alt="image" src="https://github.com/user-attachments/assets/f19764ad-7061-4580-94a6-51ee73c3d67c" />
+
+Allows searching for emails based on content and subject.
+You can also use advanced-search by clicking the filtering button.
