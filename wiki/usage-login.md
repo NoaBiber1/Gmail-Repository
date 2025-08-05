@@ -17,4 +17,17 @@ Authenticates an existing user by verifying their credentials and returning a va
 > To log in, you can go to the following API: `http://localhost:3000/login`
 
 
-### Registration and Login Via Android App
+##  User Operations Via Android App
+
+### Registration and Login
+
+#### Create A New MeMail User:
+<img width="232" height="475" alt="image" src="https://github.com/user-attachments/assets/13c21036-d6dc-4cab-b0cb-26ac1e766aa4" />
+
+
+Registers a new user by providing a unique username and password, creating an account in the system.
+
+#### Login To MeMail:
+<img width="236" height="471" alt="image" src="https://github.com/user-attachments/assets/0bf503b6-bb7e-4ecf-8128-549e47ff2564" />
+
+Authenticates an existing user by verifying their credentials and returning a valid access token.
