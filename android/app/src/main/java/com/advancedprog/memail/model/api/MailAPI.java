@@ -1,5 +1,7 @@
 package com.advancedprog.memail.model.api;
 
+import android.util.Log;
+
 import androidx.annotation.NonNull;
 import androidx.lifecycle.MutableLiveData;
 
@@ -11,7 +13,9 @@ import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.model.route.MailRoute;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.Executor;
 
 import retrofit2.Call;
@@ -36,14 +40,28 @@ public class MailAPI {
 
     //sends a mail to another user
     public void sendMail(Token token, Mail mail) {
+        Log.d("SendMail", "Sending mail: \n" +
+                "receiver: " + mail.getReceiver() + "\n" +
+                "title: " + mail.getTitle() + "\n" +
+                "content: " + mail.getContent());
+
         //server request
-        Call<Mail> call = webServiceAPI.sendMail(token.authHeader(), mail);
+        Map<String, Object> mailFields  = new HashMap<>();
+        mailFields.put("receiver", mail.getReceiver());
+        mailFields.put("title", mail.getTitle());
+        mailFields.put("content", mail.getContent());
+
+        //mailRoute.sendMail("Bearer " + token.getAccessToken(), mailData);
+
+
+        Call<Mail> call = webServiceAPI.sendMail(token.authHeader(), mailFields );
         call.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NonNull Call<Mail> call, @NonNull Response<Mail> response) {
                 //action failed scenario
                 if (!response.isSuccessful()) {
                     System.out.println(response.message());
+                    Log.e("MailAPI", "❌ Failed to send mail. Code: " + response.code() + ", message: " + response.message());
                     return;
                 }
                 executor.execute(() -> {
@@ -62,6 +80,9 @@ public class MailAPI {
             @Override
             public void onFailure(@NonNull Call<Mail> call, @NonNull Throwable t) {
                 System.out.println(t.getMessage());
+                Log.e("success!", "success");
+
+
             }
         });
     }

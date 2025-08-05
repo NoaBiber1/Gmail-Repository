@@ -32,6 +32,15 @@
             android:name=".view.activities.EnterNameActivity"
             android:exported="false" />
         <activity
+            android:name=".view.activities.EnterMailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".view.activities.EnterPasswordActivity"
+            android:exported="false" />
+        <activity
+            android:name=".view.activities.MailListActivity"
+            android:exported="false" />
+        <activity
             android:name=".view.activities.MainActivity"
             android:exported="true">
             <intent-filter>
@@ -42,7 +51,6 @@
         </activity>
 
         <activity android:name=".view.ComposeMailActivity" />
-        <activity android:name=".view.activities.MailListActivity" />
 
     </application>
 

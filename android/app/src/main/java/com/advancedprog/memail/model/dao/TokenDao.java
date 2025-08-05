@@ -23,7 +23,7 @@ public interface TokenDao {
 
     //when a user logs out we want to delete all his tokens
     @Query("DELETE FROM token WHERE ownerId = :ownerId")
-    void clearUserTokens(int ownerId);
+    void clearUserTokens(String ownerId);
 
     @Insert(onConflict = REPLACE)
     void insert(Token... tokens);

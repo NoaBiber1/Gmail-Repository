@@ -29,7 +29,7 @@ public class LeftMenuFragment extends Fragment {
     private LabelListAdapter adapter;
     private List<LabelMenuItem> fixedFolders = new ArrayList<>();
     private LabelViewModel labelViewModel;
-    private int userId;
+    private String userId;
     private Button addLabelButton;
 
     @Nullable
@@ -41,7 +41,7 @@ public class LeftMenuFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_label_menu, container, false);
 
         SharedPreferences prefs = requireContext().getSharedPreferences("MyAppPrefs", Context.MODE_PRIVATE);
-        userId = prefs.getInt("userId", -1);
+        userId = prefs.getString("userId", "-1");
 
         recyclerView = view.findViewById(R.id.recyclerViewLabels);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -77,10 +77,10 @@ public class LeftMenuFragment extends Fragment {
         adapter.setOnLabelClickListener(item -> {
             if (item.getType() == LabelMenuItem.TYPE_FIXED_FOLDER) {
                 String folder = item.getName();
-                ((MailListActivity) requireActivity()).loadMailsByFolder(folder);  //todo add method at maillist activity
+                ((MailListActivity) requireActivity()).loadMailsByFolder(userId, folder);
             } else {
                 int labelId = item.getLabel().getId();
-                ((MailListActivity) requireActivity()).loadMailsByLabel(labelId); //todo add method at maillist activity
+                ((MailListActivity) requireActivity()).loadMailsByLabel(userId, labelId);
             }
         });
 

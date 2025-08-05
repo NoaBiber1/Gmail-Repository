@@ -23,6 +23,7 @@ import java.util.ArrayList;
 
 import android.widget.ImageButton;
 import android.widget.PopupMenu;
+import android.util.Log;
 
 public class MailListActivity extends AppCompatActivity {
 
@@ -39,6 +40,11 @@ public class MailListActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mail_list);
 
+        // Get token and user ID from intent
+        token = (Token) getIntent().getSerializableExtra("token");
+        Log.d("TOKEN_DEBUG", "Token: " + token);
+
+        userId = getIntent().getIntExtra("userId", -1);
         recyclerView = findViewById(R.id.recyclerViewMails);
         searchInput = findViewById(R.id.editTextSearch);
 
@@ -48,9 +54,6 @@ public class MailListActivity extends AppCompatActivity {
 
         mailViewModel = new ViewModelProvider(this).get(MailViewModel.class);
 
-        // Get token and user ID from intent
-        token = (Token) getIntent().getSerializableExtra("token");
-        userId = getIntent().getIntExtra("userId", -1);
 
         // Observe mails
         mailViewModel.getAll().observe(this, mails -> {
@@ -84,7 +87,6 @@ public class MailListActivity extends AppCompatActivity {
             intent.putExtra("token", token);
             intent.putExtra("userId", userId);
             startActivity(intent);
-            finish();
         });
 
         ImageButton userButton = findViewById(R.id.buttonUser);
@@ -94,20 +96,26 @@ public class MailListActivity extends AppCompatActivity {
             popup.getMenuInflater().inflate(R.menu.user_menu, popup.getMenu());
             popup.setOnMenuItemClickListener(item -> {
                 if (item.getItemId() == R.id.menu_logout) {
-                    // TODO:go back to login
-                    Toast.makeText(MailListActivity.this, "Logout, in future will go back to login", Toast.LENGTH_SHORT).show();
-                    /*Intent intent = new Intent(MailListActivity.this, LoginActivity.class);
+                    Intent intent = new Intent(MailListActivity.this, EnterMailActivity.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
-                    return true;*/
+                    finish();
+                    return true;
                 }
                 return false;
             });
             popup.show();
         });
-
-
     }
 
+    public void loadMailsByFolder(String userId, String folder) {
+        Mail query = new Mail(userId, folder, 0);
+        mailViewModel.getAllMails(token, query);
+    }
+
+    public void loadMailsByLabel(String userId, Integer labelId) {
+        Mail query = new Mail(userId, labelId);
+        mailViewModel.getMailsForLabel(token, query);
+    }
 }
 

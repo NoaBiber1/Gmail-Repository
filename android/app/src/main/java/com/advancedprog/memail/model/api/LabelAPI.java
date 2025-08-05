@@ -28,7 +28,7 @@ public class LabelAPI {
         this.executor = MeMailApplication.getExecutor();
     }
 
-    public void getAllLabels(int userId, Token token) {
+    public void getAllLabels(String userId, Token token) {
         Call<List<Label>> call = webServiceAPI.getAllLabels(token.authHeader());
         call.enqueue(new Callback<>() {
             @Override
@@ -69,7 +69,7 @@ public class LabelAPI {
         });
     }
 
-    public void createLabel(Label label, int userId, Token token) {
+    public void createLabel(Label label, String userId, Token token) {
         Call<Label> call = webServiceAPI.createLabel(label, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override
@@ -88,7 +88,7 @@ public class LabelAPI {
         });
     }
 
-    public void updateLabel(int labelId, Label label, int userId, Token token) {
+    public void updateLabel(int labelId, Label label, String userId, Token token) {
         Call<Label> call = webServiceAPI.updateLabel(labelId, label, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override

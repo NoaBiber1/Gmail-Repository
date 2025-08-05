@@ -59,8 +59,7 @@ public class MailWindowActivity extends AppCompatActivity {
         String fwdDivider = "---------Forwarded Message---------\n";
 
         reply.setOnClickListener(v -> {
-            //TODO: uncomment and make sure it works after having the mail compose implementation
-            /*Intent intent = new Intent(this, ComposeMailActivity.class);
+            Intent intent = new Intent(this, ComposeMailActivity.class);
             EnhancedMail mail = mvm.getEnhanced().getValue();
             if(mail == null) {
                 return;
@@ -68,19 +67,18 @@ public class MailWindowActivity extends AppCompatActivity {
             intent.putExtra("receiver", mail.getSenderEmail());
             intent.putExtra("title", "Re: " + mail.getTitle());
             intent.putExtra("content", divider + mail.getContent());
-            startActivity(intent);*/
+            startActivity(intent);
         });
 
         fwd.setOnClickListener(v -> {
-            //TODO: uncomment and make sure it works after having the mail compose implementation
-            /*Intent intent = new Intent(this, ComposeMailActivity.class);
+            Intent intent = new Intent(this, ComposeMailActivity.class);
             EnhancedMail mail = mvm.getEnhanced().getValue();
             if(mail == null) {
                 return;
             }
             intent.putExtra("title", "Fwd: " + mail.getTitle());
             intent.putExtra("content", fwdDivider + mail.getContent());
-            startActivity(intent);*/
+            startActivity(intent);
         });
     }
 
