@@ -15,13 +15,13 @@ public class Token implements Serializable {
     @SerializedName("token")
     private String accessToken;
     //token owner id
-    private int ownerId;
+    private String ownerId;
     //each token in our program expires after 1 hour
     private long expiresAt;
 
     public Token() {}
 
-    public Token(String accessToken, int ownerId, long expiresAt) {
+    public Token(String accessToken, String ownerId, long expiresAt) {
         this.accessToken = accessToken;
         this.ownerId = ownerId;
         this.expiresAt = expiresAt;
@@ -43,7 +43,7 @@ public class Token implements Serializable {
         return accessToken;
     }
 
-    public int getOwnerId() {
+    public String getOwnerId() {
         return ownerId;
     }
 
@@ -69,11 +69,22 @@ public class Token implements Serializable {
         this.accessToken = accessToken;
     }
 
-    public void setOwnerId(int ownerId) {
+    public void setOwnerId(String ownerId) {
         this.ownerId = ownerId;
     }
 
     public void setExpiresAt(long expiresAt) {
         this.expiresAt = expiresAt;
     }
+    @Override
+    public String toString() {
+        return "Token{" +
+                "id=" + id +
+                ", accessToken='" + accessToken + '\'' +
+                ", ownerId=" + ownerId +
+                ", expiresAt=" + expiresAt +
+                ", isExpired=" + isExpired() +
+                '}';
+    }
+
 }

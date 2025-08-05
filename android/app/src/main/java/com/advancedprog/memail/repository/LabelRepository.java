@@ -21,11 +21,11 @@ public class LabelRepository {
         this.api = new LabelAPI(dao);
     }
 
-    public LiveData<List<Label>> getAll(int userId){
+    public LiveData<List<Label>> getAll(String userId){
         return dao.getAllLabels(userId);
     }
 
-    public void getAllLabels(int userId, Token token) {
+    public void getAllLabels(String userId, Token token) {
         api.getAllLabels(userId, token);
     }
 
@@ -33,11 +33,11 @@ public class LabelRepository {
         api.getLabelById(labelId, labelData, token);
     }
 
-    public void createLabel(Label label, int userId, Token token) {
+    public void createLabel(Label label, String userId, Token token) {
         api.createLabel(label, userId, token);
     }
 
-    public void updateLabel(int labelId, Label label, int userId, Token token) {
+    public void updateLabel(int labelId, Label label, String userId, Token token) {
         api.updateLabel(labelId, label, userId, token);
     }
 

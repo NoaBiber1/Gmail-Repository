@@ -12,6 +12,8 @@ import com.advancedprog.memail.model.entity.User;
 import com.advancedprog.memail.model.route.TokenRoute;
 import com.google.gson.annotations.SerializedName;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.Executor;
 
 import retrofit2.Call;
@@ -32,7 +34,11 @@ public class TokenAPI {
     }
 
     public void login(User user) {
-        Call<Token> call = webServiceAPI.login(user);
+        Map<String, String> loginData = new HashMap<>();
+        loginData.put("username", user.getUsername());
+        loginData.put("password", user.getPassword());
+
+        Call<Token> call = webServiceAPI.login(loginData);
         call.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NonNull Call<Token> call, @NonNull Response<Token> response) {

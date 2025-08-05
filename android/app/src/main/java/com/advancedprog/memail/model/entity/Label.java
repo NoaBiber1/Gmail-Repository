@@ -10,9 +10,9 @@ public class Label {
 
     private String name;
 
-    private final int userId;
+    private final String userId;
 
-    public Label(int id, String name, int userId){
+    public Label(int id, String name, String userId){
         this.id = id;
         this.name = name;
         this.userId = userId;
@@ -26,7 +26,7 @@ public class Label {
         return name;
     }
 
-    public int getUserId() {
+    public String getUserId() {
         return userId;
     }
 

@@ -19,7 +19,7 @@ public interface DraftDao {
     Draft getDraftById(int id);
 
     @Query("SELECT * FROM draft WHERE sender = :sender")
-    List<Draft> getDraftsBySender(int sender);
+    List<Draft> getDraftsBySender(String sender);
 
     @Query("DELETE FROM draft WHERE id = :id")
     void deleteDraft(int id);

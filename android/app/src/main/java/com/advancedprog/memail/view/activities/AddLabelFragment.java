@@ -25,7 +25,7 @@ public class AddLabelFragment extends Fragment {
     private EditText inputLabelName;
     private Button btnAdd, btnCancel;
     private LabelViewModel labelViewModel;
-    private int userId;
+    private String userId;
     private Token token;
 
     @Nullable
@@ -44,7 +44,7 @@ public class AddLabelFragment extends Fragment {
         TokenViewModel tokenViewModel = new ViewModelProvider(requireActivity()).get(TokenViewModel.class);
 
         SharedPreferences prefs = requireContext().getSharedPreferences("MyAppPrefs", Context.MODE_PRIVATE);
-        userId = prefs.getInt("userId", -1);
+        userId = prefs.getString("userId", "-1");
 
         //Get token from viewmodel
         tokenViewModel.getTokens().observe(getViewLifecycleOwner(), t -> {
@@ -57,7 +57,7 @@ public class AddLabelFragment extends Fragment {
                 inputLabelName.setError("Enter label name");
                 return;
             }
-            if (userId == -1) {
+            if (userId == "-1") {
                 inputLabelName.setError("User not logged in");
                 return;
             }

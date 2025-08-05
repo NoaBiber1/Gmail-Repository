@@ -17,11 +17,11 @@ public class LabelViewModel extends ViewModel {
         this.repository = new LabelRepository();
     }
 
-    public LiveData<List<Label>> getLabels(int userId) {
+    public LiveData<List<Label>> getLabels(String userId) {
         return repository.getAll(userId);
     }
 
-    public void getAllLabels(int userId, Token token) {
+    public void getAllLabels(String userId, Token token) {
         repository.getAllLabels(userId, token);
     }
 
@@ -29,11 +29,11 @@ public class LabelViewModel extends ViewModel {
         repository.getLabelById(labelId, labelData, token);
     }
 
-    public void createLabel(Label label, int userId, Token token) {
+    public void createLabel(Label label, String userId, Token token) {
         repository.createLabel(label, userId, token);
     }
 
-    public void updateLabel(int labelId, Label label, int userId, Token token) {
+    public void updateLabel(int labelId, Label label, String userId, Token token) {
         repository.updateLabel(labelId, label, userId, token);
     }
 
@@ -41,7 +41,7 @@ public class LabelViewModel extends ViewModel {
         repository.deleteLabel(labelId, userId, token);
     }
 
-    public void refreshFromServer(int userId, Token token) {
+    public void refreshFromServer(String userId, Token token) {
         repository.getAllLabels(userId, token);
     }
 }

@@ -3,6 +3,7 @@ package com.advancedprog.memail.view;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.ImageButton;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
@@ -39,6 +40,9 @@ public class ComposeMailActivity extends AppCompatActivity {
         int userId = getIntent().getIntExtra("userId", -1);
         long expiresAt = System.currentTimeMillis() + 3600000;
         Token token = new Token(jwtToken, expiresAt);
+        Log.d("TOKEN_DEBUG1", "Token: " + token);
+
+
         //forward/reply scenario
         String receiver = getIntent().getStringExtra("receiver");
         String title = getIntent().getStringExtra("title");
@@ -93,10 +97,9 @@ public class ComposeMailActivity extends AppCompatActivity {
                 return;
             }
 
-            int receiverId;
 
             //TODO: develop one more endPoint to send mail by emails
-            Mail mail = new Mail(userId, 1, subject, body, new Date(), "sent", false, false, false, 0, 0);
+            Mail mail = new Mail(to,title,content);
             mailViewModel.sendMail(token, mail);
             Toast.makeText(this, "Mail sent to: " + to, Toast.LENGTH_SHORT).show();
             finish();

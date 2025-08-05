@@ -40,7 +40,7 @@ public interface MailRoute {
             @Query("isSpam") Boolean isSpam,
             @Query("isFavorite") Boolean isFavorite,
             @Query("sender") Integer senderId,
-            @Query("receiver") Integer receiverId,
+            @Query("receiver") String receiverEmail,
             @Query("subject") String subject,
             @Query("includes") String includes,
             @Query("excludes") String excludes
@@ -55,7 +55,7 @@ public interface MailRoute {
             @Query("isSpam") Boolean isSpam,
             @Query("isFavorite") Boolean isFavorite,
             @Query("sender") Integer senderId,
-            @Query("receiver") Integer receiverId
+            @Query("receiver") String receiverEmail
     );
 
     //returns an enhanced mail (mail with sender and receiver info) for the given mail id

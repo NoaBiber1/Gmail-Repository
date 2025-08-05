@@ -29,7 +29,7 @@ public class LeftMenuFragment extends Fragment {
     private LabelListAdapter adapter;
     private List<LabelMenuItem> fixedFolders = new ArrayList<>();
     private LabelViewModel labelViewModel;
-    private int userId;
+    private String userId;
     private Button addLabelButton;
 
     @Nullable
@@ -41,7 +41,7 @@ public class LeftMenuFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_label_menu, container, false);
 
         SharedPreferences prefs = requireContext().getSharedPreferences("MyAppPrefs", Context.MODE_PRIVATE);
-        userId = prefs.getInt("userId", -1);
+        userId = prefs.getString("userId", "-1");
 
         recyclerView = view.findViewById(R.id.recyclerViewLabels);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));

@@ -23,6 +23,7 @@ import java.util.ArrayList;
 
 import android.widget.ImageButton;
 import android.widget.PopupMenu;
+import android.util.Log;
 
 public class MailListActivity extends AppCompatActivity {
 
@@ -39,7 +40,10 @@ public class MailListActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mail_list);
 
+        // Get token and user ID from intent
         token = (Token) getIntent().getSerializableExtra("token");
+        Log.d("TOKEN_DEBUG", "Token: " + token);
+
         userId = getIntent().getIntExtra("userId", -1);
         recyclerView = findViewById(R.id.recyclerViewMails);
         searchInput = findViewById(R.id.editTextSearch);
@@ -50,9 +54,6 @@ public class MailListActivity extends AppCompatActivity {
 
         mailViewModel = new ViewModelProvider(this).get(MailViewModel.class);
 
-        // Get token and user ID from intent
-        token = (Token) getIntent().getSerializableExtra("token");
-        userId = getIntent().getIntExtra("userId", -1);
 
         // Observe mails
         mailViewModel.getAll().observe(this, mails -> {
@@ -107,12 +108,12 @@ public class MailListActivity extends AppCompatActivity {
         });
     }
 
-    public void loadMailsByFolder(int userId, String folder) {
-        Mail query = new Mail(userId, folder);
+    public void loadMailsByFolder(String userId, String folder) {
+        Mail query = new Mail(userId, folder, 0);
         mailViewModel.getAllMails(token, query);
     }
 
-    public void loadMailsByLabel(int userId, Integer labelId) {
+    public void loadMailsByLabel(String userId, Integer labelId) {
         Mail query = new Mail(userId, labelId);
         mailViewModel.getMailsForLabel(token, query);
     }

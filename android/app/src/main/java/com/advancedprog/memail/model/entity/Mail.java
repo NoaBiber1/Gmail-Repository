@@ -14,7 +14,7 @@ public class Mail {
 
     private Integer sender;
 
-    private Integer receiver;
+    private String receiver;
 
     private String title;
 
@@ -33,8 +33,7 @@ public class Mail {
     private Integer label;
 
     private Integer draftId;
-
-    public Mail(int sender, int receiver, String title, String content, Date time,
+    public Mail(int sender, String receiver, String title, String content, Date time,
                 String folder, boolean isRead, boolean isFavorite, boolean isSpam, int label,
                 Integer draftId) {
         this.sender = sender;
@@ -52,7 +51,7 @@ public class Mail {
     @Ignore
     public Mail() {
         this.sender = 0;
-        this.receiver = 0;
+        this.receiver = "";
         this.title = "";
         this.content = "";
         this.time = new Date();
@@ -66,7 +65,7 @@ public class Mail {
 
     //folder query
     @Ignore
-    public Mail(int receiver, String folder) {
+    public Mail(String receiver, String folder, int num) {
         this.sender = 0;
         this.receiver = receiver;
         this.title = "";
@@ -82,7 +81,7 @@ public class Mail {
 
     //label query
     @Ignore
-    public Mail(int receiver, Integer label) {
+    public Mail(String receiver, Integer label) {
         this.sender = 0;
         this.receiver = receiver;
         this.title = "";
@@ -95,6 +94,20 @@ public class Mail {
         this.label = label;
         this.draftId = null;
     }
+    @Ignore
+    public Mail(String receiver, String title, String content){
+        //this.sender = 0;
+        this.receiver = receiver;
+        this.title = title;
+        this.content = content;
+        this.time = new Date();
+        this.folder = "sent";
+        this.isRead = false;
+        this.isFavorite = false;
+        this.isSpam = false;
+        this.label = 0;
+        this.draftId = null;
+    }
 
     public Integer getId() {
         return id;
@@ -104,7 +117,7 @@ public class Mail {
         return sender;
     }
 
-    public Integer getReceiver() {
+    public String getReceiver() {
         return receiver;
     }
 
@@ -159,7 +172,7 @@ public void setSender(Integer sender) {
     this.sender = sender;
 }
 
-public void setReceiver(Integer receiver) {
+public void setReceiver(String receiver) {
     this.receiver = receiver;
 }
 
