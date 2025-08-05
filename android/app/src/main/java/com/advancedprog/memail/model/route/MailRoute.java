@@ -4,6 +4,7 @@ import com.advancedprog.memail.model.entity.EnhancedMail;
 import com.advancedprog.memail.model.entity.Mail;
 
 import java.util.List;
+import java.util.Map;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -19,7 +20,8 @@ public interface MailRoute {
 
     //sends a mail
     @POST("mails/")
-    Call<Mail> sendMail(@Header("Authorization") String bearerToken, @Body Mail mail);
+    Call<Mail> sendMail(@Header("Authorization") String bearerToken, @Body Map<String, Object> mailFields);
+
 
     //gets last 50 mails of the user
     @GET("mails/")
