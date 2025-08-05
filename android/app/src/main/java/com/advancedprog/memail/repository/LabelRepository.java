@@ -33,8 +33,8 @@ public class LabelRepository {
         api.getLabelById(labelId, labelData, token);
     }
 
-    public void createLabel(Label label, String userId, Token token) {
-        api.createLabel(label, userId, token);
+    public void createLabel(Label label, String userId, Token token, LabelAPI.LabelCreateCallback callback) {
+        api.createLabel(label, userId, token, callback);
     }
 
     public void updateLabel(int labelId, Label label, String userId, Token token) {

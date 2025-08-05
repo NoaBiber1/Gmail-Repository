@@ -3,9 +3,6 @@ package com.advancedprog.memail.view.activities;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 
@@ -17,6 +14,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.advancedprog.memail.R;
 import com.advancedprog.memail.model.entity.Label;
 import com.advancedprog.memail.model.entity.Token;
+import com.advancedprog.memail.model.api.LabelAPI;
 import com.advancedprog.memail.viewmodel.LabelViewModel;
 import com.advancedprog.memail.viewmodel.TokenViewModel;
 
@@ -30,11 +28,11 @@ public class AddLabelFragment extends Fragment {
 
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
-                             @Nullable Bundle savedInstanceState) {
+    public android.view.View onCreateView(@NonNull android.view.LayoutInflater inflater,
+                                          @Nullable android.view.ViewGroup container,
+                                          @Nullable Bundle savedInstanceState) {
 
-        View view = inflater.inflate(R.layout.fragment_add_label, container, false);
+        android.view.View view = inflater.inflate(R.layout.fragment_add_label, container, false);
 
         inputLabelName = view.findViewById(R.id.inputLabelName);
         btnAdd = view.findViewById(R.id.btnAddLabel);
@@ -46,9 +44,11 @@ public class AddLabelFragment extends Fragment {
         SharedPreferences prefs = requireContext().getSharedPreferences("MyAppPrefs", Context.MODE_PRIVATE);
         userId = prefs.getString("userId", "-1");
 
-        //Get token from viewmodel
+        btnAdd.setEnabled(false);
+
         tokenViewModel.getTokens().observe(getViewLifecycleOwner(), t -> {
             token = t;
+            btnAdd.setEnabled(token != null);
         });
 
         btnAdd.setOnClickListener(v -> {
@@ -57,17 +57,35 @@ public class AddLabelFragment extends Fragment {
                 inputLabelName.setError("Enter label name");
                 return;
             }
-            if (userId == "-1") {
+            if ("-1".equals(userId)) {
                 inputLabelName.setError("User not logged in");
                 return;
             }
-            if (token == null) { //Waiting for a token
+            if (token == null) {
                 inputLabelName.setError("Please wait");
                 return;
             }
+
+            btnAdd.setEnabled(false);
+
             Label newLabel = new Label(0, labelName, userId);
-            labelViewModel.createLabel(newLabel, userId, token);
-            requireActivity().getSupportFragmentManager().popBackStack();
+
+            labelViewModel.createLabel(newLabel, userId, token, new LabelAPI.LabelCreateCallback() {
+                @Override
+                public void onComplete(boolean success) {
+                    if (success) {
+                        requireActivity().runOnUiThread(() -> {
+                            requireActivity().getSupportFragmentManager().popBackStack();
+                            labelViewModel.refreshFromServer(userId, token);
+                        });
+                    } else {
+                        requireActivity().runOnUiThread(() -> {
+                            btnAdd.setEnabled(true);
+                            inputLabelName.setError("Failed to create label");
+                        });
+                    }
+                }
+            });
         });
 
         btnCancel.setOnClickListener(v -> requireActivity().getSupportFragmentManager().popBackStack());

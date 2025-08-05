@@ -69,24 +69,32 @@ public class LabelAPI {
         });
     }
 
-    public void createLabel(Label label, String userId, Token token) {
+    public interface LabelCreateCallback {
+        void onComplete(boolean success);
+    }
+
+    public void createLabel(Label label, String userId, Token token, LabelCreateCallback callback) {
         Call<Label> call = webServiceAPI.createLabel(label, token.authHeader());
-        call.enqueue(new Callback<>() {
+        call.enqueue(new Callback<Label>() {
             @Override
             public void onResponse(Call<Label> call, Response<Label> response) {
                 if (!response.isSuccessful() || response.body() == null) {
-                    System.out.println(response.message());
+                    callback.onComplete(false);
                     return;
                 }
-                executor.execute(() -> dao.insert(response.body()));
+                executor.execute(() -> {
+                    dao.insert(response.body());
+                    new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> callback.onComplete(true));
+                });
             }
 
             @Override
             public void onFailure(Call<Label> call, Throwable t) {
-                System.out.println(t.getMessage());
+                callback.onComplete(false);
             }
         });
     }
+
 
     public void updateLabel(int labelId, Label label, String userId, Token token) {
         Call<Label> call = webServiceAPI.updateLabel(labelId, label, token.authHeader());
