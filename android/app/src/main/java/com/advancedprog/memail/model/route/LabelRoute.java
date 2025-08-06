@@ -25,8 +25,8 @@ public interface LabelRoute {
     Call<Label> getLabelById(@Path("id") String id, @Header("Authorization") String token);
 
     //Create a new label
-    @POST("labels/")
-    Call<Label> createLabel(@Body Map<String, String> body, @Header("Authorization") String token);
+    @POST("labels")
+    Call<Label> createLabel(@Body Map<String, String> body, @Header("Authorization") String authHeader);
 
     //Update label
     @PATCH("labels/{id}")
