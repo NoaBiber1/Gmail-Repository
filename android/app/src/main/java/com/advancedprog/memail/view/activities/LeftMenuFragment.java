@@ -20,6 +20,7 @@ import com.advancedprog.memail.model.entity.LabelMenuItem;
 import com.advancedprog.memail.viewmodel.LabelViewModel;
 
 import com.advancedprog.memail.R;
+import com.advancedprog.memail.viewmodel.TokenViewModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -90,4 +91,16 @@ public class LeftMenuFragment extends Fragment {
 
         return view;
     }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        TokenViewModel tokenViewModel = new ViewModelProvider(requireActivity()).get(TokenViewModel.class);
+        tokenViewModel.getTokens().observe(getViewLifecycleOwner(), t -> {
+            if (t != null && !"-1".equals(userId)) {
+                labelViewModel.refreshFromServer(userId, t);
+            }
+        });
+    }
+
 }

@@ -74,22 +74,26 @@ public class LabelAPI {
     }
 
     public void createLabel(Label label, String userId, Token token, LabelCreateCallback callback) {
+        System.out.println("LabelAPI: creating label with name = " + label.getName());
         Call<Label> call = webServiceAPI.createLabel(label, token.authHeader());
         call.enqueue(new Callback<Label>() {
             @Override
             public void onResponse(Call<Label> call, Response<Label> response) {
                 if (!response.isSuccessful() || response.body() == null) {
+                    System.out.println("Label creation failed: " + response.message());
                     callback.onComplete(false);
                     return;
                 }
                 executor.execute(() -> {
                     dao.insert(response.body());
+                    System.out.println("Label created and inserted in DB: " + response.body().getName());
                     new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> callback.onComplete(true));
                 });
             }
 
             @Override
             public void onFailure(Call<Label> call, Throwable t) {
+                System.out.println("Label creation error: " + t.getMessage());
                 callback.onComplete(false);
             }
         });
