@@ -25,7 +25,6 @@ public class AddLabelFragment extends Fragment {
     private String userId = "-1";
     private Token token = null;
 
-    // Factory method לקבל token ו-userId
     public static AddLabelFragment newInstance(Token token, String userId) {
         AddLabelFragment fragment = new AddLabelFragment();
         Bundle args = new Bundle();
