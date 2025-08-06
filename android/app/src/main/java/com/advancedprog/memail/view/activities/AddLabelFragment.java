@@ -1,3 +1,4 @@
+/*
 package com.advancedprog.memail.view.activities;
 
 import android.content.Context;
@@ -57,7 +58,7 @@ public class AddLabelFragment extends Fragment {
                 inputLabelName.setError("Enter label name");
                 return;
             }
-            if (userId == "-1") {
+            if (userId.equals("-1")) {
                 inputLabelName.setError("User not logged in");
                 return;
             }
@@ -74,4 +75,4 @@ public class AddLabelFragment extends Fragment {
 
         return view;
     }
-}
+}*/

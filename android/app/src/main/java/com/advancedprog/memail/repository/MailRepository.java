@@ -50,7 +50,7 @@ public class MailRepository {
         mailApi.getMailsForLabel(token, queryMail);
     }
 
-    public void getMailById(Token token, int id) {
+    public void getMailById(Token token, String id) {
         mailApi.getMailById(token, id);
     }
 
@@ -58,11 +58,11 @@ public class MailRepository {
         mailApi.updateMail(token, mail);
     }
 
-    public void deleteMail(Token token, int id) {
+    public void deleteMail(Token token, String id) {
         mailApi.deleteMail(token, id);
     }
 
-    public void searchMails(Token token, String query, Integer labelId) {
+    public void searchMails(Token token, String query, String labelId) {
         mailApi.searchMails(token, query, labelId);
     }
 
@@ -70,19 +70,19 @@ public class MailRepository {
         mailApi.setReadStatus(token, mail);
     }
 
-    public void markAsSpam(Token token, int id) {
+    public void markAsSpam(Token token, String id) {
         mailApi.markAsSpam(token, id);
     }
 
-    public void unmarkAsSpam(Token token, int id) {
+    public void unmarkAsSpam(Token token, String id) {
         mailApi.unmarkAsSpam(token, id);
     }
 
-    public void markAsFavorite(Token token, int id) {
+    public void markAsFavorite(Token token, String id) {
         mailApi.markAsFavorite(token, id);
     }
 
-    public void unmarkAsFavorite(Token token, int id) {
+    public void unmarkAsFavorite(Token token, String id) {
         mailApi.unmarkAsFavorite(token, id);
     }
 }

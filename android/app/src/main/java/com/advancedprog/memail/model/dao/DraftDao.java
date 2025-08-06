@@ -16,13 +16,13 @@ public interface DraftDao {
     List<Draft> getAllDrafts();
 
     @Query("SELECT * FROM draft WHERE id = :id")
-    Draft getDraftById(int id);
+    Draft getDraftById(String id);
 
     @Query("SELECT * FROM draft WHERE sender = :sender")
     List<Draft> getDraftsBySender(String sender);
 
     @Query("DELETE FROM draft WHERE id = :id")
-    void deleteDraft(int id);
+    void deleteDraft(String id);
 
     @Insert
     void insert(Draft... drafts);

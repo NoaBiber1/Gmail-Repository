@@ -17,7 +17,7 @@ public interface LabelDao {
     LiveData<List<Label>> getAllLabels(String userId);
 
     @Query("SELECT * FROM Label WHERE id = :id")
-    LiveData<Label> getLabelByID(int id);
+    LiveData<Label> getLabelByID(String id);
 
     @Insert
     void insert(Label... labels);
@@ -26,13 +26,13 @@ public interface LabelDao {
     void update(Label... labels);
 
     @Query("UPDATE Label SET name = :name WHERE id = :id")
-    void updateLabelById(int id, String name);
+    void updateLabelById(String id, String name);
 
     @Delete
     void delete(Label label);
 
     @Query("DELETE FROM Label WHERE id = :id")
-    void deleteLabelById(int id);
+    void deleteLabelById(String id);
 
     //Delete all labels from the Room
     @Query("DELETE FROM Label")

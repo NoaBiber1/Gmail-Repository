@@ -21,7 +21,7 @@ public interface LabelRoute {
 
     //Get a label by ID
     @GET("labels/{id}")
-    Call<Label> getLabelById(@Path("id") int id, @Header("Authorization") String token);
+    Call<Label> getLabelById(@Path("id") String id, @Header("Authorization") String token);
 
     //Create a new label
     @POST("labels/")
@@ -29,17 +29,17 @@ public interface LabelRoute {
 
     //Update label
     @PATCH("labels/{id}")
-    Call<Label> updateLabel(@Path("id") int id, @Body Label label, @Header("Authorization") String token);
+    Call<Label> updateLabel(@Path("id") String id, @Body Label label, @Header("Authorization") String token);
 
     //Delete label
     @DELETE("labels/{id}")
-    Call<Void> deleteLabel(@Path("id") int id, @Header("Authorization") String token);
+    Call<Void> deleteLabel(@Path("id") String id, @Header("Authorization") String token);
 
     //Assign mail to label
     @POST("labels/{id}/labels")
-    Call<Void> addLabelToMail(@Path("id") int mailId, @Body Label label, @Header("Authorization") String token);
+    Call<Void> addLabelToMail(@Path("id") String mailId, @Body Label label, @Header("Authorization") String token);
 
     //Remove label from mail
     @DELETE("labels/{id}/labels/{labelId}")
-    Call<Void> removeLabelFromMail(@Path("id") int mailId, @Path("labelId") int labelId, @Header("Authorization") String token);
+    Call<Void> removeLabelFromMail(@Path("id") String mailId, @Path("labelId") String labelId, @Header("Authorization") String token);
 }
