@@ -96,10 +96,11 @@ public class LabelAPI {
                     callback.onComplete(false);
                     return;
                 }
+                callback.onComplete(true);
+
                 executor.execute(() -> {
                     dao.insert(response.body());
-                    Log.i("LabelAPI", "Label created: " + response.body().getName());
-                    new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> callback.onComplete(true));
+                    Log.i("LabelAPI", "Label inserted in DB: " + response.body().getName());
                 });
             }
 
@@ -110,7 +111,6 @@ public class LabelAPI {
             }
         });
     }
-
 
     public void updateLabel(int labelId, Label label, String userId, Token token) {
         Call<Label> call = webServiceAPI.updateLabel(labelId, label, token.authHeader());
