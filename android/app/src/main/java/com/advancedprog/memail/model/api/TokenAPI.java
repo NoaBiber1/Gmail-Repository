@@ -49,7 +49,7 @@ public class TokenAPI {
                     if(response.body() == null) {
                         return;
                     }
-                    Token token = new Token(response.body().getId(), response.body().getAccessToken(), user.getId(), expiration);
+                    Token token = new Token(response.body().getAccessToken(), user.getId(), expiration);
                     tokenDao.deleteExpiredTokens(System.currentTimeMillis());
                     tokenDao.insert(token);
                     tokenData.postValue(token);

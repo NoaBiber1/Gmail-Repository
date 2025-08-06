@@ -16,8 +16,8 @@ import java.util.List;
         @Query("SELECT * FROM Label WHERE userId = :userId")
         LiveData<List<Label>> getAllLabels(String userId);
 
-    @Query("SELECT * FROM Label WHERE id = :id")
-    LiveData<Label> getLabelByID(String id);
+        @Query("SELECT * FROM Label WHERE id = :id")
+        LiveData<Label> getLabelByID(int id);
 
         @Insert
         void insert(Label... labels);
@@ -25,14 +25,14 @@ import java.util.List;
         @Update
         void update(Label... labels);
 
-    @Query("UPDATE Label SET name = :name WHERE id = :id")
-    void updateLabelById(String id, String name);
+        @Query("UPDATE Label SET name = :name WHERE id = :id")
+        void updateLabelById(int id, String name);
 
         @Delete
         void delete(Label label);
 
-    @Query("DELETE FROM Label WHERE id = :id")
-    void deleteLabelById(String id);
+        @Query("DELETE FROM Label WHERE id = :id")
+        void deleteLabelById(int id);
 
         //Delete all labels from the Room
         @Query("DELETE FROM Label")

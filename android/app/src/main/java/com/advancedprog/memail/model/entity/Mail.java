@@ -1,6 +1,5 @@
 package com.advancedprog.memail.model.entity;
 
-import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
@@ -10,11 +9,10 @@ import java.util.Date;
 
 @Entity
 public class Mail {
-    @PrimaryKey
-    @NonNull
-    private final String id;
+    @PrimaryKey(autoGenerate = true)
+    private Integer id;
 
-    private String sender;
+    private Integer sender;
 
     private String receiver;
 
@@ -32,13 +30,12 @@ public class Mail {
 
     private Boolean isSpam;
 
-    private String label;
+    private Integer label;
 
-    private String draftId;
-    public Mail(String id, String sender, String receiver, String title, String content, Date time,
-                String folder, boolean isRead, boolean isFavorite, boolean isSpam, String label,
-                String draftId) {
-        this.id = id;
+    private Integer draftId;
+    public Mail(int sender, String receiver, String title, String content, Date time,
+                String folder, boolean isRead, boolean isFavorite, boolean isSpam, int label,
+                Integer draftId) {
         this.sender = sender;
         this.receiver = receiver;
         this.title = title;
@@ -53,8 +50,7 @@ public class Mail {
     }
     @Ignore
     public Mail() {
-        this.id = "";
-        this.sender = "";
+        this.sender = 0;
         this.receiver = "";
         this.title = "";
         this.content = "";
@@ -63,15 +59,14 @@ public class Mail {
         this.isRead = false;
         this.isFavorite = false;
         this.isSpam = false;
-        this.label = "";
-        this.draftId = "";
+        this.label = 0;
+        this.draftId = null;
     }
 
     //folder query
     @Ignore
-    public Mail(String receiver, String folder) {
-        this.id = "";
-        this.sender = "";
+    public Mail(String receiver, String folder, int num) {
+        this.sender = 0;
         this.receiver = receiver;
         this.title = "";
         this.content = "";
@@ -80,15 +75,14 @@ public class Mail {
         this.isRead = false;
         this.isFavorite = false;
         this.isSpam = false;
-        this.label = "";
-        this.draftId = "";
+        this.label = 0;
+        this.draftId = null;
     }
 
     //label query
     @Ignore
-    public Mail(String receiver, String label, int num) {
-        this.id = "";
-        this.sender = "";
+    public Mail(String receiver, Integer label) {
+        this.sender = 0;
         this.receiver = receiver;
         this.title = "";
         this.content = "";
@@ -98,12 +92,11 @@ public class Mail {
         this.isFavorite = false;
         this.isSpam = false;
         this.label = label;
-        this.draftId = "";
+        this.draftId = null;
     }
     @Ignore
     public Mail(String receiver, String title, String content){
-        this.id = "";
-        this.sender = "";
+        //this.sender = 0;
         this.receiver = receiver;
         this.title = title;
         this.content = content;
@@ -112,15 +105,15 @@ public class Mail {
         this.isRead = false;
         this.isFavorite = false;
         this.isSpam = false;
-        this.label = "";
-        this.draftId = "";
+        this.label = 0;
+        this.draftId = null;
     }
 
-    public String getId() {
+    public Integer getId() {
         return id;
     }
 
-    public String getSender() {
+    public Integer getSender() {
         return sender;
     }
 
@@ -168,44 +161,47 @@ public class Mail {
         this.isSpam = isSpam;
     }
 
-    public String getLabel() {
+    public Integer getLabel() {
         return label;
     }
 
-    public String getDraftId() {
+    public Integer getDraftId() {
         return draftId;
     }
+public void setSender(Integer sender) {
+    this.sender = sender;
+}
 
-    public void setSender(String sender) {
-        this.sender = sender;
+public void setReceiver(String receiver) {
+    this.receiver = receiver;
+}
+
+public void setTitle(String title) {
+    this.title = title;
+}
+
+public void setContent(String content) {
+    this.content = content;
+}
+
+public void setTime(Date time) {
+    this.time = time;
+}
+
+public void setFolder(String folder) {
+    this.folder = folder;
+}
+
+public void setLabel(Integer label) {
+    this.label = label;
+}
+    public void setId(Integer id) {
+        this.id = id;
     }
 
-    public void setReceiver(String receiver) {
-        this.receiver = receiver;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public void setContent(String content) {
-        this.content = content;
-    }
-
-    public void setTime(Date time) {
-        this.time = time;
-    }
-
-    public void setFolder(String folder) {
-        this.folder = folder;
-    }
-
-    public void setLabel(String label) {
-        this.label = label;
-    }
-
-    public void setDraftId(String draftId) {
+    public void setDraftId(Integer draftId) {
         this.draftId = draftId;
     }
 
 }
+

@@ -54,7 +54,7 @@ public class LabelAPI {
         });
     }
 
-    public void getLabelById(String labelId, MutableLiveData<Label> labelData, Token token) {
+    public void getLabelById(int labelId, MutableLiveData<Label> labelData, Token token) {
         Call<Label> call = webServiceAPI.getLabelById(labelId, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override
@@ -107,7 +107,7 @@ public class LabelAPI {
         });
     }
 
-    public void updateLabel(String labelId, Label label, String userId, Token token) {
+    public void updateLabel(int labelId, Label label, String userId, Token token) {
         Call<Label> call = webServiceAPI.updateLabel(labelId, label, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override
@@ -126,7 +126,7 @@ public class LabelAPI {
         });
     }
 
-    public void deleteLabel(String labelId, String userId, Token token) {
+    public void deleteLabel(int labelId, int userId, Token token) {
         Call<Void> call = webServiceAPI.deleteLabel(labelId, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override

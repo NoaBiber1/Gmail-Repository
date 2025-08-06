@@ -1,4 +1,3 @@
-/*
 package com.advancedprog.memail.view.activities;
 
 import android.content.Context;
@@ -70,7 +69,6 @@ public class AddLabelFragment extends Fragment {
                 Log.d("AddLabelFragment", "Label name is empty");
                 return;
             }
-
             if ("-1".equals(userId) || userId == null) {
                 inputLabelName.setError("User not logged in");
                 Log.d("AddLabelFragment", "User not logged in or invalid userId");
@@ -109,4 +107,4 @@ public class AddLabelFragment extends Fragment {
 
         return view;
     }
-}*/
+}

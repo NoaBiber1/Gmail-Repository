@@ -38,7 +38,6 @@ public abstract class AppDB extends RoomDatabase {
                     )
                     .fallbackToDestructiveMigration()
                     .allowMainThreadQueries()
-                    .fallbackToDestructiveMigration()
                     .build();
         }
         return INSTANCE;

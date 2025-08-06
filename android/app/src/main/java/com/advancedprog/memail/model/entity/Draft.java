@@ -1,21 +1,19 @@
 package com.advancedprog.memail.model.entity;
 
-import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
 @Entity
 public class Draft {
     @PrimaryKey
-    @NonNull
-    private final String id;
+    private final int id;
     private String title;
     private String content;
-    private String receiver;
-    private final String sender;
+    private int receiver;
+    private final int sender;
     private long time;
 
-    public Draft(String id, String title, String content, String receiver, String sender, long time) {
+    public Draft(int id, String title, String content, int receiver, int sender, long time) {
         this.id = id;
         this.title = title;
         this.content = content;
@@ -24,7 +22,7 @@ public class Draft {
         this.time = time;
     }
 
-    public String getId() {
+    public int getId() {
         return id;
     }
 
@@ -36,11 +34,11 @@ public class Draft {
         return content;
     }
 
-    public String getReceiver() {
+    public int getReceiver() {
         return receiver;
     }
 
-    public String getSender() {
+    public int getSender() {
         return sender;
     }
 
@@ -56,7 +54,7 @@ public class Draft {
         this.content = content;
     }
 
-    public void setReceiver(String receiver) {
+    public void setReceiver(int receiver) {
         this.receiver = receiver;
     }
 

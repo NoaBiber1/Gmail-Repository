@@ -15,7 +15,7 @@ public interface UserDao {
     List<User> getAllUsers();
 
     @Query("SELECT * FROM user WHERE id = :id")
-    User getUserById(String id);
+    User getUserById(int id);
 
     @Query("SELECT * FROM user WHERE username = :username")
     User getUserByUsername(String username);

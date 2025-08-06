@@ -34,7 +34,7 @@ public class MailListActivity extends AppCompatActivity {
     private EditText searchInput;
 
     private Token token;
-    private String userId;
+    private int userId;
 
     private FrameLayout leftMenuContainer;
     private View overlayView;
@@ -48,14 +48,14 @@ public class MailListActivity extends AppCompatActivity {
         token = (Token) getIntent().getSerializableExtra("token");
         Log.d("TOKEN_DEBUG", "Token: " + token);
 
-        userId = getIntent().getStringExtra("userId");
+        userId = getIntent().getIntExtra("userId", -1);
         recyclerView = findViewById(R.id.recyclerViewMails);
         searchInput = findViewById(R.id.editTextSearch);
         leftMenuContainer = findViewById(R.id.leftMenuContainer);
         overlayView = findViewById(R.id.overlayView);
 
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new MailListAdapter(this, new ArrayList<>(), token);
+        adapter = new MailListAdapter(new ArrayList<>(), token);
         recyclerView.setAdapter(adapter);
 
         mailViewModel = new ViewModelProvider(this).get(MailViewModel.class);
@@ -144,7 +144,7 @@ public class MailListActivity extends AppCompatActivity {
         mailViewModel.getAllMails(token, query);
     }
 
-    public void loadMailsByLabel(String userId, String labelId) {
+    public void loadMailsByLabel(String userId, Integer labelId) {
         Mail query = new Mail(userId, labelId);
         mailViewModel.getMailsForLabel(token, query);
     }

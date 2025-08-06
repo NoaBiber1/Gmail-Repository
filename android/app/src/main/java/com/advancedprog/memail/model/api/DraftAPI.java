@@ -51,7 +51,7 @@ public class DraftAPI {
         });
     }
 
-    public void updateDraft(String id, Draft draft, Token token) {
+    public void updateDraft(int id, Draft draft, Token token) {
         Call<Draft> call = webServiceAPI.updateDraft(id, draft, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override
@@ -74,7 +74,7 @@ public class DraftAPI {
         });
     }
 
-    public void getDraftById(String id, MutableLiveData<Draft> draftData, Token token) {
+    public void getDraftById(int id, MutableLiveData<Draft> draftData, Token token) {
         Call<Draft> call = webServiceAPI.getDraftById(id, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override
@@ -93,7 +93,7 @@ public class DraftAPI {
         });
     }
 
-    public void deleteDraft(String id, Token token) {
+    public void deleteDraft(int id, Token token) {
         Call<Void> call = webServiceAPI.deleteDraft(id, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override
