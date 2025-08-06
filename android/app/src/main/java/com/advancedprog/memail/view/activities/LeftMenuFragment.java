@@ -61,7 +61,6 @@ public class LeftMenuFragment extends Fragment {
 
         View view = inflater.inflate(R.layout.fragment_label_menu, container, false);
 
-        // לא טוענים את userId מ-SharedPreferences, משתמשים ב-userId מ-Bundle בלבד
 
         recyclerView = view.findViewById(R.id.recyclerViewLabels);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -70,7 +69,6 @@ public class LeftMenuFragment extends Fragment {
 
         addLabelButton = view.findViewById(R.id.addLabelButton);
         addLabelButton.setOnClickListener(v -> {
-            // יוצרים AddLabelFragment עם אותם token ו-userId
             Fragment addLabelFragment = AddLabelFragment.newInstance(token, userId);
             requireActivity().getSupportFragmentManager()
                     .beginTransaction()
