@@ -36,7 +36,6 @@ public abstract class AppDB extends RoomDatabase {
                             AppDB.class,
                             "memail.db"
                     )
-                    .fallbackToDestructiveMigration()
                     .allowMainThreadQueries()
                     .fallbackToDestructiveMigration()
                     .build();

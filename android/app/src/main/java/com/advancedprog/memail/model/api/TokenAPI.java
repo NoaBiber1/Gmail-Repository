@@ -43,6 +43,9 @@ public class TokenAPI {
             @Override
             public void onResponse(@NonNull Call<Token> call, @NonNull Response<Token> response) {
                 executor.execute(() -> {
+                    if (!response.isSuccessful()) {
+                        Log.e("Login", "Error: login failed. " + response.message());
+                    }
                     long hourMs = 3600000;
                     long currTimeMs = System.currentTimeMillis();
                     long expiration = currTimeMs + hourMs;
