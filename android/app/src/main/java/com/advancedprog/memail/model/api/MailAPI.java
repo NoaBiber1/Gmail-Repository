@@ -389,7 +389,7 @@ public class MailAPI {
                 executor.execute(() -> {
                     List<Mail> mails = mailData.getValue() != null ? mailData.getValue() : new ArrayList<>();
                     for (Mail mail : mails) {
-                        if (mail.getId().equals(id)) {
+                        if (mail.getId() == id) {
                             mail.setIsFavorite(false);
                             mailDao.update(mail);
                         }
