@@ -49,14 +49,14 @@ public class LeftMenuFragment extends Fragment {
         adapter = new LabelListAdapter();
         recyclerView.setAdapter(adapter);
 
-        addLabelButton = view.findViewById(R.id.addLabelButton);
+        /*addLabelButton = view.findViewById(R.id.addLabelButton);
         addLabelButton.setOnClickListener(v -> {
             requireActivity().getSupportFragmentManager()
                     .beginTransaction()
                     .replace(R.id.leftMenuContainer, new AddLabelFragment())
                     .addToBackStack(null)
                     .commit();
-        });
+        });*/
 
         // Initialize fixedFolders only ONCE here
         fixedFolders = new ArrayList<>();
@@ -84,7 +84,7 @@ public class LeftMenuFragment extends Fragment {
                 String folder = item.getName();
                 ((MailListActivity) requireActivity()).loadMailsByFolder(userId, folder);
             } else {
-                int labelId = item.getLabel().getId();
+                String labelId = item.getLabel().getId();
                 ((MailListActivity) requireActivity()).loadMailsByLabel(userId, labelId);
             }
         });

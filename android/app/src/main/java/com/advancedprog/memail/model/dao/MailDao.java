@@ -14,25 +14,25 @@ import java.util.List;
 public interface MailDao {
 
     @Query("SELECT * FROM Mail WHERE sender = :userId OR receiver = :userId ORDER BY time DESC")
-    List<Mail> getMailsForUser(int userId);
+    List<Mail> getMailsForUser(String userId);
 
     @Query("SELECT * FROM Mail WHERE  id = :id")
-    Mail getMailByID(int id);
+    Mail getMailByID(String id);
 
     @Query("SELECT * FROM Mail WHERE isSpam = true AND (sender = :userId OR receiver = :userId) ORDER BY time DESC")
-    List<Mail> getSpamMailsForUser(int userId);
+    List<Mail> getSpamMailsForUser(String userId);
 
     @Query("SELECT * FROM Mail WHERE isFavorite = true AND (sender = :userId OR receiver = :userId) ORDER BY time DESC")
-    List<Mail> getFavoriteMailsForUser(int userId);
+    List<Mail> getFavoriteMailsForUser(String userId);
 
     @Query("SELECT * FROM Mail WHERE receiver = :userId ORDER BY time DESC")
-    List<Mail> getInboxForUser(int userId);
+    List<Mail> getInboxForUser(String userId);
 
     @Query("SELECT * FROM Mail WHERE sender = :userId ORDER BY time DESC")
-    List<Mail> getSentForUser(int userId);
+    List<Mail> getSentForUser(String userId);
 
     @Query("SELECT * FROM Mail WHERE label = :labelId")
-    List<Mail> getAllMailsForLabel(int labelId);
+    List<Mail> getAllMailsForLabel(String labelId);
 
     @Query("DELETE FROM Mail")
     void clear();
@@ -47,12 +47,12 @@ public interface MailDao {
     void update(Mail... mails);
 
     @Query("UPDATE Mail SET title = :title, content = :content WHERE id = :id")
-    void updateMailById(int id, String title, String content);
+    void updateMailById(String id, String title, String content);
 
     @Delete
     void delete(Mail mail);
 
     @Query("DELETE FROM Mail WHERE id = :id")
-    void deleteById(int id);
+    void deleteById(String id);
 
 }
