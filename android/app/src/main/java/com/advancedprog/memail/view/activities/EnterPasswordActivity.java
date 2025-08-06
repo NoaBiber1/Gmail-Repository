@@ -1,6 +1,8 @@
 package com.advancedprog.memail.view.activities;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -44,6 +46,9 @@ public class EnterPasswordActivity extends AppCompatActivity {
 
         tokenViewModel.getTokens().observe(this, token -> {
             if (token != null && token.getAccessToken() != null) {
+                SharedPreferences prefs = getSharedPreferences("MyAppPrefs", Context.MODE_PRIVATE);
+                prefs.edit().putString("userId", String.valueOf(token.getOwnerId())).apply();
+
                 Intent mainIntent = new Intent(this, MailListActivity.class);
                 mainIntent.putExtra("token", token);
                 mainIntent.putExtra("userId", token.getOwnerId());
