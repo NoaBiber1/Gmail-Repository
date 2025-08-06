@@ -82,10 +82,7 @@ public class AddLabelFragment extends Fragment {
 
             btnAdd.setEnabled(false);
 
-            Label newLabel = new Label(0, labelName, userId);
-            Log.d("AddLabelFragment", "Creating label: " + newLabel);
-
-            labelViewModel.createLabel(newLabel, userId, token, success -> {
+            labelViewModel.createLabel(labelName, token, success -> {
                 Log.d("AddLabelFragment", "Label creation callback: success = " + success);
                 if (success) {
                     Log.d("AddLabelFragment", "Label added successfully, refreshing list...");

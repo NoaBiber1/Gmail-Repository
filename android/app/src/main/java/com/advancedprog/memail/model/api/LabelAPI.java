@@ -1,5 +1,7 @@
 package com.advancedprog.memail.model.api;
 
+import android.util.Log;
+
 import androidx.lifecycle.MutableLiveData;
 
 import com.advancedprog.memail.MeMailApplication;
@@ -8,7 +10,9 @@ import com.advancedprog.memail.model.entity.Label;
 import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.model.route.LabelRoute;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.Executor;
 
 import retrofit2.Call;
@@ -73,9 +77,13 @@ public class LabelAPI {
         void onComplete(boolean success);
     }
 
-    public void createLabel(Label label, String userId, Token token, LabelCreateCallback callback) {
-        System.out.println("LabelAPI: creating label with name = " + label.getName());
-        Call<Label> call = webServiceAPI.createLabel(label, token.authHeader());
+    public void createLabel(String name, Token token, LabelCreateCallback callback) {
+        System.out.println("LabelAPI: creating label with name = " + name);
+
+        Map<String, String> body = new HashMap<>();
+        body.put("name", name);
+
+        Call<Label> call = webServiceAPI.createLabel(body, token.authHeader());
         call.enqueue(new Callback<Label>() {
             @Override
             public void onResponse(Call<Label> call, Response<Label> response) {
@@ -93,12 +101,11 @@ public class LabelAPI {
 
             @Override
             public void onFailure(Call<Label> call, Throwable t) {
-                System.out.println("Label creation error: " + t.getMessage());
+                Log.e("LabelAPI", "CreateLabel failed", t);
                 callback.onComplete(false);
             }
         });
     }
-
 
     public void updateLabel(int labelId, Label label, String userId, Token token) {
         Call<Label> call = webServiceAPI.updateLabel(labelId, label, token.authHeader());
