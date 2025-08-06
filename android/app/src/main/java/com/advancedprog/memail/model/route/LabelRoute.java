@@ -3,6 +3,7 @@ package com.advancedprog.memail.model.route;
 import com.advancedprog.memail.model.entity.Label;
 
 import java.util.List;
+import java.util.Map;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -24,8 +25,8 @@ public interface LabelRoute {
     Call<Label> getLabelById(@Path("id") int id, @Header("Authorization") String token);
 
     //Create a new label
-    @POST("labels/")
-    Call<Label> createLabel(@Body Label label, @Header("Authorization") String token);
+    @POST("labels")
+    Call<Label> createLabel(@Body Map<String, String> body, @Header("Authorization") String authHeader);
 
     //Update label
     @PATCH("labels/{id}")

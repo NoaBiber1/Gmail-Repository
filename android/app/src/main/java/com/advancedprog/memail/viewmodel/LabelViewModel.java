@@ -30,8 +30,8 @@ public class LabelViewModel extends ViewModel {
         repository.getLabelById(labelId, labelData, token);
     }
 
-    public void createLabel(Label label, String userId, Token token, LabelAPI.LabelCreateCallback callback) {
-        repository.createLabel(label, userId, token, callback);
+    public void createLabel(String name, Token token, LabelAPI.LabelCreateCallback callback) {
+        repository.createLabel(name, token, callback);
     }
 
     public void updateLabel(int labelId, Label label, String userId, Token token) {

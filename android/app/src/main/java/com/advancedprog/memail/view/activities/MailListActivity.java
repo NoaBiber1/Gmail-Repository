@@ -34,7 +34,7 @@ public class MailListActivity extends AppCompatActivity {
     private EditText searchInput;
 
     private Token token;
-    private int userId;
+    private String userId;
 
     private FrameLayout leftMenuContainer;
     private View overlayView;
@@ -48,7 +48,7 @@ public class MailListActivity extends AppCompatActivity {
         token = (Token) getIntent().getSerializableExtra("token");
         Log.d("TOKEN_DEBUG", "Token: " + token);
 
-        userId = getIntent().getIntExtra("userId", -1);
+        userId = getIntent().getStringExtra("userId");
         recyclerView = findViewById(R.id.recyclerViewMails);
         searchInput = findViewById(R.id.editTextSearch);
         leftMenuContainer = findViewById(R.id.leftMenuContainer);
@@ -116,7 +116,7 @@ public class MailListActivity extends AppCompatActivity {
         menuButton.setOnClickListener(v -> {
             if (leftMenuContainer.getVisibility() == View.GONE) {
                 getSupportFragmentManager().beginTransaction()
-                        .replace(R.id.leftMenuContainer, new LeftMenuFragment())
+                        .replace(R.id.leftMenuContainer, LeftMenuFragment.newInstance(token, userId))
                         .commit();
                 leftMenuContainer.setVisibility(View.VISIBLE);
                 overlayView.setVisibility(View.VISIBLE);
