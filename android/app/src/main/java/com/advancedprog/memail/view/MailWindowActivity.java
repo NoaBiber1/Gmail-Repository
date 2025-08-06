@@ -23,7 +23,7 @@ public class MailWindowActivity extends AppCompatActivity {
     private final MailViewModel mvm = new MailViewModel();
     private final LabelViewModel lvm = new LabelViewModel();
     private Token token;
-    private int id;
+    private String id;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,7 +31,7 @@ public class MailWindowActivity extends AppCompatActivity {
         setContentView(R.layout.activity_mail_window);
 
         token = (Token) getIntent().getSerializableExtra("token");
-        id = getIntent().getIntExtra("id", -1);
+        id = getIntent().getStringExtra("id");
         mvm.getMailById(token, id);
         TextView subject = findViewById(R.id.subject);
         TextView sender = findViewById(R.id.sender);

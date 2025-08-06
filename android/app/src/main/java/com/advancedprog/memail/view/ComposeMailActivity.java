@@ -37,13 +37,12 @@ public class ComposeMailActivity extends AppCompatActivity {
         setContentView(R.layout.activity_compose_mail);
 
         Token jwtToken = (Token) getIntent().getSerializableExtra("token");
-        int userId = getIntent().getIntExtra("userId", -1);
+        String userId = getIntent().getStringExtra("userId");
         long expiresAt = System.currentTimeMillis() + 3600000;
         Token token = new Token(jwtToken, expiresAt);
         Log.d("TOKEN_DEBUG1", "Token: " + token);
 
-
-        //forward/reply scenario
+        // forward/reply scenario
         String receiver = getIntent().getStringExtra("receiver");
         String title = getIntent().getStringExtra("title");
         String content = getIntent().getStringExtra("content");
@@ -57,13 +56,13 @@ public class ComposeMailActivity extends AppCompatActivity {
         btnAttach = findViewById(R.id.btnAttach);
         btnClose = findViewById(R.id.btnClose);
 
-        if(receiver != null) {
+        if (receiver != null) {
             editTextTo.setText(receiver);
         }
-        if(title != null) {
+        if (title != null) {
             editTextSubject.setText(title);
         }
-        if(content != null) {
+        if (content != null) {
             editTextBody.setText(content);
         }
 
@@ -73,7 +72,7 @@ public class ComposeMailActivity extends AppCompatActivity {
             String body = editTextBody.getText().toString().trim();
 
             DraftViewModel draftViewModel = new ViewModelProvider(this).get(DraftViewModel.class);
-            Draft draft = new Draft(0, subject, body, 0, userId, System.currentTimeMillis());
+            Draft draft = new Draft("", subject, body, "", userId, System.currentTimeMillis());
 
             draftViewModel.createDraft(draft, token);
             Toast.makeText(this, "Draft saved", Toast.LENGTH_SHORT).show();
@@ -97,9 +96,8 @@ public class ComposeMailActivity extends AppCompatActivity {
                 return;
             }
 
-
-            //TODO: develop one more endPoint to send mail by emails
-            Mail mail = new Mail(to,subject,body);
+            // TODO: develop one more endPoint to send mail by emails
+            Mail mail = new Mail(to, subject, body);
             mailViewModel.sendMail(token, mail);
             Toast.makeText(this, "Mail sent to: " + to, Toast.LENGTH_SHORT).show();
             finish();

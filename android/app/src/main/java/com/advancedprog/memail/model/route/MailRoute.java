@@ -30,8 +30,8 @@ public interface MailRoute {
             @Query("folder") String folder,
             @Query("isSpam") Boolean isSpam,
             @Query("isFavorite") Boolean isFavorite,
-            @Query("sender") Integer senderId,
-            @Query("labelId") Integer labelId
+            @Query("sender") String senderId,
+            @Query("labelId") String labelId
     );
 
     //advanced search
@@ -41,7 +41,7 @@ public interface MailRoute {
             @Query("folder") String folder,
             @Query("isSpam") Boolean isSpam,
             @Query("isFavorite") Boolean isFavorite,
-            @Query("sender") Integer senderId,
+            @Query("sender") String senderId,
             @Query("receiver") String receiverEmail,
             @Query("subject") String subject,
             @Query("includes") String includes,
@@ -52,54 +52,54 @@ public interface MailRoute {
     @GET("mails/label/{labelId}")
     Call<List<Mail>> getMailsForLabel(
             @Header("Authorization") String bearerToken,
-            @Path("labelId") Integer labelId,
+            @Path("labelId") String labelId,
             @Query("folder") String folder,
             @Query("isSpam") Boolean isSpam,
             @Query("isFavorite") Boolean isFavorite,
-            @Query("sender") Integer senderId,
+            @Query("sender") String senderId,
             @Query("receiver") String receiverEmail
     );
 
     //returns an enhanced mail (mail with sender and receiver info) for the given mail id
     @GET("mails/{id}")
-    Call<EnhancedMail> getMailById(@Header("Authorization") String bearerToken, @Path("id") int id);
+    Call<EnhancedMail> getMailById(@Header("Authorization") String bearerToken, @Path("id") String id);
 
     //updates a mail's title and content
     @PATCH("mails/{id}")
     Call<Void> updateMail(
             @Header("Authorization") String bearerToken,
-            @Path("id") int id,
+            @Path("id") String id,
             @Body Mail mail
     );
 
     //deletes the mail with the given id
     @DELETE("mails/{id}")
-    Call<Void> deleteMail(@Header("Authorization") String bearerToken, @Path("id") int id);
+    Call<Void> deleteMail(@Header("Authorization") String bearerToken, @Path("id") String id);
 
     //return mails which contain the given query in their title/content/sender name/receiver name
     @GET("mails/search/{query}")
     Call<List<Mail>> searchMails(
             @Header("Authorization") String bearerToken,
             @Path("query") String query,
-            @Query("labelId") Integer labelId
+            @Query("labelId") String labelId
     );
 
     @PATCH("mails/{id}/isRead")
     Call<Mail> setReadStatus(
             @Header("Authorization") String bearerToken,
-            @Path("id") int id,
+            @Path("id") String id,
             @Body Mail mail
     );
 
     @POST("mails/{id}/spam")
-    Call<Void> markAsSpam(@Header("Authorization") String bearerToken, @Path("id") int id);
+    Call<Void> markAsSpam(@Header("Authorization") String bearerToken, @Path("id") String id);
 
     @POST("mails/{id}/unspam")
-    Call<Void> unmarkAsSpam(@Header("Authorization") String bearerToken, @Path("id") int id);
+    Call<Void> unmarkAsSpam(@Header("Authorization") String bearerToken, @Path("id") String id);
 
     @POST("mails/{id}/favorite")
-    Call<Void> markAsFavorite(@Header("Authorization") String bearerToken, @Path("id") int id);
+    Call<Void> markAsFavorite(@Header("Authorization") String bearerToken, @Path("id") String id);
 
     @POST("mails/{id}/unfavorite")
-    Call<Void> unmarkAsFavorite(@Header("Authorization") String bearerToken, @Path("id") int id);
+    Call<Void> unmarkAsFavorite(@Header("Authorization") String bearerToken, @Path("id") String id);
 }

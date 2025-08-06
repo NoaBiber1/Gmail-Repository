@@ -18,13 +18,13 @@ public interface DraftRoute {
     Call<Draft> createDraft(@Body Draft draft, @Header("Authorization") String token);
 
     @PUT("drafts/{id}")
-    Call<Draft> updateDraft(@Path("id") int id, @Body Draft draft, @Header("Authorization") String token);
+    Call<Draft> updateDraft(@Path("id") String id, @Body Draft draft, @Header("Authorization") String token);
 
     @GET("drafts/{id}")
-    Call<Draft> getDraftById(@Path("id") int id, @Header("Authorization") String token);
+    Call<Draft> getDraftById(@Path("id") String id, @Header("Authorization") String token);
 
     @DELETE("drafts/{id}")
-    Call<Void> deleteDraft(@Path("id") int id, @Header("Authorization") String token);
+    Call<Void> deleteDraft(@Path("id") String id, @Header("Authorization") String token);
 
     @GET("drafts/")
     Call<List<Draft>> getAllDrafts(@Header("Authorization") String token);

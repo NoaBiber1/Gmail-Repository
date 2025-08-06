@@ -30,6 +30,7 @@ public class User {
         if(extras == null) {
             return;
         }
+        this.id = extras.getString("id");
         this.name = extras.getString("name");
         if(extras.getString("surname") != null) {
             this.surname = extras.getString("surname");
@@ -41,22 +42,10 @@ public class User {
         this.username = extras.getString("username");
         this.password = extras.getString("password");
         this.confirmPassword = extras.getString("password");
-        // 1-liner you can paste right after you fill the fields
-        Log.d("RegisterDebug",
-                "name=" + name +
-                        ", surname=" + surname +
-                        ", gender=" + gender +
-                        ", day=" + day +
-                        ", month=" + month +
-                        ", year=" + year +
-                        ", username=" + username +
-                        ", password=" + password +
-                        ", confirmPassword=" + confirmPassword +
-                        ", avatar =" + avatar);
-
     }
 
     public User(
+            @NonNull String id,
             String name,
             String surname,
             String gender,
@@ -68,6 +57,7 @@ public class User {
             String confirmPassword,
             String avatar
     ) {
+        this.id = id;
         this.name = name;
         this.surname = surname;
         this.gender = gender;
@@ -83,10 +73,12 @@ public class User {
     //Login constructor
     @Ignore
     public User(String username, String password) {
+        this.id = "";
         this.username = username;
         this.password = password;
     }
 
+    @NonNull
     public String getId() {
         return id;
     }
@@ -129,10 +121,6 @@ public class User {
 
     public  String getAvatar() {
         return avatar;
-    }
-
-    public void setId(String id) {
-        this.id = id;
     }
 }
 

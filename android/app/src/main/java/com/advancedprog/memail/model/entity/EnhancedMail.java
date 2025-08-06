@@ -12,11 +12,11 @@ public class EnhancedMail extends Mail implements Serializable {
     private String senderName;
     private String receiverName;
 
-    public EnhancedMail(int sender, String receiver, String title, String content, Date time,
+    public EnhancedMail(String id, String sender, String receiver, String title, String content, Date time,
                         String folder, boolean isRead, boolean isFavorite, boolean isSpam,
-                        int label, Integer draftId, String senderEmail, String receiverEmail,
+                        String label, String draftId, String senderEmail, String receiverEmail,
                         String senderName, String receiverName) {
-        super(sender, receiver, title, content, time, folder, isRead, isFavorite, isSpam,
+        super(id, sender, receiver, title, content, time, folder, isRead, isFavorite, isSpam,
                 label, draftId);
         this.senderEmail = senderEmail;
         this.receiverEmail = receiverEmail;
