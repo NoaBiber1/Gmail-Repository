@@ -13,7 +13,7 @@ import com.advancedprog.memail.model.entity.Token;
 @Dao
 public interface TokenDao {
     @Query("SELECT * FROM token WHERE ownerId = :userId LIMIT 1")
-    Token getTokenByUserId(String userId);
+    Token getTokenByUserId(int userId);
 
     @Query("SELECT * FROM token WHERE accessToken = :accessToken LIMIT 1")
     Token getTokenByTokenStr(String accessToken);

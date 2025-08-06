@@ -1,8 +1,6 @@
 package com.advancedprog.memail.model.entity;
 
-import androidx.annotation.NonNull;
 import androidx.room.Entity;
-import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
 import com.google.gson.annotations.SerializedName;
@@ -11,9 +9,8 @@ import java.io.Serializable;
 
 @Entity
 public class Token implements Serializable {
-    @PrimaryKey
-    @NonNull
-    private String id;
+    @PrimaryKey(autoGenerate = true)
+    private int id;
     //"Bearer + actual bearer token (this is the server's token requests template)
     @SerializedName("token")
     private String accessToken;
@@ -22,30 +19,23 @@ public class Token implements Serializable {
     //each token in our program expires after 1 hour
     private long expiresAt;
 
-    @Ignore
-    public Token() {
-        this.id = "";
-    }
+    public Token() {}
 
-    public Token(@NonNull String id, String accessToken, String ownerId, long expiresAt)
-    {
-        this.id = id;
+    public Token(String accessToken, String ownerId, long expiresAt) {
         this.accessToken = accessToken;
         this.ownerId = ownerId;
         this.expiresAt = expiresAt;
     }
 
     //Copy constructor without expiration time
-    @Ignore
     public Token(Token t, long expiresAt) {
-        this.id = t.getId();
+        this.id = t.id;
         this.accessToken = t.accessToken;
         this.ownerId = t.ownerId;
         this.expiresAt = expiresAt;
     }
 
-    @NonNull
-    public String getId() {
+    public int getId() {
         return id;
     }
 
@@ -71,7 +61,7 @@ public class Token implements Serializable {
         return "Bearer " + accessToken;
     }
 
-    public void setId(@NonNull String id) {
+    public void setId(int id) {
         this.id = id;
     }
 

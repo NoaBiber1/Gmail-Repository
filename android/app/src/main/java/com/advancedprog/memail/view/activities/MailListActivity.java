@@ -55,7 +55,7 @@ public class MailListActivity extends AppCompatActivity {
         overlayView = findViewById(R.id.overlayView);
 
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new MailListAdapter(this, new ArrayList<>(), token);
+        adapter = new MailListAdapter(new ArrayList<>(), token);
         recyclerView.setAdapter(adapter);
 
         mailViewModel = new ViewModelProvider(this).get(MailViewModel.class);
@@ -116,7 +116,7 @@ public class MailListActivity extends AppCompatActivity {
         menuButton.setOnClickListener(v -> {
             if (leftMenuContainer.getVisibility() == View.GONE) {
                 getSupportFragmentManager().beginTransaction()
-                        .replace(R.id.leftMenuContainer, new LeftMenuFragment())
+                        .replace(R.id.leftMenuContainer, LeftMenuFragment.newInstance(token, userId))
                         .commit();
                 leftMenuContainer.setVisibility(View.VISIBLE);
                 overlayView.setVisibility(View.VISIBLE);
@@ -144,7 +144,7 @@ public class MailListActivity extends AppCompatActivity {
         mailViewModel.getAllMails(token, query);
     }
 
-    public void loadMailsByLabel(String userId, String labelId) {
+    public void loadMailsByLabel(String userId, Integer labelId) {
         Mail query = new Mail(userId, labelId);
         mailViewModel.getMailsForLabel(token, query);
     }
