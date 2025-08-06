@@ -13,7 +13,9 @@ import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.model.route.MailRoute;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.Executor;
 
 import retrofit2.Call;
@@ -39,7 +41,15 @@ public class MailAPI {
     //sends a mail to another user
     public void sendMail(Token token, Mail mail) {
         //server request
-        Call<Mail> call = webServiceAPI.sendMail(token.authHeader(), mail);
+        Map<String, Object> mailFields  = new HashMap<>();
+        mailFields.put("receiver", mail.getReceiver());
+        mailFields.put("title", mail.getTitle());
+        mailFields.put("content", mail.getContent());
+
+        //mailRoute.sendMail("Bearer " + token.getAccessToken(), mailData);
+
+
+        Call<Mail> call = webServiceAPI.sendMail(token.authHeader(), mailFields );
         call.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NonNull Call<Mail> call, @NonNull Response<Mail> response) {

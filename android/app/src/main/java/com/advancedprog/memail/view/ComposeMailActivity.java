@@ -42,8 +42,7 @@ public class ComposeMailActivity extends AppCompatActivity {
         Token token = new Token(jwtToken, expiresAt);
         Log.d("TOKEN_DEBUG1", "Token: " + token);
 
-
-        //forward/reply scenario
+        // forward/reply scenario
         String receiver = getIntent().getStringExtra("receiver");
         String title = getIntent().getStringExtra("title");
         String content = getIntent().getStringExtra("content");
@@ -57,13 +56,13 @@ public class ComposeMailActivity extends AppCompatActivity {
         btnAttach = findViewById(R.id.btnAttach);
         btnClose = findViewById(R.id.btnClose);
 
-        if(receiver != null) {
+        if (receiver != null) {
             editTextTo.setText(receiver);
         }
-        if(title != null) {
+        if (title != null) {
             editTextSubject.setText(title);
         }
-        if(content != null) {
+        if (content != null) {
             editTextBody.setText(content);
         }
 
@@ -97,9 +96,8 @@ public class ComposeMailActivity extends AppCompatActivity {
                 return;
             }
 
-
-            //TODO: develop one more endPoint to send mail by emails
-            Mail mail = new Mail(to,title,content);
+            // TODO: develop one more endPoint to send mail by emails
+            Mail mail = new Mail(to, subject, body);
             mailViewModel.sendMail(token, mail);
             Toast.makeText(this, "Mail sent to: " + to, Toast.LENGTH_SHORT).show();
             finish();
