@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@android:color/white"
@@ -7,17 +6,26 @@
     android:layout_height="match_parent"
     android:padding="16dp">
 
-    <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/fragment_container"
-        android:layout_width="wrap_content"
+    <!-- Container that hides/shows the side menu -->
+    <FrameLayout
+        android:id="@+id/leftMenuContainer"
+        android:layout_width="250dp"
         android:layout_height="match_parent"
-        android:name="com.advancedprog.memail.view.activities.LeftMenuFragment"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        android:visibility="gone"
+        android:layout_alignParentStart="true"
+        android:background="@android:color/darker_gray"
+        android:elevation="20dp" />
 
-    <!-- User icon button -->
+    <!-- Transparent overlay to catch outside clicks and close menu -->
+    <View
+        android:id="@+id/overlayView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#80000000"
+        android:visibility="gone"
+        android:elevation="19dp" />
+
+    <!-- User button -->
     <ImageButton
         android:id="@+id/buttonUser"
         android:layout_width="40dp"
@@ -31,14 +39,15 @@
         android:src="@android:drawable/ic_menu_myplaces"
         app:tint="@android:color/black" />
 
-    <!-- Search bar aligned to the left of user button -->
+    <!-- Search bar -->
     <EditText
         android:id="@+id/editTextSearch"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="48dp"
-        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_toEndOf="@id/buttonMenu"
         android:layout_toStartOf="@id/buttonUser"
-        android:layout_alignTop="@id/buttonUser"
+        android:layout_marginStart="8dp"
         android:layout_marginEnd="8dp"
         android:hint="Search mail"
         android:padding="12dp"
@@ -48,15 +57,16 @@
         android:textColor="@android:color/black"
         android:textColorHint="#888888" />
 
-    <!-- Mail list below search bar -->
+    <!-- Mail list below the search bar -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewMails"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/editTextSearch"
-        android:layout_marginTop="12dp"/>
+        android:layout_marginTop="12dp"
+        android:layout_toEndOf="@id/leftMenuContainer" />
 
-    <!-- Floating button to compose a new mail -->
+    <!-- Compose mail floating button -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabCompose"
         android:layout_width="wrap_content"
@@ -68,5 +78,17 @@
         app:srcCompat="@android:drawable/ic_input_add"
         app:backgroundTint="@color/purple_500" />
 
-</RelativeLayout>
+    <!-- Menu button -->
+    <ImageButton
+        android:id="@+id/buttonMenu"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentStart="true"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Menu"
+        android:padding="8dp"
+        android:src="@android:drawable/ic_menu_sort_by_size"
+        app:tint="@android:color/black" />
 
+</RelativeLayout>

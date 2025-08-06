@@ -20,6 +20,7 @@ import com.advancedprog.memail.model.entity.LabelMenuItem;
 import com.advancedprog.memail.viewmodel.LabelViewModel;
 
 import com.advancedprog.memail.R;
+import com.advancedprog.memail.viewmodel.TokenViewModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -52,11 +53,13 @@ public class LeftMenuFragment extends Fragment {
         addLabelButton.setOnClickListener(v -> {
             requireActivity().getSupportFragmentManager()
                     .beginTransaction()
-                    .replace(R.id.fragment_container, new AddLabelFragment()) //todo create container at maillist activity xml
+                    .replace(R.id.leftMenuContainer, new AddLabelFragment())
                     .addToBackStack(null)
                     .commit();
         });*/
 
+        // Initialize fixedFolders only ONCE here
+        fixedFolders = new ArrayList<>();
         fixedFolders.add(new LabelMenuItem("Inbox"));
         fixedFolders.add(new LabelMenuItem("Favorites"));
         fixedFolders.add(new LabelMenuItem("Spam"));
@@ -65,12 +68,14 @@ public class LeftMenuFragment extends Fragment {
 
         labelViewModel = new ViewModelProvider(requireActivity()).get(LabelViewModel.class);
         labelViewModel.getLabels(userId).observe(getViewLifecycleOwner(), labelsFromRoom -> {
-            List<LabelMenuItem> allItems = new ArrayList<>(fixedFolders);
+            List<LabelMenuItem> allItems = new ArrayList<>(fixedFolders); // fresh new list every time
+
             if (labelsFromRoom != null) {
                 for (var label : labelsFromRoom) {
                     allItems.add(new LabelMenuItem(label));
                 }
             }
+
             adapter.setItems(allItems);
         });
 
@@ -86,4 +91,16 @@ public class LeftMenuFragment extends Fragment {
 
         return view;
     }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        TokenViewModel tokenViewModel = new ViewModelProvider(requireActivity()).get(TokenViewModel.class);
+        tokenViewModel.getTokens().observe(getViewLifecycleOwner(), t -> {
+            if (t != null && !"-1".equals(userId)) {
+                labelViewModel.refreshFromServer(userId, t);
+            }
+        });
+    }
+
 }
