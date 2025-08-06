@@ -35,7 +35,7 @@ public class MailListActivity extends AppCompatActivity {
 
     private Token token;
     private String userId;
-
+    private Mail q = new Mail();
     private FrameLayout leftMenuContainer;
     private View overlayView;
 
@@ -54,11 +54,11 @@ public class MailListActivity extends AppCompatActivity {
         leftMenuContainer = findViewById(R.id.leftMenuContainer);
         overlayView = findViewById(R.id.overlayView);
 
+        mailViewModel = new ViewModelProvider(this).get(MailViewModel.class);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new MailListAdapter(this, new ArrayList<>(), token);
+        adapter = new MailListAdapter(this, new ArrayList<>(), q, token, mailViewModel);
         recyclerView.setAdapter(adapter);
 
-        mailViewModel = new ViewModelProvider(this).get(MailViewModel.class);
 
         // Observe mails
         mailViewModel.getAll().observe(this, mails -> {
@@ -68,7 +68,7 @@ public class MailListActivity extends AppCompatActivity {
         });
 
         // Initial load
-        mailViewModel.getAllMails(token, new Mail());
+        mailViewModel.getAllMails(token, q);
 
         // Search listener
         searchInput.addTextChangedListener(new TextWatcher() {
