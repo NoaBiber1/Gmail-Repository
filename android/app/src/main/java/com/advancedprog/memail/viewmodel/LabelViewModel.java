@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel;
 import com.advancedprog.memail.model.entity.Label;
 import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.repository.LabelRepository;
+import com.advancedprog.memail.model.api.LabelAPI;
 
 import java.util.List;
 
@@ -29,8 +30,8 @@ public class LabelViewModel extends ViewModel {
         repository.getLabelById(labelId, labelData, token);
     }
 
-    public void createLabel(Label label, String userId, Token token) {
-        repository.createLabel(label, userId, token);
+    public void createLabel(String name, Token token, LabelAPI.LabelCreateCallback callback) {
+        repository.createLabel(name, token, callback);
     }
 
     public void updateLabel(String labelId, Label label, String userId, Token token) {

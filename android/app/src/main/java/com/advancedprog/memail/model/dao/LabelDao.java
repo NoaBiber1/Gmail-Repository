@@ -11,35 +11,35 @@ import com.advancedprog.memail.model.entity.Label;
 
 import java.util.List;
 
-@Dao
-public interface LabelDao {
-    @Query("SELECT * FROM Label WHERE userId = :userId")
-    LiveData<List<Label>> getAllLabels(String userId);
+    @Dao
+    public interface LabelDao {
+        @Query("SELECT * FROM Label WHERE userId = :userId")
+        LiveData<List<Label>> getAllLabels(String userId);
 
     @Query("SELECT * FROM Label WHERE id = :id")
     LiveData<Label> getLabelByID(String id);
 
-    @Insert
-    void insert(Label... labels);
+        @Insert
+        void insert(Label... labels);
 
-    @Update
-    void update(Label... labels);
+        @Update
+        void update(Label... labels);
 
     @Query("UPDATE Label SET name = :name WHERE id = :id")
     void updateLabelById(String id, String name);
 
-    @Delete
-    void delete(Label label);
+        @Delete
+        void delete(Label label);
 
     @Query("DELETE FROM Label WHERE id = :id")
     void deleteLabelById(String id);
 
-    //Delete all labels from the Room
-    @Query("DELETE FROM Label")
-    void deleteAll();
+        //Delete all labels from the Room
+        @Query("DELETE FROM Label")
+        void deleteAll();
 
-    //Add all labels to the Room
-    @Insert
-    void insertList(List<Label> labels);
+        //Add all labels to the Room
+        @Insert
+        void insertList(List<Label> labels);
 
-}
+    }
