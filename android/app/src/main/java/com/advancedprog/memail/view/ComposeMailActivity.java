@@ -54,7 +54,7 @@ public class ComposeMailActivity extends AppCompatActivity {
         editTextSubject = findViewById(R.id.editTextSubject);
         editTextBody = findViewById(R.id.editTextBody);
         sendButton = findViewById(R.id.sendButton);
-        btnAttach = findViewById(R.id.btnAttach);
+        //btnAttach = findViewById(R.id.btnAttach);
         btnClose = findViewById(R.id.btnClose);
 
         if(receiver != null) {
@@ -68,24 +68,37 @@ public class ComposeMailActivity extends AppCompatActivity {
         }
 
         btnClose.setOnClickListener(v -> {
-            String to = editTextTo.getText().toString().trim();
+                new androidx.appcompat.app.AlertDialog.Builder(this)
+                        .setTitle("Discard Email?")
+                        .setMessage("Are you sure you want to discard this email?")
+                        .setPositiveButton("Yes", (dialog, which) -> {
+                            // Return to the previous screen (e.g., main inbox)
+                            finish();
+                        })
+                        .setNegativeButton("No", (dialog, which) -> {
+                            dialog.dismiss(); // Just close the popup and stay
+                        })
+                        .show();
+
+
+        /*    String to = editTextTo.getText().toString().trim();
             String subject = editTextSubject.getText().toString().trim();
             String body = editTextBody.getText().toString().trim();
 
             DraftViewModel draftViewModel = new ViewModelProvider(this).get(DraftViewModel.class);
-            Draft draft = new Draft(0, subject, body, 0, userId, System.currentTimeMillis());
+            Draft draft = new Draft(0, subject, body, to, userId, System.currentTimeMillis());
 
             draftViewModel.createDraft(draft, token);
             Toast.makeText(this, "Draft saved", Toast.LENGTH_SHORT).show();
-            finish();
+            finish();*/
         });
 
-        btnAttach.setOnClickListener(v -> {
-            Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-            intent.setType("*/*");
-            intent.addCategory(Intent.CATEGORY_OPENABLE);
-            startActivityForResult(Intent.createChooser(intent, "Select Attachment"), PICK_FILE_REQUEST_CODE);
-        });
+        //btnAttach.setOnClickListener(v -> {
+        //    Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+          //  intent.setType("*/*");
+           // intent.addCategory(Intent.CATEGORY_OPENABLE);
+           // startActivityForResult(Intent.createChooser(intent, "Select Attachment"), PICK_FILE_REQUEST_CODE);
+        //});
 
         sendButton.setOnClickListener(v -> {
             String to = editTextTo.getText().toString().trim();
