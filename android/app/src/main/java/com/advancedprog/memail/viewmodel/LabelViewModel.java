@@ -1,5 +1,7 @@
 package com.advancedprog.memail.viewmodel;
 
+import android.util.Log;
+
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
@@ -19,6 +21,8 @@ public class LabelViewModel extends ViewModel {
     }
 
     public LiveData<List<Label>> getLabels(String userId) {
+        Log.d("LabelViewModel", "getAll called with userId: " + userId);
+
         return repository.getAll(userId);
     }
 

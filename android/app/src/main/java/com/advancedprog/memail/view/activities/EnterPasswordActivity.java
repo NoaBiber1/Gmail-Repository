@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 
@@ -51,6 +52,8 @@ public class EnterPasswordActivity extends AppCompatActivity {
 
                 Intent mainIntent = new Intent(this, MailListActivity.class);
                 mainIntent.putExtra("token", token);
+                Log.d("Enter Password activity", "token = " + token);
+                Log.d("Enter Password activity", "ownerId = " + token.getOwnerId());
                 mainIntent.putExtra("userId", token.getOwnerId());
                 startActivity(mainIntent);
                 finish();

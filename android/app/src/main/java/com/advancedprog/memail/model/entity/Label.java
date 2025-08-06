@@ -6,30 +6,38 @@ import androidx.room.PrimaryKey;
 
 @Entity
 public class Label {
+
     @PrimaryKey
     @NonNull
-    private final String id;
+    private String id;
 
     private String name;
 
-    private final String userId;
+    private String userId;
 
-    public Label(String id, String name, String userId){
-        this.id = id;
-        this.name = name;
-        this.userId = userId;
-    }
+    // --- Getters & Setters ---
 
     public String getId() {
         return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
     }
 
     public String getName() {
         return name;
     }
 
+    public void setName(String name) {
+        this.name = name;
+    }
+
     public String getUserId() {
         return userId;
     }
 
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
 }

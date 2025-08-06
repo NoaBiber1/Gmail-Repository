@@ -18,7 +18,7 @@ import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.model.entity.User;
 import com.advancedprog.memail.model.helpers.Converters;
 
-@Database(entities = {User.class, Mail.class, Label.class, Draft.class, Token.class}, version = 2)
+@Database(entities = {User.class, Mail.class, Label.class, Draft.class, Token.class}, version = 7)
 @TypeConverters({Converters.class})
 public abstract class AppDB extends RoomDatabase {
     private static AppDB INSTANCE;

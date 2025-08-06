@@ -13,8 +13,8 @@ import java.util.List;
 
     @Dao
     public interface LabelDao {
-        @Query("SELECT * FROM Label WHERE userId = :userId")
-        LiveData<List<Label>> getAllLabels(String userId);
+        @Query("SELECT * FROM Label")
+        LiveData<List<Label>> getAllLabels();
 
     @Query("SELECT * FROM Label WHERE id = :id")
     LiveData<Label> getLabelByID(String id);

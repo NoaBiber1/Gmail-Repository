@@ -19,6 +19,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 import retrofit2.Retrofit;
+import java.util.concurrent.Executors;
 
 public class LabelAPI {
     private final LabelDao dao;
@@ -33,23 +34,30 @@ public class LabelAPI {
     }
 
     public void getAllLabels(String userId, Token token) {
-        Call<List<Label>> call = webServiceAPI.getAllLabels(token.authHeader());
-        call.enqueue(new Callback<>() {
+        Call<List<Label>> call = webServiceAPI.getAllLabels(token.getAccessToken());
+
+        call.enqueue(new Callback<List<Label>>() {
             @Override
             public void onResponse(Call<List<Label>> call, Response<List<Label>> response) {
-                if (!response.isSuccessful() || response.body() == null) {
-                    System.out.println(response.message());
-                    return;
+                if (response.isSuccessful() && response.body() != null) {
+                    List<Label> labels = response.body();
+
+                    // Convert userId (ObjectId) to String if needed
+                   /*  for (Label label : labels) {
+                        label.setUserId(label.getUserId().toString()); // <== זה קריטי
+                    }*/
+
+                    // Save to Room
+                    Executors.newSingleThreadExecutor().execute(() -> {
+                        dao.deleteAll(); // או delete by userId
+                        dao.insertList(labels);
+                    });
                 }
-                executor.execute(() -> {
-                    dao.deleteAll();
-                    dao.insertList(response.body());
-                });
             }
 
             @Override
             public void onFailure(Call<List<Label>> call, Throwable t) {
-                System.out.println(t.getMessage());
+                Log.e("LabelAPI", "Failed to fetch labels", t);
             }
         });
     }

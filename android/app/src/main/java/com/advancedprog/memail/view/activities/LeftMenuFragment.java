@@ -1,6 +1,7 @@
 package com.advancedprog.memail.view.activities;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -56,11 +57,10 @@ public class LeftMenuFragment extends Fragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
-                             @Nullable Bundle savedInstanceState) {
+            @Nullable ViewGroup container,
+            @Nullable Bundle savedInstanceState) {
 
         View view = inflater.inflate(R.layout.fragment_label_menu, container, false);
-
 
         recyclerView = view.findViewById(R.id.recyclerViewLabels);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -85,11 +85,17 @@ public class LeftMenuFragment extends Fragment {
         fixedFolders.add(new LabelMenuItem("Sent"));
 
         labelViewModel = new ViewModelProvider(requireActivity()).get(LabelViewModel.class);
+        Log.d("LeftMenuFragment", "userId used for getLabels = " + userId);
+
         labelViewModel.getLabels(userId).observe(getViewLifecycleOwner(), labelsFromRoom -> {
             List<LabelMenuItem> allItems = new ArrayList<>(fixedFolders); // רשימה חדשה כל פעם
 
             if (labelsFromRoom != null) {
+                Log.d("LeftMenuFragment", "labelsFromRoom = " + labelsFromRoom);
+
                 for (var label : labelsFromRoom) {
+                    Log.d("LeftMenuFragment", "label name = " + label.getName() + ", userId = " + label.getUserId());
+
                     allItems.add(new LabelMenuItem(label));
                 }
             }
