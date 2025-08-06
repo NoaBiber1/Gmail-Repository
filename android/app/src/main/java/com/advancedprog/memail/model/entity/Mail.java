@@ -60,9 +60,9 @@ public class Mail {
         this.content = "";
         this.time = new Date();
         this.folder = "";
-        this.isRead = false;
-        this.isFavorite = false;
-        this.isSpam = false;
+        this.isRead = null;
+        this.isFavorite = null;
+        this.isSpam = null;
         this.label = "";
         this.draftId = "";
     }

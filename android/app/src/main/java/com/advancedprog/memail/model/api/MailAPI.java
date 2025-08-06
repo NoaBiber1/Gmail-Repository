@@ -313,7 +313,7 @@ public class MailAPI {
 
             @Override
             public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
-                System.out.println(t.getMessage());
+                Log.e("Label", "Error: couldn't mark as spam." + t.getMessage());
             }
         });
     }
@@ -342,7 +342,7 @@ public class MailAPI {
 
             @Override
             public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
-                System.out.println(t.getMessage());
+                Log.e("Label", "Error: couldn't unmark as spam." + t.getMessage());
             }
         });
     }
@@ -371,7 +371,7 @@ public class MailAPI {
 
             @Override
             public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
-                System.out.println(t.getMessage());
+                Log.e("Label", "Error: couldn't mark as favorite." + t.getMessage());
             }
         });
     }
@@ -400,7 +400,7 @@ public class MailAPI {
 
             @Override
             public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
-                System.out.println(t.getMessage());
+                Log.e("Label", "Error: couldn't unmark as favorite." + t.getMessage());
             }
         });
     }
