@@ -150,12 +150,35 @@ public class MailListActivity extends AppCompatActivity {
     }
 
     public void loadMailsByFolder(String userId, String folder) {
-        Mail query = new Mail(userId, folder, 0);
-        mailViewModel.getAllMails(token, query);
+        Mail query = new Mail();
+
+        folder = folder.toLowerCase();
+
+        switch (folder) {
+            case "inbox":
+            case "sent":
+            case "spam":
+                query.setFolder(folder);
+                query.setReceiver(userId);
+                break;
+
+            case "favorites":
+                query.setFolder(null);
+                query.setIsFavorite(true);
+                query.setReceiver(userId);
+                break;
+
+            default:
+                query.setFolder(folder);
+                query.setReceiver(userId);
+                break;
+        } mailViewModel.getAllMails(token, query);
     }
 
+
+
+
     public void loadMailsByLabel(String userId, String labelId) {
-        Mail query = new Mail(userId, labelId);
-        mailViewModel.getMailsForLabel(token, query);
+        mailViewModel.getMailsForLabel(token, labelId);
     }
 }

@@ -47,9 +47,12 @@ public class MailViewModel extends ViewModel {
         mailRepository.getAdvancedMails(token, queryMail, includes, excludes);
     }
 
-    public void getMailsForLabel(Token token, Mail queryMail) {
+    public void getMailsForLabel(Token token, String labelId) {
+        Mail queryMail = new Mail();
+        queryMail.setLabel(labelId);
         mailRepository.getMailsForLabel(token, queryMail);
     }
+
 
     public void getMailById(Token token, String  id) {
         mailRepository.getMailById(token, id);
@@ -85,6 +88,14 @@ public class MailViewModel extends ViewModel {
 
     public void unmarkAsFavorite(Token token, String id) {
         mailRepository.unmarkAsFavorite(token, id);
+    }
+
+    public void getMailsByFolder(Token token, String folder) {
+        mailRepository.getMailsByFolder(token, folder);
+    }
+
+    public void getFavoriteMails(Token token) {
+        mailRepository.getFavoriteMails(token);
     }
 
     public void findEnhancedList(List<Token> tokens, List<String> ids) {
