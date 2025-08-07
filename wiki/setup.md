@@ -10,7 +10,7 @@ Navigate to `http://localhost:3000` to access the client application.
 3. Running Android App
 - Clone the project and open the Android module in Android Studio (branch Main)
 -  Make sure the backend is running (Docker Compose in step 1)
-- Click ▶️ Run from the top toolbar in Android Studio.
+- Click ▶️ Run from the top toolbar in Android Studio, it might take some time.
 
 
 ### Ports
