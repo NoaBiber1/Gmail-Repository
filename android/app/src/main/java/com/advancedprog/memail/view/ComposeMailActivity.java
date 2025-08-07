@@ -53,7 +53,7 @@ public class ComposeMailActivity extends AppCompatActivity {
         editTextSubject = findViewById(R.id.editTextSubject);
         editTextBody = findViewById(R.id.editTextBody);
         sendButton = findViewById(R.id.sendButton);
-        btnAttach = findViewById(R.id.btnAttach);
+        //btnAttach = findViewById(R.id.btnAttach);
         btnClose = findViewById(R.id.btnClose);
 
         if (receiver != null) {
@@ -79,12 +79,12 @@ public class ComposeMailActivity extends AppCompatActivity {
             finish();
         });
 
-        btnAttach.setOnClickListener(v -> {
-            Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-            intent.setType("*/*");
-            intent.addCategory(Intent.CATEGORY_OPENABLE);
-            startActivityForResult(Intent.createChooser(intent, "Select Attachment"), PICK_FILE_REQUEST_CODE);
-        });
+       /* btnAttach.setOnClickListener(v -> {
+     //       Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+       //     intent.setType("*///*");
+         //   intent.addCategory(Intent.CATEGORY_OPENABLE);
+          //  startActivityForResult(Intent.createChooser(intent, "Select Attachment"), PICK_FILE_REQUEST_CODE);
+        //});
 
         sendButton.setOnClickListener(v -> {
             String to = editTextTo.getText().toString().trim();

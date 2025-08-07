@@ -79,17 +79,6 @@
             android:maxLines="20" />
     </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- Attachment Button -->
-    <ImageButton
-        android:id="@+id/btnAttach"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:src="@android:drawable/ic_menu_upload"
-        android:contentDescription="Attach File"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent" />
-
     <!-- Send Button -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/sendButton"
