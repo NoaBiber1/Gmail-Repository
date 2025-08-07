@@ -49,4 +49,8 @@ public class LabelViewModel extends ViewModel {
     public void refreshFromServer(String userId, Token token) {
         repository.getAllLabels(userId, token);
     }
+
+    public void addLabelToMail(String mailId, String labelId, String token) {
+        repository.addLabelToMail(mailId, labelId, token);
+    }
 }

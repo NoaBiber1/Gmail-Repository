@@ -25,14 +25,17 @@ import retrofit2.Response;
 public class MailAPI {
     private final MutableLiveData<List<Mail>> mailData;
     private final MutableLiveData<EnhancedMail> enhancedMailData;
+    private final MutableLiveData<List<EnhancedMail>> enhMails;
     private final MailDao mailDao;
     private final MailRoute webServiceAPI;
     private final Executor executor;
 
     public MailAPI(MutableLiveData<List<Mail>> mailData,
-                   MutableLiveData<EnhancedMail> enhancedMailData, MailDao mailDao) {
+                   MutableLiveData<EnhancedMail> enhancedMailData,
+                   MutableLiveData<List<EnhancedMail>> enhMails, MailDao mailDao) {
         this.mailData = mailData;
         this.enhancedMailData = enhancedMailData;
+        this.enhMails = enhMails;
         this.mailDao = mailDao;
         this.webServiceAPI = MeMailApplication.getRetrofit().create(MailRoute.class);
         this.executor = MeMailApplication.getExecutor();
@@ -186,7 +189,15 @@ public class MailAPI {
                     System.out.println(response.message());
                     return;
                 }
-                executor.execute(() -> enhancedMailData.postValue(response.body()));
+                executor.execute(() -> {
+                    List<EnhancedMail> updatedList = enhMails.getValue();
+                    if(updatedList == null) {
+                        return;
+                    }
+                    updatedList.add(response.body());
+                    enhancedMailData.postValue(response.body());
+                    enhMails.postValue(updatedList);
+                });
             }
 
             @Override
@@ -270,7 +281,7 @@ public class MailAPI {
             public void onResponse(@NonNull Call<Mail> call, @NonNull Response<Mail> response) {
                 //action failed scenario
                 if (!response.isSuccessful()) {
-                    System.out.println(response.message());
+                    Log.e("Mail", "Error: couldn't set read status. " + response.message());
                     return;
                 }
                 executor.execute(() -> {
@@ -296,7 +307,7 @@ public class MailAPI {
             public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> response) {
                 //action failed scenario
                 if (!response.isSuccessful()) {
-                    System.out.println(response.message());
+                    Log.e("Mail", "Error: can't mark mail as spam. " + response.message());
                     return;
                 }
                 executor.execute(() -> {
@@ -313,7 +324,7 @@ public class MailAPI {
 
             @Override
             public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
-                System.out.println(t.getMessage());
+                Log.e("Mail", "Error: couldn't mark as spam. " + t.getMessage());
             }
         });
     }
@@ -325,7 +336,7 @@ public class MailAPI {
             public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> response) {
                 //action failed scenario
                 if (!response.isSuccessful()) {
-                    System.out.println(response.message());
+                    Log.e("Mail", "Error: can't unmark mail as spam. " + response.message());
                     return;
                 }
                 executor.execute(() -> {
@@ -342,7 +353,7 @@ public class MailAPI {
 
             @Override
             public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
-                System.out.println(t.getMessage());
+                Log.e("Mail", "Error: couldn't unmark as spam. " + t.getMessage());
             }
         });
     }
@@ -354,7 +365,7 @@ public class MailAPI {
             public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> response) {
                 //action failed scenario
                 if (!response.isSuccessful()) {
-                    System.out.println(response.message());
+                    Log.e("Mail", "Error: can't mark mail as favorite. " + response.message());
                     return;
                 }
                 executor.execute(() -> {
@@ -371,7 +382,7 @@ public class MailAPI {
 
             @Override
             public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
-                System.out.println(t.getMessage());
+                Log.e("Mail", "Error: couldn't mark as favorite. " + t.getMessage());
             }
         });
     }
@@ -383,13 +394,13 @@ public class MailAPI {
             public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> response) {
                 //action failed scenario
                 if (!response.isSuccessful()) {
-                    System.out.println(response.message());
+                    Log.e("Mail", "Error: can't unmark mail as favorite. " + response.message());
                     return;
                 }
                 executor.execute(() -> {
                     List<Mail> mails = mailData.getValue() != null ? mailData.getValue() : new ArrayList<>();
                     for (Mail mail : mails) {
-                        if (mail.getId() == id) {
+                        if (mail.getId().equals(id)) {
                             mail.setIsFavorite(false);
                             mailDao.update(mail);
                         }
@@ -400,8 +411,76 @@ public class MailAPI {
 
             @Override
             public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
-                System.out.println(t.getMessage());
+                Log.e("Mail", "Error: couldn't unmark as favorite. " + t.getMessage());
             }
         });
     }
+
+    public void getMailsByLabel(Token token, String labelId) {
+        Mail queryMail = new Mail();
+        queryMail.setLabel(labelId);
+        getMailsForLabel(token, queryMail);
+    }
+    public void getMailsByFolder(Token token, String folder) {
+        Call<List<Mail>> call = webServiceAPI.getAllMails(
+                token.authHeader(),
+                folder,
+                null,  // isSpam
+                null,  // isFavorite
+                null,  // sender
+                null   // label
+        );
+        call.enqueue(new Callback<>() {
+            @Override
+            public void onResponse(@NonNull Call<List<Mail>> call, @NonNull Response<List<Mail>> response) {
+                if (!response.isSuccessful()) {
+                    Log.e("MailAPI", "Failed to get mails by folder: " + response.message());
+                    return;
+                }
+                executor.execute(() -> {
+                    List<Mail> mails = response.body() != null ? response.body() : new ArrayList<>();
+                    mailDao.clear();
+                    mailDao.insert(mails);
+                    mailData.postValue(mails);
+                });
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<List<Mail>> call, @NonNull Throwable t) {
+                Log.e("MailAPI", "Failed to get mails by folder: " + t.getMessage());
+            }
+        });
+    }
+
+    public void getFavoriteMails(Token token) {
+        Call<List<Mail>> call = webServiceAPI.getAllMails(
+                token.authHeader(),
+                null,       // folder
+                null,       // isSpam
+                true,       // isFavorite
+                null,       // sender
+                null        // label
+        );
+        call.enqueue(new Callback<>() {
+            @Override
+            public void onResponse(@NonNull Call<List<Mail>> call, @NonNull Response<List<Mail>> response) {
+                if (!response.isSuccessful()) {
+                    Log.e("MailAPI", "Failed to get favorite mails: " + response.message());
+                    return;
+                }
+                executor.execute(() -> {
+                    List<Mail> mails = response.body() != null ? response.body() : new ArrayList<>();
+                    mailDao.clear();
+                    mailDao.insert(mails);
+                    mailData.postValue(mails);
+                });
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<List<Mail>> call, @NonNull Throwable t) {
+                Log.e("MailAPI", "Failed to get favorite mails: " + t.getMessage());
+            }
+        });
+    }
+
 }

@@ -25,6 +25,7 @@ import com.advancedprog.memail.viewmodel.MailViewModel;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class MailListActivity extends AppCompatActivity {
 
@@ -59,11 +60,26 @@ public class MailListActivity extends AppCompatActivity {
         adapter = new MailListAdapter(this, new ArrayList<>(), q, token, mailViewModel);
         recyclerView.setAdapter(adapter);
 
+        ImageButton refreshButton = findViewById(R.id.buttonRefresh);
+        refreshButton.setOnClickListener(v -> {
+            Log.d("MAIL_REFRESH", "Manual refresh triggered");
+            loadMailsByFolder(userId, "inbox");
+        });
+
 
         // Observe mails
         mailViewModel.getAll().observe(this, mails -> {
             if (mails != null) {
-                adapter.setMails(mails);
+                List<Token> tokens = new ArrayList<>();
+                List<String> ids = new ArrayList<>();
+                for(Mail mail : mails) {
+                    tokens.add(token);
+                    ids.add(mail.getId());
+                }
+                mailViewModel.findEnhancedList(tokens, ids);
+                mailViewModel.getAllEnhanced().observe(this, enhMails -> {
+                    adapter.setMails(enhMails);
+                });
             }
         });
 
@@ -140,12 +156,35 @@ public class MailListActivity extends AppCompatActivity {
     }
 
     public void loadMailsByFolder(String userId, String folder) {
-        Mail query = new Mail(userId, folder, 0);
-        mailViewModel.getAllMails(token, query);
+        Mail query = new Mail();
+
+        folder = folder.toLowerCase();
+
+        switch (folder) {
+            case "inbox":
+            case "sent":
+            case "spam":
+                query.setFolder(folder);
+                query.setReceiver(userId);
+                break;
+
+            case "favorites":
+                query.setFolder(null);
+                query.setIsFavorite(true);
+                query.setReceiver(userId);
+                break;
+
+            default:
+                query.setFolder(folder);
+                query.setReceiver(userId);
+                break;
+        } mailViewModel.getAllMails(token, query);
     }
 
+
+
+
     public void loadMailsByLabel(String userId, String labelId) {
-        Mail query = new Mail(userId, labelId);
-        mailViewModel.getMailsForLabel(token, query);
+        mailViewModel.getMailsForLabel(token, labelId);
     }
 }

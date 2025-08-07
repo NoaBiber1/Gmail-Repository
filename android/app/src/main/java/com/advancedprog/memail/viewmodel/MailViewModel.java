@@ -14,11 +14,13 @@ public class MailViewModel extends ViewModel {
     MailRepository mailRepository;
     LiveData<List<Mail>> mailData;
     LiveData<EnhancedMail> enhancedMailData;
+    LiveData<List<EnhancedMail>> enhMails;
 
     public MailViewModel() {
         mailRepository = new MailRepository();
         mailData = mailRepository.getAll();
         enhancedMailData = mailRepository.getEnhanced();
+        enhMails = mailRepository.getAllEnhanced();
     }
 
     public LiveData<List<Mail>> getAll() {
@@ -27,6 +29,10 @@ public class MailViewModel extends ViewModel {
 
     public LiveData<EnhancedMail> getEnhanced() {
         return enhancedMailData;
+    }
+
+    public LiveData<List<EnhancedMail>> getAllEnhanced() {
+        return this.enhMails;
     }
 
     public void sendMail(Token token, Mail mail) {
@@ -41,9 +47,12 @@ public class MailViewModel extends ViewModel {
         mailRepository.getAdvancedMails(token, queryMail, includes, excludes);
     }
 
-    public void getMailsForLabel(Token token, Mail queryMail) {
+    public void getMailsForLabel(Token token, String labelId) {
+        Mail queryMail = new Mail();
+        queryMail.setLabel(labelId);
         mailRepository.getMailsForLabel(token, queryMail);
     }
+
 
     public void getMailById(Token token, String  id) {
         mailRepository.getMailById(token, id);
@@ -79,5 +88,17 @@ public class MailViewModel extends ViewModel {
 
     public void unmarkAsFavorite(Token token, String id) {
         mailRepository.unmarkAsFavorite(token, id);
+    }
+
+    public void getMailsByFolder(Token token, String folder) {
+        mailRepository.getMailsByFolder(token, folder);
+    }
+
+    public void getFavoriteMails(Token token) {
+        mailRepository.getFavoriteMails(token);
+    }
+
+    public void findEnhancedList(List<Token> tokens, List<String> ids) {
+        mailRepository.findEnhancedList(tokens, ids);
     }
 }

@@ -5,11 +5,12 @@ import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
+import java.io.Serializable;
 import java.util.Date;
 
 
 @Entity
-public class Mail {
+public class Mail implements Serializable {
     @PrimaryKey
     @NonNull
     private final String id;
@@ -114,6 +115,21 @@ public class Mail {
         this.isSpam = false;
         this.label = "";
         this.draftId = "";
+    }
+
+    public Mail(Mail mail) {
+        this.id = mail.getId();
+        this.sender = mail.getSender();
+        this.receiver = mail.getReceiver();
+        this.title = mail.getTitle();
+        this.content = mail.getContent();
+        this.time = mail.getTime();
+        this.folder = mail.getFolder();
+        this.isRead = mail.getIsRead();
+        this.isFavorite = mail.getIsFavorite();
+        this.isSpam = mail.getIsSpam();
+        this.label = mail.getLabel();
+        this.draftId = mail.getDraftId();
     }
 
     public String getId() {

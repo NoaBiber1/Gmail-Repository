@@ -81,7 +81,6 @@ public class LeftMenuFragment extends Fragment {
         fixedFolders.add(new LabelMenuItem("Inbox"));
         fixedFolders.add(new LabelMenuItem("Favorites"));
         fixedFolders.add(new LabelMenuItem("Spam"));
-        fixedFolders.add(new LabelMenuItem("Drafts"));
         fixedFolders.add(new LabelMenuItem("Sent"));
 
         labelViewModel = new ViewModelProvider(requireActivity()).get(LabelViewModel.class);
