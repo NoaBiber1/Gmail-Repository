@@ -22,7 +22,6 @@ public interface MailRoute {
     @POST("mails/")
     Call<Mail> sendMail(@Header("Authorization") String bearerToken, @Body Map<String, Object> mailFields);
 
-
     //gets last 50 mails of the user
     @GET("mails/")
     Call<List<Mail>> getAllMails(

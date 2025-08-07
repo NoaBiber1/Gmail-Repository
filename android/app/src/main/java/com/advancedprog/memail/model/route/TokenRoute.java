@@ -1,7 +1,6 @@
 package com.advancedprog.memail.model.route;
 
 import com.advancedprog.memail.model.entity.Token;
-import com.advancedprog.memail.model.entity.User;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
