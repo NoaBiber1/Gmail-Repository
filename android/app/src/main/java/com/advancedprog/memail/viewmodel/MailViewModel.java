@@ -41,9 +41,12 @@ public class MailViewModel extends ViewModel {
         mailRepository.getAdvancedMails(token, queryMail, includes, excludes);
     }
 
-    public void getMailsForLabel(Token token, Mail queryMail) {
+    public void getMailsForLabel(Token token, String labelId) {
+        Mail queryMail = new Mail();
+        queryMail.setLabel(labelId);
         mailRepository.getMailsForLabel(token, queryMail);
     }
+
 
     public void getMailById(Token token, String  id) {
         mailRepository.getMailById(token, id);

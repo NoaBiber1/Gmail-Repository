@@ -145,7 +145,6 @@ public class MailListActivity extends AppCompatActivity {
     }
 
     public void loadMailsByLabel(String userId, String labelId) {
-        Mail query = new Mail(userId, labelId);
-        mailViewModel.getMailsForLabel(token, query);
+        mailViewModel.getMailsForLabel(token, labelId);
     }
 }

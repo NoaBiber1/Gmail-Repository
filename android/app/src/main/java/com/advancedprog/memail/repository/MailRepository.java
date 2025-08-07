@@ -85,4 +85,9 @@ public class MailRepository {
     public void unmarkAsFavorite(Token token, String id) {
         mailApi.unmarkAsFavorite(token, id);
     }
+
+    public void getMailsByLabel(Token token, String labelId) {
+        mailApi.getMailsByLabel(token, labelId);
+    }
+
 }

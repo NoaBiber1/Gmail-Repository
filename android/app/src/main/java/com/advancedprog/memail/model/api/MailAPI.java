@@ -404,4 +404,11 @@ public class MailAPI {
             }
         });
     }
+
+    public void getMailsByLabel(Token token, String labelId) {
+        Mail queryMail = new Mail();
+        queryMail.setLabel(labelId);
+        getMailsForLabel(token, queryMail);
+    }
+
 }
