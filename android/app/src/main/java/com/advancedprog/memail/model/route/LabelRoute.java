@@ -38,8 +38,8 @@ public interface LabelRoute {
     Call<Void> deleteLabel(@Path("id") String id, @Header("Authorization") String token);
 
     //Assign mail to label
-    @POST("labels/{id}/labels")
-    Call<Void> addLabelToMail(@Path("id") String mailId, @Body String labelId, @Header("Authorization") String token);
+    @POST("/api/mails/{mailId}/labels") Call<Void> addLabelToMail(@Path("mailId") String mailId, @Body Map<String, String> body, @Header("Authorization") String token
+    );
 
     //Remove label from mail
     @DELETE("labels/{id}/labels/{labelId}")

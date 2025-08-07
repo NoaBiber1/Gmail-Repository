@@ -166,11 +166,13 @@ public class LabelAPI {
     }
 
     public void addLabelToMail(String mailId, String labelId, String token) {
-        Call<Void> call = webServiceAPI.addLabelToMail(mailId, labelId, token);
+        Map<String, String> body = new HashMap<>();
+        body.put("labelId", labelId);
+        Call<Void> call = webServiceAPI.addLabelToMail(mailId, body, token);
         call.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> response) {
-                if(!response.isSuccessful()) {
+                if (!response.isSuccessful()) {
                     Log.e("Label", "Error: Couldn't add label to mail. " + response.message());
                 }
             }
@@ -181,4 +183,5 @@ public class LabelAPI {
             }
         });
     }
+
 }
