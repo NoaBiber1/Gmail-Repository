@@ -11,9 +11,6 @@ router.post('/', authenticateToken, upload.array('attachments'), mailsController
 // Get last 50 mails
 router.get('/', authenticateToken, mailsController.getAllMails);
 
-// Send a new mail
-//router.post('/', authenticateToken, mailsController.sendMail);
-
 //advanced mail search
 router.get('/advanced', authenticateToken, mailsController.getAdvancedMails);
 
@@ -32,11 +29,9 @@ router.get('/search/:query', authenticateToken, mailsController.searchMails);
 //update is read
 router.patch('/:id/isRead', authenticateToken, mailsController.updateIsReadStatus);
 
-// NEW SPAM ROUTES
 router.post('/:id/spam', authenticateToken, mailsController.markAsSpam);
 router.post('/:id/unspam', authenticateToken, mailsController.unmarkAsSpam);
 
-//NEW FAVORITES ROUTES
 router.post('/:id/favorite', authenticateToken, mailsController.markAsFavorite);
 router.post('/:id/unfavorite', authenticateToken, mailsController.unmarkAsFavorite);
 

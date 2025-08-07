@@ -33,7 +33,7 @@
         android:layout_alignParentTop="true"
         android:layout_alignParentEnd="true"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="User"
+        android:contentDescription="@string/user"
         android:padding="8dp"
         android:src="@android:drawable/ic_menu_myplaces"
         app:tint="@android:color/black" />
@@ -47,7 +47,7 @@
         android:layout_toStartOf="@id/buttonUser"
         android:layout_marginEnd="8dp"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Refresh"
+        android:contentDescription="@string/refresh"
         android:padding="8dp"
         android:src="@android:drawable/ic_popup_sync"
         app:tint="@android:color/black" />
@@ -60,7 +60,7 @@
         android:layout_alignParentTop="true"
         android:layout_alignParentStart="true"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Menu"
+        android:contentDescription="@string/menu"
         android:padding="8dp"
         android:src="@android:drawable/ic_menu_sort_by_size"
         app:tint="@android:color/black" />
@@ -75,7 +75,7 @@
         android:layout_toStartOf="@id/buttonRefresh"
         android:layout_marginStart="8dp"
         android:layout_marginEnd="8dp"
-        android:hint="Search mail"
+        android:hint="@string/search_mail"
         android:padding="12dp"
         android:background="@drawable/search_box"
         android:drawableStart="@android:drawable/ic_menu_search"
@@ -100,7 +100,7 @@
         android:layout_alignParentBottom="true"
         android:layout_alignParentEnd="true"
         android:layout_margin="16dp"
-        android:contentDescription="Compose"
+        android:contentDescription="@string/compose"
         app:srcCompat="@android:drawable/ic_input_add"
         app:backgroundTint="@color/purple_500" />
 

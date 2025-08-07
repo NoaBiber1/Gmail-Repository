@@ -5,7 +5,6 @@ import java.util.Date;
 public class Converters {
 
     //Time converters
-
     @TypeConverter
     public static Date fromTimestamp(Long value) {
         return value == null ? null : new Date(value);

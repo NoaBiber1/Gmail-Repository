@@ -1,4 +1,4 @@
-package com.advancedprog.memail.view;
+package com.advancedprog.memail.view.activities.mail;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -18,8 +18,6 @@ import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.viewmodel.LabelViewModel;
 import com.advancedprog.memail.viewmodel.MailViewModel;
 
-import java.util.List;
-
 public class MailWindowActivity extends AppCompatActivity {
     private MailViewModel mvm;
     private LabelViewModel lvm;
@@ -37,7 +35,6 @@ public class MailWindowActivity extends AppCompatActivity {
         mvm = new ViewModelProvider(this).get(MailViewModel.class);
         lvm = new ViewModelProvider(this).get(LabelViewModel.class);
 
-        // ודא שמביאים תוויות מהשרת
         if (mail != null) {
             lvm.refreshFromServer(mail.getReceiver(), token);
         }
@@ -125,24 +122,22 @@ public class MailWindowActivity extends AppCompatActivity {
             }
         });
 
-        label.setOnClickListener(v -> {
-            lvm.getLabels(mail.getReceiver()).observe(this, labels -> {
-                if (labels == null || labels.isEmpty()) return;
+        label.setOnClickListener(v -> lvm.getLabels(mail.getReceiver()).observe(this, labels -> {
+            if (labels == null || labels.isEmpty()) return;
 
-                PopupMenu menu = new PopupMenu(this, v);
+            PopupMenu menu = new PopupMenu(this, v);
 
-                for (int i = 0; i < labels.size(); i++) {
-                    menu.getMenu().add(Menu.NONE, i, i, labels.get(i).getName());
-                }
+            for (int i = 0; i < labels.size(); i++) {
+                menu.getMenu().add(Menu.NONE, i, i, labels.get(i).getName());
+            }
 
-                menu.setOnMenuItemClickListener(item -> {
-                    Label chosenLabel = labels.get(item.getItemId());
-                    lvm.addLabelToMail(mail.getId(), chosenLabel.getId(), token.authHeader());
-                    return true;
-                });
-
-                menu.show();
+            menu.setOnMenuItemClickListener(item -> {
+                Label chosenLabel = labels.get(item.getItemId());
+                lvm.addLabelToMail(mail.getId(), chosenLabel.getId(), token.authHeader());
+                return true;
             });
-        });
+
+            menu.show();
+        }));
     }
 }

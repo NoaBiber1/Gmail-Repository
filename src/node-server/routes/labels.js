@@ -21,7 +21,7 @@ router.delete('/:id', authenticateToken, labelsController.deleteLabel);
 //asign mail to lable
 router.post('/:id/labels', authenticateToken, labelsController.addLabelToMail);
 
-//remove assigment mail to lable
+//remove assigment mail to label
 router.delete('/:id/labels/:labelId', authenticateToken, labelsController.removeLabelFromMail);
 
 module.exports = router;

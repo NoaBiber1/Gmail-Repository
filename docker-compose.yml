@@ -34,7 +34,7 @@ services:
       - gmail-net
     depends_on:
       - cpp-server
-      - mongo  # ← נוספה תלות גם על mongo
+      - mongo
 
   react-app:
     working_dir: /app

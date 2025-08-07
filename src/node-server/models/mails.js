@@ -19,7 +19,6 @@ const mailSchema = new mongoose.Schema({
   time: { type: Date, default: Date.now }
 });
 
-// המרה ל-id והסרת __v
 mailSchema.set('toJSON', {
   virtuals: true,
   versionKey: false,

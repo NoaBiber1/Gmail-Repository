@@ -15,8 +15,6 @@ public class Label {
 
     private String userId;
 
-    // --- Getters & Setters ---
-
     public String getId() {
         return id;
     }

@@ -4,8 +4,8 @@ public class LabelMenuItem {
     public static final int TYPE_FIXED_FOLDER = 0;
     public static final int TYPE_USER_LABEL = 1;
 
-    private int type;
-    private String name;
+    private final int type;
+    private final String name;
     private Label label;
 
 

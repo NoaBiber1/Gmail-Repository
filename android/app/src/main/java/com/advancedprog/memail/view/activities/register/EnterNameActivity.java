@@ -1,4 +1,4 @@
-package com.advancedprog.memail.view.activities;
+package com.advancedprog.memail.view.activities.register;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -30,7 +30,7 @@ public class EnterNameActivity extends Activity {
             } else { //valid name chosen scenario
                 getIntent().putExtra("name", firstName);
                 if(!surname.isEmpty()) {
-                    getIntent().putExtra("surname", firstName);
+                    getIntent().putExtra("surname", surname);
                 }
                 setResult(RESULT_OK, getIntent());
                 isDone = true;

@@ -1,4 +1,4 @@
-package com.advancedprog.memail.view.activities;
+package com.advancedprog.memail.view.activities.register;
 
 import android.app.Activity;
 import android.os.Bundle;
