@@ -113,8 +113,7 @@ in the left pane look for this button:
 Add a new label for future mail assignments.
 
 #### Assign Label / Remove Assignment To Mail:
-![image](https://github.com/user-attachments/assets/43cd6cad-a3b6-489f-aaf5-787b85de8ba3) 
-![image](https://github.com/user-attachments/assets/77537e96-ba04-49dd-98af-ce41a4e16544)
+<img width="91" height="111" alt="image" src="https://github.com/user-attachments/assets/6fcb5210-b620-4d7f-b181-780623c0e180" />
 
 By clicking the 3-dots located at the top-right corner of the mail window, you can:
 * Add a specific label to an email to categorize or organize it for easier retrieval.
