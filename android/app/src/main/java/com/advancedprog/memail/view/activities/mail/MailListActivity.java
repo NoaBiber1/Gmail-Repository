@@ -59,7 +59,6 @@ public class MailListActivity extends AppCompatActivity {
         ImageButton refreshButton = findViewById(R.id.buttonRefresh);
         refreshButton.setOnClickListener(v -> loadMailsByFolder(userId, "inbox"));
 
-
         // Observe mails
         mailViewModel.getAll().observe(this, mails -> {
             if (mails != null) {
@@ -78,7 +77,7 @@ public class MailListActivity extends AppCompatActivity {
         });
 
         // Initial load
-        mailViewModel.getAllMails(token, q);
+        loadMailsByFolder(userId, "inbox");
 
         // Search listener
         searchInput.addTextChangedListener(new TextWatcher() {
