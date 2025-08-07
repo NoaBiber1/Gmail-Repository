@@ -1,4 +1,4 @@
-package com.advancedprog.memail.view.activities;
+package com.advancedprog.memail.view.activities.register;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -12,7 +12,7 @@ import androidx.annotation.NonNull;
 
 import java.util.regex.Matcher;
 
-import com.advancedprog.memail.MeMailApplication;
+import com.advancedprog.memail.model.helpers.MeMailApplication;
 import com.advancedprog.memail.R;
 import com.advancedprog.memail.model.helpers.ValidateMailSelection;
 import com.advancedprog.memail.model.route.UserRoute;

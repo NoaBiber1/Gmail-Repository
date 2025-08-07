@@ -28,7 +28,7 @@ exports.createLabel = async (req, res) => {
 
   const label = new Label({ name, userId });
   await label.save();
-  res.status(201).location(`/api/labels/${label.id}`).json(label); // ✔️ id במקום _id
+  res.status(201).location(`/api/labels/${label.id}`).json(label);
 };
 
 exports.getAllLabels = async (req, res) => {
@@ -37,7 +37,7 @@ exports.getAllLabels = async (req, res) => {
   if (!user) return res.status(404).json({ error: 'User not found' });
 
   const labels = await Label.find({ userId });
-  res.status(200).json(labels); // ✔️ toJSON במודל מטפל ב-id
+  res.status(200).json(labels);
 };
 
 exports.getLabelById = async (req, res) => {
@@ -84,7 +84,7 @@ exports.removeLabelFromMail = async (req, res) => {
   mail.labels = mail.labels.filter(id => id.toString() !== labelId);
   await mail.save();
 
-  res.status(200).json(mail); // ✔️ מחזיר את mail בדיוק כפי שהיה
+  res.status(200).json(mail);
 };
 
 exports.addLabelToMail = async (req, res) => {

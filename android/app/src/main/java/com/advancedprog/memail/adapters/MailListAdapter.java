@@ -23,19 +23,18 @@ import com.advancedprog.memail.R;
 import com.advancedprog.memail.model.entity.EnhancedMail;
 import com.advancedprog.memail.model.entity.Mail;
 import com.advancedprog.memail.model.entity.Token;
-import com.advancedprog.memail.view.MailWindowActivity;
-import com.advancedprog.memail.view.activities.MailListActivity;
+import com.advancedprog.memail.view.activities.mail.MailWindowActivity;
 import com.advancedprog.memail.viewmodel.MailViewModel;
 
 import java.util.List;
 
 public class MailListAdapter extends RecyclerView.Adapter<MailListAdapter.MailViewHolder> {
 
-    private Context context;
+    private final Context context;
     private List<EnhancedMail> mails;
-    private Mail query;
+    private final Mail query;
     private final Token token;
-    private MailViewModel mvm;
+    private final MailViewModel mvm;
 
     public MailListAdapter(Context context, List<EnhancedMail> mails, Mail query, Token token, MailViewModel mvm) {
         this.context = context;

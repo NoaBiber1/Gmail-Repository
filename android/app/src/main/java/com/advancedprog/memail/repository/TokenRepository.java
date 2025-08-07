@@ -10,9 +10,9 @@ import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.model.entity.User;
 
 public class TokenRepository {
-    private TokenDao tokenDao;
-    private MutableLiveData<Token> tokenData;
-    private TokenAPI tokenApi;
+    private final TokenDao tokenDao;
+    private final MutableLiveData<Token> tokenData;
+    private final TokenAPI tokenApi;
 
     public TokenRepository(){
         AppDB db = AppDB.getInstance();

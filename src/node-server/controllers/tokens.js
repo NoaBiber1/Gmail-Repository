@@ -30,7 +30,6 @@ exports.login = async (req, res) => {
       { expiresIn: '1h' }
     );
 
-    // לא שומרים במסד בזמן login — רק מחזירים ללקוח
     res.status(200).json({ token });
   } catch (err) {
     res.status(500).json({ error: 'Internal server error' });
@@ -42,10 +41,8 @@ exports.logout = async (req, res) => {
   if (token) {
     try {
       const payload = jwt.verify(token, SECRET_KEY);
-      await Token.create({ token, userId: payload.id }); // סימון הטוקן כמבוטל
-    } catch (err) {
-      // טוקן לא תקין? מתעלמים
-    }
+      await Token.create({ token, userId: payload.id });
+    } catch (err) {}
   }
   res.status(200).json({ message: 'Logout successful' });
 };

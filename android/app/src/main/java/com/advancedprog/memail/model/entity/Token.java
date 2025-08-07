@@ -86,6 +86,8 @@ public class Token implements Serializable {
     public void setExpiresAt(long expiresAt) {
         this.expiresAt = expiresAt;
     }
+
+    @NonNull
     @Override
     public String toString() {
         return "Token{" +
@@ -96,5 +98,4 @@ public class Token implements Serializable {
                 ", isExpired=" + isExpired() +
                 '}';
     }
-
 }

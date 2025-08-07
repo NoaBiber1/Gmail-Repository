@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.os.Bundle;
 
 import com.advancedprog.memail.R;
+import com.advancedprog.memail.view.activities.login.EnterMailActivity;
 
 public class MainActivity extends Activity {
 

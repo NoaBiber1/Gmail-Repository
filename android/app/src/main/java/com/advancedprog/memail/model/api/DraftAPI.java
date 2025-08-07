@@ -1,8 +1,9 @@
 package com.advancedprog.memail.model.api;
 
+import androidx.annotation.NonNull;
 import androidx.lifecycle.MutableLiveData;
 
-import com.advancedprog.memail.MeMailApplication;
+import com.advancedprog.memail.model.helpers.MeMailApplication;
 import com.advancedprog.memail.model.dao.DraftDao;
 import com.advancedprog.memail.model.entity.Draft;
 import com.advancedprog.memail.model.entity.Token;
@@ -32,7 +33,7 @@ public class DraftAPI {
         Call<Draft> call = webServiceAPI.createDraft(draft, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(Call<Draft> call, Response<Draft> response) {
+            public void onResponse(@NonNull Call<Draft> call, @NonNull Response<Draft> response) {
                 if (!response.isSuccessful() || response.body() == null) {
                     System.out.println(response.message());
                     return;
@@ -45,7 +46,7 @@ public class DraftAPI {
             }
 
             @Override
-            public void onFailure(Call<Draft> call, Throwable t) {
+            public void onFailure(@NonNull Call<Draft> call, @NonNull Throwable t) {
                 System.out.println(t.getMessage());
             }
         });
@@ -55,7 +56,7 @@ public class DraftAPI {
         Call<Draft> call = webServiceAPI.updateDraft(id, draft, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(Call<Draft> call, Response<Draft> response) {
+            public void onResponse(@NonNull Call<Draft> call, @NonNull Response<Draft> response) {
                 if (!response.isSuccessful() || response.body() == null) {
                     System.out.println(response.message());
                     return;
@@ -68,7 +69,7 @@ public class DraftAPI {
             }
 
             @Override
-            public void onFailure(Call<Draft> call, Throwable t) {
+            public void onFailure(@NonNull Call<Draft> call, @NonNull Throwable t) {
                 System.out.println(t.getMessage());
             }
         });
@@ -78,7 +79,7 @@ public class DraftAPI {
         Call<Draft> call = webServiceAPI.getDraftById(id, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(Call<Draft> call, Response<Draft> response) {
+            public void onResponse(@NonNull Call<Draft> call, @NonNull Response<Draft> response) {
                 if (!response.isSuccessful() || response.body() == null) {
                     System.out.println(response.message());
                     return;
@@ -87,7 +88,7 @@ public class DraftAPI {
             }
 
             @Override
-            public void onFailure(Call<Draft> call, Throwable t) {
+            public void onFailure(@NonNull Call<Draft> call, @NonNull Throwable t) {
                 System.out.println(t.getMessage());
             }
         });
@@ -97,7 +98,7 @@ public class DraftAPI {
         Call<Void> call = webServiceAPI.deleteDraft(id, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(Call<Void> call, Response<Void> response) {
+            public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> response) {
                 if (!response.isSuccessful()) {
                     System.out.println(response.message());
                     return;
@@ -110,7 +111,7 @@ public class DraftAPI {
             }
 
             @Override
-            public void onFailure(Call<Void> call, Throwable t) {
+            public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
                 System.out.println(t.getMessage());
             }
         });
@@ -120,7 +121,7 @@ public class DraftAPI {
         Call<List<Draft>> call = webServiceAPI.getAllDrafts(token.authHeader());
         call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(Call<List<Draft>> call, Response<List<Draft>> response) {
+            public void onResponse(@NonNull Call<List<Draft>> call, @NonNull Response<List<Draft>> response) {
                 if (!response.isSuccessful() || response.body() == null) {
                     System.out.println(response.message());
                     return;
@@ -133,7 +134,7 @@ public class DraftAPI {
             }
 
             @Override
-            public void onFailure(Call<List<Draft>> call, Throwable t) {
+            public void onFailure(@NonNull Call<List<Draft>> call, @NonNull Throwable t) {
                 System.out.println(t.getMessage());
             }
         });

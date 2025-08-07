@@ -5,7 +5,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
-        android:name=".MeMailApplication"
+        android:name=".model.helpers.MeMailApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -17,28 +17,28 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
-            android:name=".view.MailWindowActivity"
+            android:name=".view.activities.mail.MailWindowActivity"
             android:exported="false" />
         <activity
-            android:name=".view.activities.ChoosePassActivity"
+            android:name=".view.activities.register.ChoosePassActivity"
             android:exported="false" />
         <activity
-            android:name=".view.activities.ChooseMailActivity"
+            android:name=".view.activities.register.ChooseMailActivity"
             android:exported="false" />
         <activity
-            android:name=".view.activities.DateAndGenActivity"
+            android:name=".view.activities.register.DateAndGenActivity"
             android:exported="false" />
         <activity
-            android:name=".view.activities.EnterNameActivity"
+            android:name=".view.activities.register.EnterNameActivity"
             android:exported="false" />
         <activity
-            android:name=".view.activities.EnterMailActivity"
+            android:name=".view.activities.login.EnterMailActivity"
             android:exported="false" />
         <activity
-            android:name=".view.activities.EnterPasswordActivity"
+            android:name=".view.activities.login.EnterPasswordActivity"
             android:exported="false" />
         <activity
-            android:name=".view.activities.MailListActivity"
+            android:name=".view.activities.mail.MailListActivity"
             android:exported="false" />
         <activity
             android:name=".view.activities.MainActivity"
@@ -50,7 +50,7 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.ComposeMailActivity" />
+        <activity android:name=".view.activities.mail.ComposeMailActivity" />
 
     </application>
 

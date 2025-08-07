@@ -5,7 +5,7 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.MutableLiveData;
 
-import com.advancedprog.memail.MeMailApplication;
+import com.advancedprog.memail.model.helpers.MeMailApplication;
 import com.advancedprog.memail.model.dao.MailDao;
 import com.advancedprog.memail.model.entity.EnhancedMail;
 import com.advancedprog.memail.model.entity.Mail;

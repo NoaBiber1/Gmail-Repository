@@ -1,7 +1,6 @@
 package com.advancedprog.memail.model.route;
 
 import com.advancedprog.memail.model.entity.Label;
-import com.advancedprog.memail.model.entity.Mail;
 
 import java.util.List;
 import java.util.Map;
