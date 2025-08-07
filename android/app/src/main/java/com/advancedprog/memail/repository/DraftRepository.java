@@ -12,14 +12,14 @@ import com.advancedprog.memail.model.entity.Token;
 import java.util.List;
 
 public class DraftRepository {
-    private DraftDao dao;
-    private MutableLiveData<List<Draft>> draftListData;
-    private DraftAPI api;
+    private final DraftDao dao;
+    private final MutableLiveData<List<Draft>> draftListData;
+    private final DraftAPI api;
 
     public DraftRepository(){
         AppDB db = AppDB.getInstance();
         this.dao = db.draftDao();
-        this.draftListData = new MutableLiveData<List<Draft>>();
+        this.draftListData = new MutableLiveData<>();
         this.api = new DraftAPI(draftListData, dao);
     }
 

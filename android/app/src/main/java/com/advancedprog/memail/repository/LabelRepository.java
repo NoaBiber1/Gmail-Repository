@@ -10,7 +10,6 @@ import com.advancedprog.memail.model.entity.Label;
 import com.advancedprog.memail.model.entity.Token;
 
 import java.util.List;
-import android.util.Log;
 
 public class LabelRepository {
     private final LabelDao dao;
@@ -23,7 +22,6 @@ public class LabelRepository {
     }
 
     public LiveData<List<Label>> getAll(String userId){
-        Log.d("LabelRepository", "getAll called with userId: " + userId);
         return dao.getAllLabels();
     }
 
