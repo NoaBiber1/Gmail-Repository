@@ -23,7 +23,7 @@ public class MailWindowActivity extends AppCompatActivity {
     private final MailViewModel mvm = new MailViewModel();
     private final LabelViewModel lvm = new LabelViewModel();
     private Token token;
-    private String id;
+    private int id;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,7 +31,7 @@ public class MailWindowActivity extends AppCompatActivity {
         setContentView(R.layout.activity_mail_window);
 
         token = (Token) getIntent().getSerializableExtra("token");
-        id = getIntent().getStringExtra("id");
+        id = getIntent().getIntExtra("id", -1);
         mvm.getMailById(token, id);
         TextView subject = findViewById(R.id.subject);
         TextView sender = findViewById(R.id.sender);
@@ -59,7 +59,8 @@ public class MailWindowActivity extends AppCompatActivity {
         String fwdDivider = "---------Forwarded Message---------\n";
 
         reply.setOnClickListener(v -> {
-            Intent intent = new Intent(this, ComposeMailActivity.class);
+            //TODO: uncomment and make sure it works after having the mail compose implementation
+            /*Intent intent = new Intent(this, ComposeMailActivity.class);
             EnhancedMail mail = mvm.getEnhanced().getValue();
             if(mail == null) {
                 return;
@@ -67,23 +68,23 @@ public class MailWindowActivity extends AppCompatActivity {
             intent.putExtra("receiver", mail.getSenderEmail());
             intent.putExtra("title", "Re: " + mail.getTitle());
             intent.putExtra("content", divider + mail.getContent());
-            startActivity(intent);
+            startActivity(intent);*/
         });
 
         fwd.setOnClickListener(v -> {
-            Intent intent = new Intent(this, ComposeMailActivity.class);
+            //TODO: uncomment and make sure it works after having the mail compose implementation
+            /*Intent intent = new Intent(this, ComposeMailActivity.class);
             EnhancedMail mail = mvm.getEnhanced().getValue();
             if(mail == null) {
                 return;
             }
             intent.putExtra("title", "Fwd: " + mail.getTitle());
             intent.putExtra("content", fwdDivider + mail.getContent());
-            startActivity(intent);
+            startActivity(intent);*/
         });
     }
 
     private void setTopBtnsOnClick() {
-        EnhancedMail mail = mvm.getEnhanced().getValue();
         ImageButton back = findViewById(R.id.btn_back);
         ImageButton favorite = findViewById(R.id.btn_favorite);
         ImageButton delete = findViewById(R.id.btn_delete);
@@ -100,16 +101,13 @@ public class MailWindowActivity extends AppCompatActivity {
             mvm.deleteMail(token, id);
             finish();
         });
-        if(mail == null) {
-            return;
-        }
         //marks the mail as read/unread
         markUnread.setOnClickListener(v -> mvm.setReadStatus(token, mvm.getEnhanced().getValue()));
         //marks/unmarks the mail as spam
         markAsSpam(spam);
         //shows label menu and lets you add a label to the mail
         label.setOnClickListener(v -> {
-            List<Label> labels = lvm.getLabels(mail.getReceiver()).getValue();
+            List<Label> labels = lvm.getLabels().getValue();
             if (labels == null) {
                 return;
             }
@@ -120,6 +118,10 @@ public class MailWindowActivity extends AppCompatActivity {
             }
 
             menu.setOnMenuItemClickListener(item -> {
+                EnhancedMail mail = mvm.getEnhanced().getValue();
+                if(mail == null ) {
+                    return false;
+                }
                 Label chosenLabel = labels.get(item.getItemId());
                 lvm.updateLabel(chosenLabel.getId(), chosenLabel, mail.getReceiver(), token);
                 return true;

@@ -31,15 +31,15 @@ public class DraftRepository {
         api.createDraft(draft, token);
     }
 
-    public void updateDraft(String id, Draft draft, Token token) {
+    public void updateDraft(int id, Draft draft, Token token) {
         api.updateDraft(id, draft, token);
     }
 
-    public void getDraftById(String id, MutableLiveData<Draft> draftData, Token token) {
+    public void getDraftById(int id, MutableLiveData<Draft> draftData, Token token) {
         api.getDraftById(id, draftData, token);
     }
 
-    public void deleteDraft(String id, Token token) {
+    public void deleteDraft(int id, Token token) {
         api.deleteDraft(id, token);
     }
 

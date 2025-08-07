@@ -13,7 +13,7 @@ import com.advancedprog.memail.model.entity.Token;
 @Dao
 public interface TokenDao {
     @Query("SELECT * FROM token WHERE ownerId = :userId LIMIT 1")
-    Token getTokenByUserId(String userId);
+    Token getTokenByUserId(int userId);
 
     @Query("SELECT * FROM token WHERE accessToken = :accessToken LIMIT 1")
     Token getTokenByTokenStr(String accessToken);
@@ -23,7 +23,7 @@ public interface TokenDao {
 
     //when a user logs out we want to delete all his tokens
     @Query("DELETE FROM token WHERE ownerId = :ownerId")
-    void clearUserTokens(String ownerId);
+    void clearUserTokens(int ownerId);
 
     @Insert(onConflict = REPLACE)
     void insert(Token... tokens);

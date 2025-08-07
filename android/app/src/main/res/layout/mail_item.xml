@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:padding="12dp">
 
@@ -16,55 +16,6 @@
             android:id="@+id/senderName"
             android:text="@string/defaultSenderName"
             style="@style/mailItemSenderName" />
-
-        <!-- Favorite -->
-        <ImageButton
-            android:id="@+id/item_favorite"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minWidth="48dp"
-            android:minHeight="48dp"
-            android:layout_marginStart="8dp"
-            android:src="@drawable/baseline_unfavorite_24"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            app:tint="@color/gray"
-            android:contentDescription="@string/mark_favorite"/>
-
-        <!-- Delete -->
-        <ImageButton
-            android:id="@+id/item_delete"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minWidth="48dp"
-            android:minHeight="48dp"
-            android:src="@drawable/baseline_delete_24"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            app:tint="@color/gray"
-            android:contentDescription="@string/delete"/>
-
-        <!-- Mark as unread -->
-        <ImageButton
-            android:id="@+id/item_unread"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minWidth="48dp"
-            android:minHeight="48dp"
-            android:src="@drawable/baseline_mark_email_unread_24"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            app:tint="@color/gray"
-            android:contentDescription="@string/mark_unread"/>
-
-        <!-- Spam -->
-        <ImageButton
-            android:id="@+id/item_spam"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minWidth="48dp"
-            android:minHeight="48dp"
-            android:src="@drawable/baseline_spam_24"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            app:tint="@color/gray"
-            android:contentDescription="@string/mark_as_spam"/>
 
         <TextView
             android:id="@+id/mailTime"

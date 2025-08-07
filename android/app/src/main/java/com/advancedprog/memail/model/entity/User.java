@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 
-import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
@@ -12,8 +11,7 @@ import androidx.room.PrimaryKey;
 @Entity
 public class User {
     @PrimaryKey
-    @NonNull
-    private String id;
+    private int id;
     private String name;
     private String surname = "";
     private String gender;
@@ -34,7 +32,6 @@ public class User {
         if (extras == null) {
             return;
         }
-        this.id = extras.getString("id");
         this.name = extras.getString("name");
         if (extras.getString("surname") != null) {
             this.surname = extras.getString("surname");
@@ -46,7 +43,6 @@ public class User {
         this.username = extras.getString("username");
         this.password = extras.getString("password");
         this.confirmPassword = extras.getString("password");
-
         Log.d("RegisterDebug",
                 "name=" + name +
                         ", surname=" + surname +
@@ -62,7 +58,6 @@ public class User {
 
     @Ignore
     public User(
-            @NonNull String id,
             String name,
             String surname,
             String gender,
@@ -74,7 +69,6 @@ public class User {
             String confirmPassword,
             String avatar
     ) {
-        this.id = id;
         this.name = name;
         this.surname = surname;
         this.gender = gender;
@@ -87,16 +81,13 @@ public class User {
         this.avatar = avatar;
     }
 
-    //Login constructor
     @Ignore
     public User(String username, String password) {
-        this.id = "";
         this.username = username;
         this.password = password;
     }
 
-    @NonNull
-    public String getId() {
+    public int getId() {
         return id;
     }
 
@@ -140,7 +131,7 @@ public class User {
         return avatar;
     }
 
-    public void setId(String id) {
+    public void setId(int id) {
         this.id = id;
     }
 

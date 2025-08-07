@@ -4,13 +4,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.view.View;
 import android.widget.EditText;
-import android.widget.FrameLayout;
-import android.widget.ImageButton;
-import android.widget.PopupMenu;
-import android.util.Log;
-
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -26,6 +21,9 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
 
+import android.widget.ImageButton;
+import android.widget.PopupMenu;
+
 public class MailListActivity extends AppCompatActivity {
 
     private RecyclerView recyclerView;
@@ -34,31 +32,25 @@ public class MailListActivity extends AppCompatActivity {
     private EditText searchInput;
 
     private Token token;
-    private String userId;
-
-    private FrameLayout leftMenuContainer;
-    private View overlayView;
+    private int userId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mail_list);
 
-        // Get token and user ID from intent
-        token = (Token) getIntent().getSerializableExtra("token");
-        Log.d("TOKEN_DEBUG", "Token: " + token);
-
-        userId = getIntent().getStringExtra("userId");
         recyclerView = findViewById(R.id.recyclerViewMails);
         searchInput = findViewById(R.id.editTextSearch);
-        leftMenuContainer = findViewById(R.id.leftMenuContainer);
-        overlayView = findViewById(R.id.overlayView);
 
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new MailListAdapter(this, new ArrayList<>(), token);
+        adapter = new MailListAdapter(new ArrayList<>());
         recyclerView.setAdapter(adapter);
 
         mailViewModel = new ViewModelProvider(this).get(MailViewModel.class);
+
+        // Get token and user ID from intent
+        token = (Token) getIntent().getSerializableExtra("token");
+        userId = getIntent().getIntExtra("userId", -1);
 
         // Observe mails
         mailViewModel.getAll().observe(this, mails -> {
@@ -85,67 +77,37 @@ public class MailListActivity extends AppCompatActivity {
                 }
             }
         });
-
         FloatingActionButton fab = findViewById(R.id.fabCompose);
+
         fab.setOnClickListener(view -> {
             Intent intent = new Intent(MailListActivity.this, ComposeMailActivity.class);
             intent.putExtra("token", token);
             intent.putExtra("userId", userId);
             startActivity(intent);
+            finish();
         });
 
         ImageButton userButton = findViewById(R.id.buttonUser);
+
         userButton.setOnClickListener(v -> {
             PopupMenu popup = new PopupMenu(MailListActivity.this, userButton);
             popup.getMenuInflater().inflate(R.menu.user_menu, popup.getMenu());
             popup.setOnMenuItemClickListener(item -> {
                 if (item.getItemId() == R.id.menu_logout) {
-                    Intent intent = new Intent(MailListActivity.this, EnterMailActivity.class);
+                    // TODO:go back to login
+                    Toast.makeText(MailListActivity.this, "Logout, in future will go back to login", Toast.LENGTH_SHORT).show();
+                    /*Intent intent = new Intent(MailListActivity.this, LoginActivity.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
-                    finish();
-                    return true;
+                    return true;*/
                 }
                 return false;
             });
             popup.show();
         });
 
-        ImageButton menuButton = findViewById(R.id.buttonMenu);
 
-        menuButton.setOnClickListener(v -> {
-            if (leftMenuContainer.getVisibility() == View.GONE) {
-                getSupportFragmentManager().beginTransaction()
-                        .replace(R.id.leftMenuContainer, LeftMenuFragment.newInstance(token, userId))
-                        .commit();
-                leftMenuContainer.setVisibility(View.VISIBLE);
-                overlayView.setVisibility(View.VISIBLE);
-            } else {
-                getSupportFragmentManager().beginTransaction()
-                        .remove(getSupportFragmentManager().findFragmentById(R.id.leftMenuContainer))
-                        .commit();
-                leftMenuContainer.setVisibility(View.GONE);
-                overlayView.setVisibility(View.GONE);
-            }
-        });
-
-        // Close menu if overlay clicked
-        overlayView.setOnClickListener(v -> {
-            getSupportFragmentManager().beginTransaction()
-                    .remove(getSupportFragmentManager().findFragmentById(R.id.leftMenuContainer))
-                    .commit();
-            leftMenuContainer.setVisibility(View.GONE);
-            overlayView.setVisibility(View.GONE);
-        });
     }
 
-    public void loadMailsByFolder(String userId, String folder) {
-        Mail query = new Mail(userId, folder, 0);
-        mailViewModel.getAllMails(token, query);
-    }
-
-    public void loadMailsByLabel(String userId, String labelId) {
-        Mail query = new Mail(userId, labelId);
-        mailViewModel.getMailsForLabel(token, query);
-    }
 }
+

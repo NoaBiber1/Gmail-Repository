@@ -3,7 +3,6 @@ package com.advancedprog.memail.view;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.util.Log;
 import android.widget.ImageButton;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
@@ -37,15 +36,9 @@ public class ComposeMailActivity extends AppCompatActivity {
         setContentView(R.layout.activity_compose_mail);
 
         Token jwtToken = (Token) getIntent().getSerializableExtra("token");
-        String userId = getIntent().getStringExtra("userId");
+        int userId = getIntent().getIntExtra("userId", -1);
         long expiresAt = System.currentTimeMillis() + 3600000;
         Token token = new Token(jwtToken, expiresAt);
-        Log.d("TOKEN_DEBUG1", "Token: " + token);
-
-        // forward/reply scenario
-        String receiver = getIntent().getStringExtra("receiver");
-        String title = getIntent().getStringExtra("title");
-        String content = getIntent().getStringExtra("content");
 
         MailViewModel mailViewModel = new ViewModelProvider(this).get(MailViewModel.class);
 
@@ -56,23 +49,13 @@ public class ComposeMailActivity extends AppCompatActivity {
         btnAttach = findViewById(R.id.btnAttach);
         btnClose = findViewById(R.id.btnClose);
 
-        if (receiver != null) {
-            editTextTo.setText(receiver);
-        }
-        if (title != null) {
-            editTextSubject.setText(title);
-        }
-        if (content != null) {
-            editTextBody.setText(content);
-        }
-
         btnClose.setOnClickListener(v -> {
             String to = editTextTo.getText().toString().trim();
             String subject = editTextSubject.getText().toString().trim();
             String body = editTextBody.getText().toString().trim();
 
             DraftViewModel draftViewModel = new ViewModelProvider(this).get(DraftViewModel.class);
-            Draft draft = new Draft("", subject, body, "", userId, System.currentTimeMillis());
+            Draft draft = new Draft(0, subject, body, 0, userId, System.currentTimeMillis());
 
             draftViewModel.createDraft(draft, token);
             Toast.makeText(this, "Draft saved", Toast.LENGTH_SHORT).show();
@@ -96,8 +79,16 @@ public class ComposeMailActivity extends AppCompatActivity {
                 return;
             }
 
-            // TODO: develop one more endPoint to send mail by emails
-            Mail mail = new Mail(to, subject, body);
+            int receiverId;
+            /*  try {
+                receiverId = Integer.parseInt(to);
+            } catch (NumberFormatException e) {
+                editTextTo.setError("Recipient ID must be numeric");
+                return;
+            }*/
+
+            //TODO: develop one more endPoint to send mail by emails
+            Mail mail = new Mail(1, userId, 1, subject, body, new Date(), "sent", false, false, false, 0, 0);
             mailViewModel.sendMail(token, mail);
             Toast.makeText(this, "Mail sent to: " + to, Toast.LENGTH_SHORT).show();
             finish();

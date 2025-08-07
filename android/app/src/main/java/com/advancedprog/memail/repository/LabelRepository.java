@@ -10,7 +10,6 @@ import com.advancedprog.memail.model.entity.Label;
 import com.advancedprog.memail.model.entity.Token;
 
 import java.util.List;
-import android.util.Log;
 
 public class LabelRepository {
     private final LabelDao dao;
@@ -22,28 +21,27 @@ public class LabelRepository {
         this.api = new LabelAPI(dao);
     }
 
-    public LiveData<List<Label>> getAll(String userId){
-        Log.d("LabelRepository", "getAll called with userId: " + userId);
-        return dao.getAllLabels();
+    public LiveData<List<Label>> getAll(int userId){
+        return dao.getAllLabels(userId);
     }
 
-    public void getAllLabels(String userId, Token token) {
+    public void getAllLabels(int userId, Token token) {
         api.getAllLabels(userId, token);
     }
 
-    public void getLabelById(String labelId, MutableLiveData<Label> labelData, Token token) {
+    public void getLabelById(int labelId, MutableLiveData<Label> labelData, Token token) {
         api.getLabelById(labelId, labelData, token);
     }
 
-    public void createLabel(String name, Token token, LabelAPI.LabelCreateCallback callback) {
-        api.createLabel(name, token, callback);
+    public void createLabel(Label label, int userId, Token token) {
+        api.createLabel(label, userId, token);
     }
 
-    public void updateLabel(String labelId, Label label, String userId, Token token) {
+    public void updateLabel(int labelId, Label label, int userId, Token token) {
         api.updateLabel(labelId, label, userId, token);
     }
 
-    public void deleteLabel(String labelId, String userId, Token token) {
+    public void deleteLabel(int labelId, int userId, Token token) {
         api.deleteLabel(labelId, userId, token);
     }
 }

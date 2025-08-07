@@ -45,7 +45,7 @@ public class MailViewModel extends ViewModel {
         mailRepository.getMailsForLabel(token, queryMail);
     }
 
-    public void getMailById(Token token, String  id) {
+    public void getMailById(Token token, int id) {
         mailRepository.getMailById(token, id);
     }
 
@@ -53,11 +53,11 @@ public class MailViewModel extends ViewModel {
         mailRepository.updateMail(token, mail);
     }
 
-    public void deleteMail(Token token, String id) {
+    public void deleteMail(Token token, int id) {
         mailRepository.deleteMail(token, id);
     }
 
-    public void searchMails(Token token, String query, String labelId) {
+    public void searchMails(Token token, String query, Integer labelId) {
         mailRepository.searchMails(token, query, labelId);
     }
 
@@ -65,19 +65,19 @@ public class MailViewModel extends ViewModel {
         mailRepository.setReadStatus(token, mail);
     }
 
-    public void markAsSpam(Token token, String id) {
+    public void markAsSpam(Token token, int id) {
         mailRepository.markAsSpam(token, id);
     }
 
-    public void unmarkAsSpam(Token token, String id) {
+    public void unmarkAsSpam(Token token, int id) {
         mailRepository.unmarkAsSpam(token, id);
     }
 
-    public void markAsFavorite(Token token, String id) {
+    public void markAsFavorite(Token token, int id) {
         mailRepository.markAsFavorite(token, id);
     }
 
-    public void unmarkAsFavorite(Token token, String id) {
+    public void unmarkAsFavorite(Token token, int id) {
         mailRepository.unmarkAsFavorite(token, id);
     }
 }

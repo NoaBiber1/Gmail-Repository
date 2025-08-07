@@ -1,7 +1,5 @@
 package com.advancedprog.memail.model.api;
 
-import android.util.Log;
-
 import androidx.annotation.NonNull;
 import androidx.lifecycle.MutableLiveData;
 
@@ -13,9 +11,7 @@ import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.model.route.MailRoute;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.Executor;
 
 import retrofit2.Call;
@@ -41,21 +37,13 @@ public class MailAPI {
     //sends a mail to another user
     public void sendMail(Token token, Mail mail) {
         //server request
-        Map<String, Object> mailFields  = new HashMap<>();
-        mailFields.put("receiver", mail.getReceiver());
-        mailFields.put("title", mail.getTitle());
-        mailFields.put("content", mail.getContent());
-
-        //mailRoute.sendMail("Bearer " + token.getAccessToken(), mailData);
-
-
-        Call<Mail> call = webServiceAPI.sendMail(token.authHeader(), mailFields );
+        Call<Mail> call = webServiceAPI.sendMail(token.authHeader(), mail);
         call.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NonNull Call<Mail> call, @NonNull Response<Mail> response) {
                 //action failed scenario
                 if (!response.isSuccessful()) {
-                    Log.e("Mail", "Error: can't send mail. " + response.message());
+                    System.out.println(response.message());
                     return;
                 }
                 executor.execute(() -> {
@@ -73,9 +61,7 @@ public class MailAPI {
 
             @Override
             public void onFailure(@NonNull Call<Mail> call, @NonNull Throwable t) {
-                if(t.getMessage() != null) {
-                    Log.e("Mail", "Mail cannot be sent, Error: " + t.getMessage());
-                }
+                System.out.println(t.getMessage());
             }
         });
     }
@@ -97,7 +83,7 @@ public class MailAPI {
                                    @NonNull Response<List<Mail>> response) {
                 //action failed scenario
                 if (!response.isSuccessful()) {
-                    Log.e("Mail", "Error: can't get all mails. " + response.message());
+                    System.out.println(response.message());
                     return;
                 }
                 executor.execute(() -> {
@@ -110,7 +96,7 @@ public class MailAPI {
 
             @Override
             public void onFailure(@NonNull Call<List<Mail>> call, @NonNull Throwable t) {
-                Log.e("Mail", "Error: can't get all mails. " + t.getMessage());
+                System.out.println(t.getMessage());
             }
         });
     }
@@ -133,7 +119,7 @@ public class MailAPI {
                                    @NonNull Response<List<Mail>> response) {
                 //action failed scenario
                 if (!response.isSuccessful()) {
-                    Log.e("Mail", "Error: can't get advanced mails. " + response.message());
+                    System.out.println(response.message());
                     return;
                 }
                 executor.execute(() -> mailData.postValue(response.body()));
@@ -170,12 +156,12 @@ public class MailAPI {
 
             @Override
             public void onFailure(@NonNull Call<List<Mail>> call, @NonNull Throwable t) {
-                Log.e("Mail", "Error: can't get mails for label. " + t.getMessage());
+                System.out.println(t.getMessage());
             }
         });
     }
 
-    public void getMailById(Token token, String id) {
+    public void getMailById(Token token, int id) {
         Call<EnhancedMail> call = webServiceAPI.getMailById(token.authHeader(), id);
         call.enqueue(new Callback<>() {
             @Override
@@ -191,7 +177,7 @@ public class MailAPI {
 
             @Override
             public void onFailure(@NonNull Call<EnhancedMail> call, @NonNull Throwable t) {
-                Log.e("Mail", "Error: can't get mail by id. " + t.getMessage());
+                System.out.println(t.getMessage());
             }
         });
     }
@@ -216,7 +202,7 @@ public class MailAPI {
         });
     }
 
-    public void deleteMail(Token token, String id) {
+    public void deleteMail(Token token, int id) {
         Call<Void> call = webServiceAPI.deleteMail(token.authHeader(), id);
         call.enqueue(new Callback<>() {
             @Override
@@ -237,12 +223,12 @@ public class MailAPI {
 
             @Override
             public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
-                Log.e("Mail", "Error: can't delete mail. " + t.getMessage());
+                System.out.println(t.getMessage());
             }
         });
     }
 
-    public void searchMails(Token token, String query, String labelId) {
+    public void searchMails(Token token, String query, Integer labelId) {
         Call<List<Mail>> call = webServiceAPI.searchMails(token.authHeader(), query, labelId);
         call.enqueue(new Callback<>() {
             @Override
@@ -258,7 +244,7 @@ public class MailAPI {
 
             @Override
             public void onFailure(@NonNull Call<List<Mail>> call, @NonNull Throwable t) {
-                Log.e("Mail", "Error: couldn't search mails. " + t.getMessage());
+                System.out.println(t.getMessage());
             }
         });
     }
@@ -284,12 +270,12 @@ public class MailAPI {
 
             @Override
             public void onFailure(@NonNull Call<Mail> call, @NonNull Throwable t) {
-                Log.e("Mail", "Error: couldn't set read status. " + t.getMessage());
+                System.out.println(t.getMessage());
             }
         });
     }
 
-    public void markAsSpam(Token token, String id) {
+    public void markAsSpam(Token token, int id) {
         Call<Void> call = webServiceAPI.markAsSpam(token.authHeader(), id);
         call.enqueue(new Callback<>() {
             @Override
@@ -302,7 +288,7 @@ public class MailAPI {
                 executor.execute(() -> {
                     List<Mail> mails = mailData.getValue() != null ? mailData.getValue() : new ArrayList<>();
                     for (Mail mail : mails) {
-                        if (mail.getId().equals(id)) {
+                        if (mail.getId() == id) {
                             mail.setIsSpam(true);
                             mailDao.update(mail);
                         }
@@ -318,7 +304,7 @@ public class MailAPI {
         });
     }
 
-    public void unmarkAsSpam(Token token, String id) {
+    public void unmarkAsSpam(Token token, int id) {
         Call<Void> call = webServiceAPI.unmarkAsSpam(token.authHeader(), id);
         call.enqueue(new Callback<>() {
             @Override
@@ -331,7 +317,7 @@ public class MailAPI {
                 executor.execute(() -> {
                     List<Mail> mails = mailData.getValue() != null ? mailData.getValue() : new ArrayList<>();
                     for (Mail mail : mails) {
-                        if (mail.getId().equals(id)) {
+                        if (mail.getId() == id) {
                             mail.setIsSpam(false);
                             mailDao.update(mail);
                         }
@@ -347,7 +333,7 @@ public class MailAPI {
         });
     }
 
-    public void markAsFavorite(Token token, String id) {
+    public void markAsFavorite(Token token, int id) {
         Call<Void> call = webServiceAPI.markAsFavorite(token.authHeader(), id);
         call.enqueue(new Callback<>() {
             @Override
@@ -360,7 +346,7 @@ public class MailAPI {
                 executor.execute(() -> {
                     List<Mail> mails = mailData.getValue() != null ? mailData.getValue() : new ArrayList<>();
                     for (Mail mail : mails) {
-                        if (mail.getId().equals(id)) {
+                        if (mail.getId() == id) {
                             mail.setIsFavorite(true);
                             mailDao.update(mail);
                         }
@@ -376,7 +362,7 @@ public class MailAPI {
         });
     }
 
-    public void unmarkAsFavorite(Token token, String id) {
+    public void unmarkAsFavorite(Token token, int id) {
         Call<Void> call = webServiceAPI.unmarkAsFavorite(token.authHeader(), id);
         call.enqueue(new Callback<>() {
             @Override
