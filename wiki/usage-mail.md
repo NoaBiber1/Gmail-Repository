@@ -108,11 +108,10 @@ Flags an email as spam, moving it to the "Spam" folder, it can also be unmarked.
 
 #### Add A New Label:
 in the left pane look for this button:
-<img width="129" height="131" alt="image" src="https://github.com/user-attachments/assets/95653922-e3cb-4a45-88a3-2acad6987132" />
+<img width="212" height="89" alt="image" src="https://github.com/user-attachments/assets/40db25d2-d2aa-4916-af5a-68fbd467db47" />
 
 Add a new label for future mail assignments.
 
-#TODO:
 #### Assign Label / Remove Assignment To Mail:
 ![image](https://github.com/user-attachments/assets/43cd6cad-a3b6-489f-aaf5-787b85de8ba3) 
 ![image](https://github.com/user-attachments/assets/77537e96-ba04-49dd-98af-ce41a4e16544)
