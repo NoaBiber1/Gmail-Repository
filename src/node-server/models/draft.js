@@ -8,7 +8,6 @@ const draftSchema = new mongoose.Schema({
   time: { type: Date, default: Date.now }
 });
 
-// שמירה על id במקום _id, מחיקת __v
 draftSchema.set('toJSON', {
   virtuals: true,
   versionKey: false,

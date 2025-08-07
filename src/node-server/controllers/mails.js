@@ -122,7 +122,7 @@ exports.getEnhancedMailById = async (req, res) => {
   const receiverUser = await User.findById(mail.receiver);
 
   const enriched = {
-  ...mail.toJSON(), // ✅ זה מפעיל את ההמרה שהגדרת ב־mailSchema
+  ...mail.toJSON(),
   senderEmail: senderUser?.username || null,
   receiverEmail: receiverUser?.username || null,
   senderName: senderUser?.name || null,

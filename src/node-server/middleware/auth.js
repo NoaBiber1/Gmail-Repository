@@ -11,13 +11,11 @@ async function authenticateToken(req, res, next) {
   if (!token) return res.sendStatus(401);
 
   try {
-    // בדיקה האם הטוקן נמצא בטבלת ה־tokens (אם כן – הוא מבוטל)
     const tokenExists = await Token.findOne({ token });
     if (tokenExists) return res.status(403).json({ error: 'Token is invalidated' });
 
-    // אימות הטוקן
     const user = jwt.verify(token, SECRET_KEY);
-    req.user = user; // שמירת פרטי המשתמש ב־req
+    req.user = user;
     next();
   } catch (err) {
     res.status(403).json({ error: 'Invalid token' });

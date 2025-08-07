@@ -5,7 +5,6 @@ const labelSchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }
 });
 
-// הפיכת _id ל-id והסרת __v
 labelSchema.set('toJSON', {
   virtuals: true,
   versionKey: false,
