@@ -153,6 +153,7 @@ public class MailListActivity extends AppCompatActivity {
                 break;
 
             case "favorites":
+                query.setFolder(null);
                 query.setIsFavorite(true);
                 query.setReceiver(userId);
                 break;
@@ -161,10 +162,9 @@ public class MailListActivity extends AppCompatActivity {
                 query.setFolder(folder);
                 query.setReceiver(userId);
                 break;
-        }
-
-        mailViewModel.getAllMails(token, query);
+        } mailViewModel.getAllMails(token, query);
     }
+
 
 
 
