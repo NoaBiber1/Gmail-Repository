@@ -67,7 +67,7 @@ public class ComposeMailActivity extends AppCompatActivity {
         }
 
         btnClose.setOnClickListener(v -> {
-            String to = editTextTo.getText().toString().trim();
+           /* String to = editTextTo.getText().toString().trim();
             String subject = editTextSubject.getText().toString().trim();
             String body = editTextBody.getText().toString().trim();
 
@@ -75,7 +75,7 @@ public class ComposeMailActivity extends AppCompatActivity {
             Draft draft = new Draft("", subject, body, "", userId, System.currentTimeMillis());
 
             draftViewModel.createDraft(draft, token);
-            Toast.makeText(this, "Draft saved", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Draft saved", Toast.LENGTH_SHORT).show();*/
             finish();
         });
 
