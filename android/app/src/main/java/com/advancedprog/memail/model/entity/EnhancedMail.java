@@ -24,6 +24,14 @@ public class EnhancedMail extends Mail implements Serializable {
         this.receiverName = receiverName;
     }
 
+    public EnhancedMail(EnhancedMail mail) {
+        super(mail);
+        this.senderEmail = mail.getSenderEmail();
+        this.receiverEmail = mail.getReceiverEmail();
+        this.senderName = mail.getSenderName();
+        this.receiverName = mail.getReceiverName();
+    }
+
     public String getSenderEmail() {
         return senderEmail;
     }

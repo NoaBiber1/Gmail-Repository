@@ -1,6 +1,7 @@
 package com.advancedprog.memail.model.route;
 
 import com.advancedprog.memail.model.entity.Label;
+import com.advancedprog.memail.model.entity.Mail;
 
 import java.util.List;
 import java.util.Map;
@@ -38,7 +39,7 @@ public interface LabelRoute {
 
     //Assign mail to label
     @POST("labels/{id}/labels")
-    Call<Void> addLabelToMail(@Path("id") String mailId, @Body Label label, @Header("Authorization") String token);
+    Call<Void> addLabelToMail(@Path("id") String mailId, @Body String labelId, @Header("Authorization") String token);
 
     //Remove label from mail
     @DELETE("labels/{id}/labels/{labelId}")
