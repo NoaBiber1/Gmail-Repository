@@ -63,8 +63,9 @@ public class MailListActivity extends AppCompatActivity {
         ImageButton refreshButton = findViewById(R.id.buttonRefresh);
         refreshButton.setOnClickListener(v -> {
             Log.d("MAIL_REFRESH", "Manual refresh triggered");
-            mailViewModel.getAllMails(token, q);
+            loadMailsByFolder(userId, "inbox");
         });
+
 
         // Observe mails
         mailViewModel.getAll().observe(this, mails -> {
