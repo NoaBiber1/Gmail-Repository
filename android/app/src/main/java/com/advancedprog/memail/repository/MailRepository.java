@@ -10,12 +10,14 @@ import com.advancedprog.memail.model.entity.EnhancedMail;
 import com.advancedprog.memail.model.entity.Mail;
 import com.advancedprog.memail.model.entity.Token;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class MailRepository {
     MailDao mailDao;
     MutableLiveData<List<Mail>> mailData;
     MutableLiveData<EnhancedMail> enhancedMailData;
+    MutableLiveData<List<EnhancedMail>> enhMails;
     MailAPI mailApi;
 
     public MailRepository() {
@@ -23,7 +25,8 @@ public class MailRepository {
         this.mailDao = db.mailDao();
         this.mailData = new MutableLiveData<>();
         this.enhancedMailData = new MutableLiveData<>();
-        this.mailApi = new MailAPI(mailData, enhancedMailData, mailDao);
+        this.enhMails = new MutableLiveData<>();
+        this.mailApi = new MailAPI(mailData, enhancedMailData, enhMails, mailDao);
     }
 
     public LiveData<List<Mail>> getAll() {
@@ -34,6 +37,9 @@ public class MailRepository {
         return enhancedMailData;
     }
 
+    public LiveData<List<EnhancedMail>> getAllEnhanced() {
+        return this.enhMails;
+    }
     public void sendMail(Token token, Mail mail) {
         mailApi.sendMail(token, mail);
     }
@@ -97,4 +103,10 @@ public class MailRepository {
         mailApi.getFavoriteMails(token);
     }
 
+    public void findEnhancedList(List<Token> tokens, List<String> ids) {
+        enhMails.postValue(new ArrayList<>());
+        for(int i = 0; i < ids.size(); i++) {
+            getMailById(tokens.get(i), ids.get(i));
+        }
+    }
 }

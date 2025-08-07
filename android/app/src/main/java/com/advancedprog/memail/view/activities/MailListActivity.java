@@ -25,6 +25,7 @@ import com.advancedprog.memail.viewmodel.MailViewModel;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class MailListActivity extends AppCompatActivity {
 
@@ -63,7 +64,16 @@ public class MailListActivity extends AppCompatActivity {
         // Observe mails
         mailViewModel.getAll().observe(this, mails -> {
             if (mails != null) {
-                adapter.setMails(mails);
+                List<Token> tokens = new ArrayList<>();
+                List<String> ids = new ArrayList<>();
+                for(Mail mail : mails) {
+                    tokens.add(token);
+                    ids.add(mail.getId());
+                }
+                mailViewModel.findEnhancedList(tokens, ids);
+                mailViewModel.getAllEnhanced().observe(this, enhMails -> {
+                    adapter.setMails(enhMails);
+                });
             }
         });
 

@@ -5,11 +5,12 @@ import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
+import java.io.Serializable;
 import java.util.Date;
 
 
 @Entity
-public class Mail {
+public class Mail implements Serializable {
     @PrimaryKey
     @NonNull
     private final String id;

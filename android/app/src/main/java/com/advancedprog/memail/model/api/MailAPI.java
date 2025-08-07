@@ -25,14 +25,17 @@ import retrofit2.Response;
 public class MailAPI {
     private final MutableLiveData<List<Mail>> mailData;
     private final MutableLiveData<EnhancedMail> enhancedMailData;
+    private final MutableLiveData<List<EnhancedMail>> enhMails;
     private final MailDao mailDao;
     private final MailRoute webServiceAPI;
     private final Executor executor;
 
     public MailAPI(MutableLiveData<List<Mail>> mailData,
-                   MutableLiveData<EnhancedMail> enhancedMailData, MailDao mailDao) {
+                   MutableLiveData<EnhancedMail> enhancedMailData,
+                   MutableLiveData<List<EnhancedMail>> enhMails, MailDao mailDao) {
         this.mailData = mailData;
         this.enhancedMailData = enhancedMailData;
+        this.enhMails = enhMails;
         this.mailDao = mailDao;
         this.webServiceAPI = MeMailApplication.getRetrofit().create(MailRoute.class);
         this.executor = MeMailApplication.getExecutor();
@@ -186,7 +189,15 @@ public class MailAPI {
                     System.out.println(response.message());
                     return;
                 }
-                executor.execute(() -> enhancedMailData.postValue(response.body()));
+                executor.execute(() -> {
+                    List<EnhancedMail> updatedList = enhMails.getValue();
+                    if(updatedList == null) {
+                        return;
+                    }
+                    updatedList.add(response.body());
+                    enhancedMailData.postValue(response.body());
+                    enhMails.postValue(updatedList);
+                });
             }
 
             @Override
