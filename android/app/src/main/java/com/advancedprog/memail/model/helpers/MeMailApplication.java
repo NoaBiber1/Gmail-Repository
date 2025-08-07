@@ -1,7 +1,9 @@
-package com.advancedprog.memail;
+package com.advancedprog.memail.model.helpers;
 
 import android.app.Application;
 import android.content.Context;
+
+import com.advancedprog.memail.R;
 
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;

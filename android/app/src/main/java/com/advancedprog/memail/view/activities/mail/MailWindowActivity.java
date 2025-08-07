@@ -1,4 +1,4 @@
-package com.advancedprog.memail.view;
+package com.advancedprog.memail.view.activities.mail;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -17,8 +17,6 @@ import com.advancedprog.memail.model.entity.Label;
 import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.viewmodel.LabelViewModel;
 import com.advancedprog.memail.viewmodel.MailViewModel;
-
-import java.util.List;
 
 public class MailWindowActivity extends AppCompatActivity {
     private MailViewModel mvm;

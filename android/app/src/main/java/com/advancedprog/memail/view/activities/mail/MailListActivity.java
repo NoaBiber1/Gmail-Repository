@@ -1,4 +1,4 @@
-package com.advancedprog.memail.view.activities;
+package com.advancedprog.memail.view.activities.mail;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -20,7 +20,7 @@ import com.advancedprog.memail.R;
 import com.advancedprog.memail.adapters.MailListAdapter;
 import com.advancedprog.memail.model.entity.Mail;
 import com.advancedprog.memail.model.entity.Token;
-import com.advancedprog.memail.view.ComposeMailActivity;
+import com.advancedprog.memail.view.activities.login.EnterMailActivity;
 import com.advancedprog.memail.viewmodel.MailViewModel;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 

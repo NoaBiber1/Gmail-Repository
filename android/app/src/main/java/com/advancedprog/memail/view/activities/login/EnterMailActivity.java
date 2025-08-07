@@ -1,4 +1,4 @@
-package com.advancedprog.memail.view.activities;
+package com.advancedprog.memail.view.activities.login;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -10,6 +10,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.advancedprog.memail.R;
+import com.advancedprog.memail.view.activities.register.EnterNameActivity;
 
 
 public class EnterMailActivity extends AppCompatActivity {

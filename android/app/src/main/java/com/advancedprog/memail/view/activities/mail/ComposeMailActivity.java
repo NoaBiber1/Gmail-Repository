@@ -1,4 +1,4 @@
-package com.advancedprog.memail.view;
+package com.advancedprog.memail.view.activities.mail;
 
 import android.content.Intent;
 import android.net.Uri;
@@ -8,8 +8,6 @@ import android.widget.ImageButton;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.advancedprog.memail.R;
-import com.advancedprog.memail.model.entity.Draft;
-import com.advancedprog.memail.viewmodel.DraftViewModel;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import androidx.lifecycle.ViewModelProvider;
@@ -18,7 +16,6 @@ import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.model.entity.Mail;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 public class ComposeMailActivity extends AppCompatActivity {

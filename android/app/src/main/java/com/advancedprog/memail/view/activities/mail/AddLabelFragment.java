@@ -1,4 +1,4 @@
-package com.advancedprog.memail.view.activities;
+package com.advancedprog.memail.view.activities.mail;
 
 import android.os.Bundle;
 import android.util.Log;

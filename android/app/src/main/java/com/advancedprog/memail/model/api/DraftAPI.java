@@ -3,7 +3,7 @@ package com.advancedprog.memail.model.api;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.MutableLiveData;
 
-import com.advancedprog.memail.MeMailApplication;
+import com.advancedprog.memail.model.helpers.MeMailApplication;
 import com.advancedprog.memail.model.dao.DraftDao;
 import com.advancedprog.memail.model.entity.Draft;
 import com.advancedprog.memail.model.entity.Token;

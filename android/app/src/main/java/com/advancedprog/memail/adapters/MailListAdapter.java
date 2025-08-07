@@ -23,7 +23,7 @@ import com.advancedprog.memail.R;
 import com.advancedprog.memail.model.entity.EnhancedMail;
 import com.advancedprog.memail.model.entity.Mail;
 import com.advancedprog.memail.model.entity.Token;
-import com.advancedprog.memail.view.MailWindowActivity;
+import com.advancedprog.memail.view.activities.mail.MailWindowActivity;
 import com.advancedprog.memail.viewmodel.MailViewModel;
 
 import java.util.List;

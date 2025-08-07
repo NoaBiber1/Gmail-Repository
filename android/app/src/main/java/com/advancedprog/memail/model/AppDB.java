@@ -5,7 +5,7 @@ import androidx.room.Room;
 import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
 
-import com.advancedprog.memail.MeMailApplication;
+import com.advancedprog.memail.model.helpers.MeMailApplication;
 import com.advancedprog.memail.model.dao.DraftDao;
 import com.advancedprog.memail.model.dao.LabelDao;
 import com.advancedprog.memail.model.dao.MailDao;

@@ -1,4 +1,4 @@
-package com.advancedprog.memail.view.activities;
+package com.advancedprog.memail.view.activities.login;
 
 import android.content.Context;
 import android.content.Intent;
@@ -15,6 +15,7 @@ import com.advancedprog.memail.R;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.advancedprog.memail.model.entity.User;
+import com.advancedprog.memail.view.activities.mail.MailListActivity;
 import com.advancedprog.memail.viewmodel.TokenViewModel;
 
 public class EnterPasswordActivity extends AppCompatActivity {
