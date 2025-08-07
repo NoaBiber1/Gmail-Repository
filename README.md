@@ -297,10 +297,3 @@ This window also contains a *log out button*.
 ![image](https://github.com/user-attachments/assets/77f6ad5c-6041-465a-a178-2fef80a11feb)
 
 Located in the right corner window.
-
-#### Drafts handling:
-<img width="107" height="206" alt="image" src="https://github.com/user-attachments/assets/806bf3c6-8eed-4ed0-8e0d-1fd5fbcde349" />
-
-When a user starts composing an email and leaves the window, the email is saved as a draft.
-Later, the user can continue writing and finish the email, or alternatively delete the draft.
-
