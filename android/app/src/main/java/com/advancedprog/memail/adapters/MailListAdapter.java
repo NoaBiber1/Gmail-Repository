@@ -29,12 +29,16 @@ public class MailListAdapter extends RecyclerView.Adapter<MailListAdapter.MailVi
 
     private Context context;
     private List<Mail> mails;
+    private Mail query;
     private final Token token;
+    private MailViewModel mvm;
 
-    public MailListAdapter(Context context, List<Mail> mails, Token token) {
+    public MailListAdapter(Context context, List<Mail> mails, Mail query, Token token, MailViewModel mvm) {
         this.context = context;
         this.mails = mails;
+        this.query = query;
         this.token = token;
+        this.mvm = mvm;
     }
 
     @NonNull
@@ -47,7 +51,6 @@ public class MailListAdapter extends RecyclerView.Adapter<MailListAdapter.MailVi
 
     @Override
     public void onBindViewHolder(@NonNull MailViewHolder holder, int position) {
-        MailViewModel mvm = new MailViewModel();
         Mail mail = mails.get(position);
         holder.itemView.setOnClickListener(v -> {
             Intent i = new Intent(context, MailWindowActivity.class);
@@ -69,7 +72,10 @@ public class MailListAdapter extends RecyclerView.Adapter<MailListAdapter.MailVi
                 mvm.markAsFavorite(token, mail.getId());
             }
         });
-        holder.delete.setOnClickListener(v -> mvm.deleteMail(token, mail.getId()));
+        holder.delete.setOnClickListener(v -> {
+            mvm.deleteMail(token, mail.getId());
+            mvm.getAllMails(token, query);
+        });
         holder.markUnread.setOnClickListener(v -> mvm.setReadStatus(token, mail));
         holder.spam.setOnClickListener(v -> {
             if(mail.getIsSpam()) {
@@ -77,6 +83,7 @@ public class MailListAdapter extends RecyclerView.Adapter<MailListAdapter.MailVi
             } else {
                 mvm.markAsSpam(token, mail.getId());
             }
+            mvm.getAllMails(token, query);
         });
     }
 

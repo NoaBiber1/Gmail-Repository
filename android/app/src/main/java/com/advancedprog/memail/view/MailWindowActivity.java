@@ -55,8 +55,8 @@ public class MailWindowActivity extends AppCompatActivity {
     private void setBottomBtnsOnClick() {
         Button reply = findViewById(R.id.btn_reply);
         Button fwd = findViewById(R.id.btn_forward);
-        String divider = "-----------------------------------\n";
-        String fwdDivider = "---------Forwarded Message---------\n";
+        String divider = "-----------------------------------\n\n";
+        String fwdDivider = "---------Forwarded Message---------\n\n";
 
         reply.setOnClickListener(v -> {
             Intent intent = new Intent(this, ComposeMailActivity.class);
@@ -64,9 +64,10 @@ public class MailWindowActivity extends AppCompatActivity {
             if(mail == null) {
                 return;
             }
+            intent.putExtras(getIntent());
             intent.putExtra("receiver", mail.getSenderEmail());
             intent.putExtra("title", "Re: " + mail.getTitle());
-            intent.putExtra("content", divider + mail.getContent());
+            intent.putExtra("content", divider + mail.getContent() + "\n\n" + divider);
             startActivity(intent);
         });
 
@@ -76,8 +77,9 @@ public class MailWindowActivity extends AppCompatActivity {
             if(mail == null) {
                 return;
             }
+            intent.putExtras(getIntent());
             intent.putExtra("title", "Fwd: " + mail.getTitle());
-            intent.putExtra("content", fwdDivider + mail.getContent());
+            intent.putExtra("content", fwdDivider + mail.getContent() + "\n\n" + divider);
             startActivity(intent);
         });
     }
