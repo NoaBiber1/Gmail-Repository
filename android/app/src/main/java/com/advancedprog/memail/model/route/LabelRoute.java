@@ -3,6 +3,7 @@ package com.advancedprog.memail.model.route;
 import com.advancedprog.memail.model.entity.Label;
 
 import java.util.List;
+import java.util.Map;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -21,25 +22,25 @@ public interface LabelRoute {
 
     //Get a label by ID
     @GET("labels/{id}")
-    Call<Label> getLabelById(@Path("id") int id, @Header("Authorization") String token);
+    Call<Label> getLabelById(@Path("id") String id, @Header("Authorization") String token);
 
     //Create a new label
-    @POST("labels/")
-    Call<Label> createLabel(@Body Label label, @Header("Authorization") String token);
+    @POST("labels")
+    Call<Label> createLabel(@Body Map<String, String> body, @Header("Authorization") String authHeader);
 
     //Update label
     @PATCH("labels/{id}")
-    Call<Label> updateLabel(@Path("id") int id, @Body Label label, @Header("Authorization") String token);
+    Call<Label> updateLabel(@Path("id") String id, @Body Label label, @Header("Authorization") String token);
 
     //Delete label
     @DELETE("labels/{id}")
-    Call<Void> deleteLabel(@Path("id") int id, @Header("Authorization") String token);
+    Call<Void> deleteLabel(@Path("id") String id, @Header("Authorization") String token);
 
     //Assign mail to label
     @POST("labels/{id}/labels")
-    Call<Void> addLabelToMail(@Path("id") int mailId, @Body Label label, @Header("Authorization") String token);
+    Call<Void> addLabelToMail(@Path("id") String mailId, @Body Label label, @Header("Authorization") String token);
 
     //Remove label from mail
     @DELETE("labels/{id}/labels/{labelId}")
-    Call<Void> removeLabelFromMail(@Path("id") int mailId, @Path("labelId") int labelId, @Header("Authorization") String token);
+    Call<Void> removeLabelFromMail(@Path("id") String mailId, @Path("labelId") String labelId, @Header("Authorization") String token);
 }

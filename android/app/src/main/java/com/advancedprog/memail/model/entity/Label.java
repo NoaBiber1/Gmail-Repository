@@ -1,33 +1,43 @@
 package com.advancedprog.memail.model.entity;
 
+import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
 @Entity
 public class Label {
+
     @PrimaryKey
-    private final int id;
+    @NonNull
+    private String id;
 
     private String name;
 
-    private final int userId;
+    private String userId;
 
-    public Label(int id, String name, int userId){
-        this.id = id;
-        this.name = name;
-        this.userId = userId;
+    // --- Getters & Setters ---
+
+    public String getId() {
+        return id;
     }
 
-    public int getId() {
-        return id;
+    public void setId(String id) {
+        this.id = id;
     }
 
     public String getName() {
         return name;
     }
 
-    public int getUserId() {
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getUserId() {
         return userId;
     }
 
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
 }

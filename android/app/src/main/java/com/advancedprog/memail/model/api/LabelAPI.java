@@ -1,5 +1,7 @@
 package com.advancedprog.memail.model.api;
 
+import android.util.Log;
+
 import androidx.lifecycle.MutableLiveData;
 
 import com.advancedprog.memail.MeMailApplication;
@@ -8,13 +10,16 @@ import com.advancedprog.memail.model.entity.Label;
 import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.model.route.LabelRoute;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.Executor;
 
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 import retrofit2.Retrofit;
+import java.util.concurrent.Executors;
 
 public class LabelAPI {
     private final LabelDao dao;
@@ -28,29 +33,36 @@ public class LabelAPI {
         this.executor = MeMailApplication.getExecutor();
     }
 
-    public void getAllLabels(int userId, Token token) {
-        Call<List<Label>> call = webServiceAPI.getAllLabels(token.authHeader());
-        call.enqueue(new Callback<>() {
+    public void getAllLabels(String userId, Token token) {
+        Call<List<Label>> call = webServiceAPI.getAllLabels(token.getAccessToken());
+
+        call.enqueue(new Callback<List<Label>>() {
             @Override
             public void onResponse(Call<List<Label>> call, Response<List<Label>> response) {
-                if (!response.isSuccessful() || response.body() == null) {
-                    System.out.println(response.message());
-                    return;
+                if (response.isSuccessful() && response.body() != null) {
+                    List<Label> labels = response.body();
+
+                    // Convert userId (ObjectId) to String if needed
+                   /*  for (Label label : labels) {
+                        label.setUserId(label.getUserId().toString()); // <== זה קריטי
+                    }*/
+
+                    // Save to Room
+                    Executors.newSingleThreadExecutor().execute(() -> {
+                        dao.deleteAll(); // או delete by userId
+                        dao.insertList(labels);
+                    });
                 }
-                executor.execute(() -> {
-                    dao.deleteAll();
-                    dao.insertList(response.body());
-                });
             }
 
             @Override
             public void onFailure(Call<List<Label>> call, Throwable t) {
-                System.out.println(t.getMessage());
+                Log.e("LabelAPI", "Failed to fetch labels", t);
             }
         });
     }
 
-    public void getLabelById(int labelId, MutableLiveData<Label> labelData, Token token) {
+    public void getLabelById(String labelId, MutableLiveData<Label> labelData, Token token) {
         Call<Label> call = webServiceAPI.getLabelById(labelId, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override
@@ -69,26 +81,46 @@ public class LabelAPI {
         });
     }
 
-    public void createLabel(Label label, int userId, Token token) {
-        Call<Label> call = webServiceAPI.createLabel(label, token.authHeader());
-        call.enqueue(new Callback<>() {
+    public interface LabelCreateCallback {
+        void onComplete(boolean success);
+    }
+
+    public void createLabel(String name, Token token, LabelCreateCallback callback) {
+        Log.i("LabelAPI", "createLabel called with name: " + name);
+        Log.i("LabelAPI", "Token header: " + token.authHeader());
+
+        Map<String, String> body = new HashMap<>();
+        body.put("name", name);
+
+        Call<Label> call = webServiceAPI.createLabel(body, token.authHeader());
+        Log.i("LabelAPI", "Call created, enqueueing...");
+
+        call.enqueue(new Callback<Label>() {
             @Override
             public void onResponse(Call<Label> call, Response<Label> response) {
+                Log.i("LabelAPI", "onResponse called, success=" + response.isSuccessful());
                 if (!response.isSuccessful() || response.body() == null) {
-                    System.out.println(response.message());
+                    Log.e("LabelAPI", "Label creation failed: " + response.message());
+                    callback.onComplete(false);
                     return;
                 }
-                executor.execute(() -> dao.insert(response.body()));
+                callback.onComplete(true);
+
+                executor.execute(() -> {
+                    dao.insert(response.body());
+                    Log.i("LabelAPI", "Label inserted in DB: " + response.body().getName());
+                });
             }
 
             @Override
             public void onFailure(Call<Label> call, Throwable t) {
-                System.out.println(t.getMessage());
+                Log.e("LabelAPI", "CreateLabel failed", t);
+                callback.onComplete(false);
             }
         });
     }
 
-    public void updateLabel(int labelId, Label label, int userId, Token token) {
+    public void updateLabel(String labelId, Label label, String userId, Token token) {
         Call<Label> call = webServiceAPI.updateLabel(labelId, label, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override
@@ -107,7 +139,7 @@ public class LabelAPI {
         });
     }
 
-    public void deleteLabel(int labelId, int userId, Token token) {
+    public void deleteLabel(String labelId, String userId, Token token) {
         Call<Void> call = webServiceAPI.deleteLabel(labelId, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override

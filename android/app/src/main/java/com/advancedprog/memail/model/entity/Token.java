@@ -1,22 +1,34 @@
 package com.advancedprog.memail.model.entity;
 
+import androidx.annotation.NonNull;
 import androidx.room.Entity;
+import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
+
+import com.google.gson.annotations.SerializedName;
 
 import java.io.Serializable;
 
 @Entity
 public class Token implements Serializable {
-    @PrimaryKey(autoGenerate = true)
-    private int id;
+    @PrimaryKey
+    @NonNull
+    private String id;
     //"Bearer + actual bearer token (this is the server's token requests template)
-    private final String accessToken;
+    @SerializedName("token")
+    private String accessToken;
     //token owner id
-    private final int ownerId;
+    private String ownerId;
     //each token in our program expires after 1 hour
-    private final long expiresAt;
+    private long expiresAt;
 
-    public Token(int id, String accessToken, int ownerId, long expiresAt) {
+    @Ignore
+    public Token() {
+        this.id = "";
+    }
+
+    public Token(@NonNull String id, String accessToken, String ownerId, long expiresAt)
+    {
         this.id = id;
         this.accessToken = accessToken;
         this.ownerId = ownerId;
@@ -24,14 +36,16 @@ public class Token implements Serializable {
     }
 
     //Copy constructor without expiration time
+    @Ignore
     public Token(Token t, long expiresAt) {
-        this.id = t.id;
+        this.id = t.getId();
         this.accessToken = t.accessToken;
         this.ownerId = t.ownerId;
         this.expiresAt = expiresAt;
     }
 
-    public int getId() {
+    @NonNull
+    public String getId() {
         return id;
     }
 
@@ -39,7 +53,7 @@ public class Token implements Serializable {
         return accessToken;
     }
 
-    public int getOwnerId() {
+    public String getOwnerId() {
         return ownerId;
     }
 
@@ -56,4 +70,31 @@ public class Token implements Serializable {
     public String authHeader() {
         return "Bearer " + accessToken;
     }
+
+    public void setId(@NonNull String id) {
+        this.id = id;
+    }
+
+    public void setAccessToken(String accessToken) {
+        this.accessToken = accessToken;
+    }
+
+    public void setOwnerId(String ownerId) {
+        this.ownerId = ownerId;
+    }
+
+    public void setExpiresAt(long expiresAt) {
+        this.expiresAt = expiresAt;
+    }
+    @Override
+    public String toString() {
+        return "Token{" +
+                "id=" + id +
+                ", accessToken='" + accessToken + '\'' +
+                ", ownerId=" + ownerId +
+                ", expiresAt=" + expiresAt +
+                ", isExpired=" + isExpired() +
+                '}';
+    }
+
 }

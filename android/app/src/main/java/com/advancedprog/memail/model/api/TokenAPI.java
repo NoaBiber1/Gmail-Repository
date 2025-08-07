@@ -1,5 +1,7 @@
 package com.advancedprog.memail.model.api;
 
+import android.util.Log;
+
 import androidx.annotation.NonNull;
 import androidx.lifecycle.MutableLiveData;
 
@@ -8,7 +10,10 @@ import com.advancedprog.memail.model.dao.TokenDao;
 import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.model.entity.User;
 import com.advancedprog.memail.model.route.TokenRoute;
+import com.google.gson.annotations.SerializedName;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.Executor;
 
 import retrofit2.Call;
@@ -29,15 +34,22 @@ public class TokenAPI {
     }
 
     public void login(User user) {
-        Call<String> call = webServiceAPI.login(user);
+        Map<String, String> loginData = new HashMap<>();
+        loginData.put("username", user.getUsername());
+        loginData.put("password", user.getPassword());
+
+        Call<Token> call = webServiceAPI.login(loginData);
         call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
+            public void onResponse(@NonNull Call<Token> call, @NonNull Response<Token> response) {
                 executor.execute(() -> {
                     long hourMs = 3600000;
                     long currTimeMs = System.currentTimeMillis();
                     long expiration = currTimeMs + hourMs;
-                    Token token = new Token(0, response.body(), user.getId(), expiration);
+                    if(response.body() == null) {
+                        return;
+                    }
+                    Token token = new Token(response.body().getId(), response.body().getAccessToken(), user.getId(), expiration);
                     tokenDao.deleteExpiredTokens(System.currentTimeMillis());
                     tokenDao.insert(token);
                     tokenData.postValue(token);
@@ -45,7 +57,11 @@ public class TokenAPI {
             }
 
             @Override
-            public void onFailure(@NonNull Call<String> call, @NonNull Throwable t) {
+            public void onFailure(@NonNull Call<Token> call, @NonNull Throwable t) {
+                if(t.getMessage() == null) {
+                    return;
+                }
+                Log.e("Token", t.getMessage());
             }
         });
     }
