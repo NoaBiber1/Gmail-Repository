@@ -281,7 +281,7 @@ public class MailAPI {
             public void onResponse(@NonNull Call<Mail> call, @NonNull Response<Mail> response) {
                 //action failed scenario
                 if (!response.isSuccessful()) {
-                    System.out.println(response.message());
+                    Log.e("Mail", "Error: couldn't set read status. " + response.message());
                     return;
                 }
                 executor.execute(() -> {
@@ -307,7 +307,7 @@ public class MailAPI {
             public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> response) {
                 //action failed scenario
                 if (!response.isSuccessful()) {
-                    System.out.println(response.message());
+                    Log.e("Mail", "Error: can't mark mail as spam. " + response.message());
                     return;
                 }
                 executor.execute(() -> {
@@ -324,7 +324,7 @@ public class MailAPI {
 
             @Override
             public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
-                System.out.println(t.getMessage());
+                Log.e("Mail", "Error: couldn't mark as spam. " + t.getMessage());
             }
         });
     }
@@ -336,7 +336,7 @@ public class MailAPI {
             public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> response) {
                 //action failed scenario
                 if (!response.isSuccessful()) {
-                    System.out.println(response.message());
+                    Log.e("Mail", "Error: can't unmark mail as spam. " + response.message());
                     return;
                 }
                 executor.execute(() -> {
@@ -353,7 +353,7 @@ public class MailAPI {
 
             @Override
             public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
-                System.out.println(t.getMessage());
+                Log.e("Mail", "Error: couldn't unmark as spam. " + t.getMessage());
             }
         });
     }
@@ -365,7 +365,7 @@ public class MailAPI {
             public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> response) {
                 //action failed scenario
                 if (!response.isSuccessful()) {
-                    System.out.println(response.message());
+                    Log.e("Mail", "Error: can't mark mail as favorite. " + response.message());
                     return;
                 }
                 executor.execute(() -> {
@@ -382,7 +382,7 @@ public class MailAPI {
 
             @Override
             public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
-                System.out.println(t.getMessage());
+                Log.e("Mail", "Error: couldn't mark as favorite. " + t.getMessage());
             }
         });
     }
@@ -394,13 +394,13 @@ public class MailAPI {
             public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> response) {
                 //action failed scenario
                 if (!response.isSuccessful()) {
-                    System.out.println(response.message());
+                    Log.e("Mail", "Error: can't unmark mail as favorite. " + response.message());
                     return;
                 }
                 executor.execute(() -> {
                     List<Mail> mails = mailData.getValue() != null ? mailData.getValue() : new ArrayList<>();
                     for (Mail mail : mails) {
-                        if (mail.getId() == id) {
+                        if (mail.getId().equals(id)) {
                             mail.setIsFavorite(false);
                             mailDao.update(mail);
                         }
@@ -411,7 +411,7 @@ public class MailAPI {
 
             @Override
             public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
-                System.out.println(t.getMessage());
+                Log.e("Mail", "Error: couldn't unmark as favorite. " + t.getMessage());
             }
         });
     }

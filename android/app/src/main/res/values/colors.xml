@@ -13,4 +13,5 @@
     <color name="mailItemTimeColor">#888888</color>
     <color name="mailItemContentColor">#555555</color>
     <color name="purple_500">#6200EE</color>
+    <color name="offwhite">#F2F0EF</color>
 </resources>

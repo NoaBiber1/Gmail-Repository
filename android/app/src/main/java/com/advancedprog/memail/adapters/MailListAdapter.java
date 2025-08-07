@@ -4,16 +4,19 @@ import static androidx.core.content.ContextCompat.startActivity;
 
 import android.content.Context;
 import android.content.Intent;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.text.SimpleDateFormat;
 import java.util.Locale;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.advancedprog.memail.R;
@@ -54,11 +57,21 @@ public class MailListAdapter extends RecyclerView.Adapter<MailListAdapter.MailVi
     public void onBindViewHolder(@NonNull MailViewHolder holder, int position) {
         EnhancedMail mail = mails.get(position);
         holder.itemView.setOnClickListener(v -> {
+            Log.d("Info", "read: " + mail.getIsRead() + "\nfavorite: " + mail.getIsFavorite() +
+                    "\nspam: " + mail.getIsSpam() + "\n color: " + holder.bg.getBackground());
+            EnhancedMail dummy = new EnhancedMail(mail);
+            dummy.setIsRead(false);
+            mvm.setReadStatus(token, dummy);
             Intent i = new Intent(context, MailWindowActivity.class);
             i.putExtra("token", token);
             i.putExtra("mail", mail);
             startActivity(context, i, null);
         });
+        if(mail.getIsRead()) {
+            holder.bg.setBackgroundColor(ContextCompat.getColor(context, R.color.offwhite));
+        } else {
+            holder.bg.setBackgroundColor(ContextCompat.getColor(context, R.color.white));
+        }
         holder.senderName.setText(mail.getSenderName());
         SimpleDateFormat sdf = new SimpleDateFormat("HH:mm", Locale.getDefault());
         holder.mailTime.setText(sdf.format(mail.getTime()));
@@ -68,9 +81,11 @@ public class MailListAdapter extends RecyclerView.Adapter<MailListAdapter.MailVi
             if(mail.getIsFavorite()) {
                 holder.favorite.setImageResource(R.drawable.baseline_unfavorite_24);
                 mvm.unmarkAsFavorite(token, mail.getId());
+                mvm.getAllMails(token, query);
             } else {
                 holder.favorite.setImageResource(R.drawable.baseline_favorite_24);
                 mvm.markAsFavorite(token, mail.getId());
+                mvm.getAllMails(token, query);
             }
         });
         holder.delete.setOnClickListener(v -> {
@@ -81,8 +96,10 @@ public class MailListAdapter extends RecyclerView.Adapter<MailListAdapter.MailVi
         holder.spam.setOnClickListener(v -> {
             if(mail.getIsSpam()) {
                 mvm.unmarkAsSpam(token, mail.getId());
+                mvm.getAllMails(token, query);
             } else {
                 mvm.markAsSpam(token, mail.getId());
+                mvm.getAllMails(token, query);
             }
             mvm.getAllMails(token, query);
         });
@@ -94,6 +111,7 @@ public class MailListAdapter extends RecyclerView.Adapter<MailListAdapter.MailVi
     }
 
     public static class MailViewHolder extends RecyclerView.ViewHolder {
+        LinearLayout bg;
         TextView senderName;
         TextView mailTime;
         TextView mailTitle;
@@ -105,6 +123,7 @@ public class MailListAdapter extends RecyclerView.Adapter<MailListAdapter.MailVi
 
         public MailViewHolder(@NonNull View itemView) {
             super(itemView);
+            bg = itemView.findViewById(R.id.mail_item);
             senderName = itemView.findViewById(R.id.senderName);
             mailTime = itemView.findViewById(R.id.mailTime);
             mailTitle = itemView.findViewById(R.id.mailTitle);

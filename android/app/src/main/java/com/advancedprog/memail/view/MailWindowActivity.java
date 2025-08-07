@@ -108,20 +108,21 @@ public class MailWindowActivity extends AppCompatActivity {
         markAsSpam(spam);
         //shows label menu and lets you add a label to the mail
         label.setOnClickListener(v -> {
-            List<Label> labels = lvm.getLabels(mail.getReceiver()).getValue();
-            if (labels == null) {
-                return;
-            }
-            PopupMenu menu = new PopupMenu(this, v);
-            //adds all labels to the popup menu
-            for (int i = 0; i < labels.size(); i++) {
-                menu.getMenu().add(Menu.NONE, i, i, labels.get(i).getName());
-            }
+            lvm.getLabels(mail.getReceiver()).observe(this, labels -> {
+                if (labels == null) {
+                    return;
+                }
+                PopupMenu menu = new PopupMenu(this, v);
+                //adds all labels to the popup menu
+                for (int i = 0; i < labels.size(); i++) {
+                    menu.getMenu().add(Menu.NONE, i, i, labels.get(i).getName());
+                }
 
-            menu.setOnMenuItemClickListener(item -> {
-                Label chosenLabel = labels.get(item.getItemId());
-                lvm.updateLabel(chosenLabel.getId(), chosenLabel, mail.getReceiver(), token);
-                return true;
+                menu.setOnMenuItemClickListener(item -> {
+                    Label chosenLabel = labels.get(item.getItemId());
+                    lvm.updateLabel(chosenLabel.getId(), chosenLabel, mail.getReceiver(), token);
+                    return true;
+                });
             });
         });
     }

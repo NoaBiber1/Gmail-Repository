@@ -117,6 +117,21 @@ public class Mail implements Serializable {
         this.draftId = "";
     }
 
+    public Mail(Mail mail) {
+        this.id = mail.getId();
+        this.sender = mail.getSender();
+        this.receiver = mail.getReceiver();
+        this.title = mail.getTitle();
+        this.content = mail.getContent();
+        this.time = mail.getTime();
+        this.folder = mail.getFolder();
+        this.isRead = mail.getIsRead();
+        this.isFavorite = mail.getIsFavorite();
+        this.isSpam = mail.getIsSpam();
+        this.label = mail.getLabel();
+        this.draftId = mail.getDraftId();
+    }
+
     public String getId() {
         return id;
     }
