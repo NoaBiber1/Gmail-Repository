@@ -146,7 +146,7 @@ export default function RegisterPage({ theme }) {
           <div className="darkmode-top-right"><DarkModeButton /></div>
           <ChooseAvatarCard
             theme={theme}
-            selectedAvatar={data.avatar}
+            selectedAvatar={data.avatarUrl}
             existingAvatars={avatars}
             onSelectAvatar={(value) => {
               if (value instanceof File) {

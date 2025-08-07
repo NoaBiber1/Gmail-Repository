@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="blueBtn">
+        <item name="android:backgroundTint">@color/btnBlue</item>
+        <item name="android:textColor">@color/btnBlueText</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:layout_margin">10dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">88dp</item>
+        <item name="android:elevation">2dp</item>
+    </style>
+
+    <style name="whiteBtn">
+        <item name="android:backgroundTint">@color/btnWhite</item>
+        <item name="android:textColor">@color/btnWhiteText</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:layout_margin">10dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">88dp</item>
+        <item name="android:elevation">2dp</item>
+    </style>
+
+    <style name="inputTextField">
+        <item name="android:backgroundTint">@color/inputBackgroundTint</item>
+        <item name="android:textColor">@color/inputTextColor</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:layout_margin">10dp</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <style name="inputPasswordField" parent="inputTextField">
+        <item name="android:inputType">textPassword</item>
+    </style>
+
+    <style name="loginHeader">
+        <item name="android:textSize">32sp</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:layout_marginBottom">16dp</item>
+    </style>
+
+    <style name="loginMessage">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:layout_marginBottom">16dp</item>
+    </style>
+
+    <!--Register Page assets-->
+    <style name="registerHeader">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">38dp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">25sp</item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="registerInstruction">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/gray</item>
+    </style>
+
+    <style name="logoHeader">
+        <item name="android:layout_width">201dp</item>
+        <item name="android:layout_height">96dp</item>
+        <item name="android:layout_marginTop">52dp</item>
+    </style>
+
+    <style name="nextBtn">
+        <item name="android:backgroundTint">@color/btnBlue</item>
+        <item name="android:textColor">@color/btnBlueText</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="genderTextField">
+        <item name="android:textColor">@color/gray</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:layout_width">340dp</item>
+        <item name="android:layout_height">60dp</item>
+        <item name="android:layout_marginTop">20dp</item>
+    </style>
+
+    <style name="birthdayTextField">
+        <item name="android:textColor">@color/gray</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:layout_width">100dp</item>
+        <item name="android:layout_height">60dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:layout_margin">10dp</item>
+        <item name="android:layout_weight">1</item>
+    </style>
+
+
+    <style name="mailItemSenderName">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="mailItemTime">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/mailItemTimeColor</item>
+    </style>
+
+    <style name="mailItemTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="mailItemContent">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:textColor">@color/mailItemContentColor</item>
+    </style>
+
+    <style name="labelItemName">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+</resources>

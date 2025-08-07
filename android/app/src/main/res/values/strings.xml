@@ -1,0 +1,78 @@
+<resources>
+    <string name="app_name">MeMail</string>
+    <!-- Basic server url address -->
+    <string name="BaseUrl">http://10.0.2.2:9090/api/</string>
+    <string name="next">Next</string>
+    <string name="createAccount">Create account</string>
+    <string name="enterYourEmail">Enter your email</string>
+    <string name="enterYourPassword">Enter your password</string>
+    <string name="signIn">Sign in</string>
+    <string name="signInMsg">with your MeMail account</string>
+    <string name="meMailLogo">MeMail logo</string>
+    <string name="goodToSeeYou">Good to see you!</string>
+
+    <!--Register Page strings-->
+    <string name="create_a_memail_account">Create a MeMail Account</string>
+    <string name="enter_your_name">Enter your name</string>
+    <string name="first_name">First name</string>
+    <string name="last_name_optional">Last name (optional)</string>
+    <string name="memail_s_logo">MeMail\'s logo</string>
+    <string name="basic_information">Basic information</string>
+    <string name="enter_your_birthday_and_gender">Enter your birthday and gender</string>
+    <string name="enter_your_birthday">Enter your birthday</string>
+    <string name="day">Day</string>
+    <string name="year">Year</string>
+    <string name="choose_your_memail_address">Choose your MeMail address</string>
+    <string name="create_your_unique_memail_address">Create your unique MeMail address</string>
+    <string name="create_a_memail_address">Create a MeMail address</string>
+    <string name="you_can_use_letter_numbers_periods"><![CDATA[You can use letter, numbers & periods]]></string>
+    <string name="create_a_strong_password">Create a strong password</string>
+    <string name="create_a_strong_password_with_a_mix_of_letters_numbers_and_symbols">Create a strong password with a mix of letters, numbers and symbols</string>
+    <string name="password">Password</string>
+    <string name="pass_syntax_instructions">Your password must be 8-20 characters long, contain letters and numbers, and must not contain spaces, special characters, or emoji.</string>
+    <string-array name="gender_options">
+        <item>Select your gender</item>
+        <item>Male</item>
+        <item>Female</item>
+        <item>Rather not say</item>
+    </string-array>
+    <string-array name="month_options">
+        <item>Month</item>
+        <item>January</item>
+        <item>February</item>
+        <item>March</item>
+        <item>April</item>
+        <item>May</item>
+        <item>June</item>
+        <item>July</item>
+        <item>August</item>
+        <item>September</item>
+        <item>October</item>
+        <item>November</item>
+        <item>December</item>
+    </string-array>
+    <string name="defaultSenderName">Sender Name</string>
+    <string name="defaultTime">10:00 AM</string>
+    <string name="defaultTitle">Title</string>
+    <string name="defaultContent">Content…</string>
+    <string name="defaultLabelName">Label Name</string>
+    <string name="back">back</string>
+    <string name="mark_favorite">mark favorite</string>
+    <string name="delete">delete</string>
+    <string name="mark_unread">mark unread</string>
+    <string name="mark_as_spam">mark as spam</string>
+    <string name="label">label</string>
+    <string name="reply">Reply</string>
+    <string name="forward">Forward</string>
+    <string name="loading">Loading…</string>
+    <string name="addLabelButton">New Label</string>
+    <string name="user">User</string>
+    <string name="refresh">Refresh</string>
+    <string name="menu">Menu</string>
+    <string name="search_mail">Search mail</string>
+    <string name="compose">Compose</string>
+    <string name="label_name">Label Name</string>
+    <string name="cancel">Cancel</string>
+    <string name="add">Add</string>
+    <string name="logout">Logout</string>
+</resources>

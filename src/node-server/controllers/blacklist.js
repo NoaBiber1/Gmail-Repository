@@ -15,8 +15,6 @@ exports.addToBlacklist = async (req, res) => {
     }
 };
 
-
-
 // Remove a blacklisted URL by URL (not ID)
 exports.removeFromBlacklist = async (req, res) => {
     const { url } = req.body;

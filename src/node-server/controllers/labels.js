@@ -1,148 +1,123 @@
-const labelModel = require('../models/labels'); // label handles label operations
-const userModel = require('../models/users');
-const mailModel = require('../models/mails');
+const Mail = require('../models/mails');
+const User = require('../models/users');
+const Label = require('../models/labels');
 
-exports.createLabel = (req, res) => {
+function authorizeOwnership(resource, userId, res) {
+  if (resource.userId.toString() !== userId) {
+    res.status(403).json({ error: 'Unauthorized' });
+    return false;
+  }
+  return true;
+}
+
+exports.createLabel = async (req, res) => {
   const userId = req.user.id;
   const { name } = req.body;
 
-  if (!name) return res.status(400).json({ error: 'Name is required\n' });
+  if (!name) return res.status(400).json({ error: 'Name is required' });
 
-  const user = userModel.getUserById(userId);
-  if (!user) return res.status(404).json({ error: 'User not found\n' });
+  const user = await User.findById(userId);
+  if (!user) return res.status(404).json({ error: 'User not found' });
 
-  // check if the user has the same name lable
-  const existingLabels = labelModel.getAllLabelsForUser(userId);
+  const existingLabels = await Label.find({ userId });
   const labelExists = existingLabels.some(label => label.name === name);
 
   if (labelExists) {
-    return res.status(409).json({ error: 'Label with the same name already exists for this user\n' });
+    return res.status(409).json({ error: 'Label with the same name already exists for this user' });
   }
 
-  const label = labelModel.createLabel(name, userId);
+  const label = new Label({ name, userId });
+  await label.save();
   res.status(201).location(`/api/labels/${label.id}`).json(label);
 };
 
-exports.getAllLabels = (req, res) => {
+exports.getAllLabels = async (req, res) => {
   const userId = req.user.id;
-  const user = userModel.getUserById(userId);
-  if (!user) return res.status(404).json({ error: 'User not found\n' });
+  const user = await User.findById(userId);
+  if (!user) return res.status(404).json({ error: 'User not found' });
 
-  const labels = labelModel.getAllLabelsForUser(userId);
+  const labels = await Label.find({ userId });
   res.status(200).json(labels);
 };
 
-
-// Get a label by ID
-exports.getLabelById = (req, res) => {
-    const id = Number(req.params.id);
-    const label = labelModel.getLabelById(id);
-    if (!label) {
-        return res.status(404).json({ error: 'Label not found\n' });
-    }  
-      if (!authorizeOwnership(label, req.user.id, res)) return;
-
-    res.status(200).json(label);
+exports.getLabelById = async (req, res) => {
+  const id = req.params.id;
+  const label = await Label.findById(id);
+  if (!label) return res.status(404).json({ error: 'Label not found' });
+  if (!authorizeOwnership(label, req.user.id, res)) return;
+  res.status(200).json(label);
 };
 
-// Update a label by ID
-exports.updateLabel = (req, res) => {
-    const id = Number(req.params.id);
-    const { name } = req.body;
-
-    const label = labelModel.getLabelById(id);
-    if (!label) {
-    return res.status(404).json({ error: 'Label not found\n' });
-    }
-    if (!authorizeOwnership(label, req.user.id, res)) return;
-
-    const success = labelModel.updateLabel(id, name);
-    if (!success) {
-        return res.status(404).json({ error: 'Label not found\n' }); // HTTP 404 Not Found
-    }
-    res.status(204).send(); // HTTP 204 No Content
-};
-
-//Delete a label by ID
-exports.deleteLabel = (req, res) => {
-  const id = Number(req.params.id);
-  const label = labelModel.getLabelById(id);
-  if (!label) {
-    return res.status(404).json({ error: 'Label not found\n' });
-  }
-
+exports.updateLabel = async (req, res) => {
+  const id = req.params.id;
+  const { name } = req.body;
+  const label = await Label.findById(id);
+  if (!label) return res.status(404).json({ error: 'Label not found' });
   if (!authorizeOwnership(label, req.user.id, res)) return;
 
-  const success = labelModel.deleteLabel(id);
-  if (!success) {
-    return res.status(404).json({ error: 'Failed to delete label\n' });
-  }
-
-  res.status(204).send(); //HTTP 204 No Content
+  label.name = name;
+  await label.save();
+  res.status(204).send();
 };
 
-//remove lable from mail
-exports.removeLabelFromMail = (req, res) => {
-  const mailId = Number(req.params.id);
-  const labelId = Number(req.params.labelId);
+exports.deleteLabel = async (req, res) => {
+  const id = req.params.id;
+  const label = await Label.findById(id);
+  if (!label) return res.status(404).json({ error: 'Label not found' });
+  if (!authorizeOwnership(label, req.user.id, res)) return;
 
-  const mail = mailModel.getMailById(mailId);
-  if (!mail) {
-    return res.status(404).json({ error: 'Mail not found' });
-  }
+  await Label.deleteOne({ _id: id });
+  res.status(204).send();
+};
 
-  if (mail.receiver !== req.user.id && mail.sender !== req.user.id) {
+exports.removeLabelFromMail = async (req, res) => {
+  const mailId = req.params.id;
+  const labelId = req.params.labelId;
+
+  const mail = await Mail.findById(mailId);
+  if (!mail) return res.status(404).json({ error: 'Mail not found' });
+
+  if (mail.receiver !== req.user.id && mail.sender.toString() !== req.user.id) {
     return res.status(403).json({ error: 'Not authorized' });
   }
 
-  const updatedMail = labelModel.removeLabelFromMail(mailId, labelId);
-  if (!updatedMail) {
-    return res.status(400).json({ error: 'Label not found on mail' });
-  }
+  mail.labels = mail.labels.filter(id => id.toString() !== labelId);
+  await mail.save();
 
-  res.status(200).json(updatedMail);
+  res.status(200).json(mail);
 };
 
-
-exports.addLabelToMail = (req, res) => {
+exports.addLabelToMail = async (req, res) => {
   try {
-    const mailId = Number(req.params.id);
+    const mailId = req.params.id;
     const { labelId } = req.body;
 
     if (!labelId) {
       return res.status(400).json({ error: 'labelId is required' });
     }
 
-    const mail = mailModel.getMailById(mailId);
+    const mail = await Mail.findById(mailId);
     if (!mail) {
       return res.status(404).json({ error: 'Mail not found' });
     }
 
-    if (mail.receiver !== req.user.id && mail.sender !== req.user.id) {
+    if (mail.receiver !== req.user.id && mail.sender.toString() !== req.user.id) {
       return res.status(403).json({ error: 'Not authorized to label this mail' });
     }
 
-    const label = labelModel.getLabelById(labelId);
+    const label = await Label.findById(labelId);
     if (!label) {
       return res.status(404).json({ error: 'Label not found' });
     }
 
-    const updatedMail = labelModel.addLabelToMail(mailId, labelId);
-    if (!updatedMail) {
-      return res.status(500).json({ error: 'Failed to add label to mail' });
+    if (!mail.labels.includes(labelId)) {
+      mail.labels.push(labelId);
     }
+    await mail.save();
 
-    return res.status(200).json(updatedMail);
+    return res.status(200).json(mail);
   } catch (error) {
     console.error('Error in addLabelToMail:', error);
     return res.status(500).json({ error: 'Internal server error' });
   }
 };
-
-function authorizeOwnership(resource, userId, res) {
-  if (resource.userId !== userId) {
-    res.status(403).json({ error: 'Unauthorized' });
-    return false;
-  }
-  return true;
-}
