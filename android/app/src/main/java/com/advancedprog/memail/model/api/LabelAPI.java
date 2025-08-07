@@ -4,15 +4,12 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModelProvider;
 
 import com.advancedprog.memail.MeMailApplication;
 import com.advancedprog.memail.model.dao.LabelDao;
 import com.advancedprog.memail.model.entity.Label;
-import com.advancedprog.memail.model.entity.Mail;
 import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.model.route.LabelRoute;
-import com.advancedprog.memail.viewmodel.MailViewModel;
 
 import java.util.HashMap;
 import java.util.List;
@@ -23,8 +20,6 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 import retrofit2.Retrofit;
-import retrofit2.http.Body;
-import retrofit2.http.Header;
 
 import java.util.concurrent.Executors;
 
@@ -43,27 +38,22 @@ public class LabelAPI {
     public void getAllLabels(String userId, Token token) {
         Call<List<Label>> call = webServiceAPI.getAllLabels(token.getAccessToken());
 
-        call.enqueue(new Callback<List<Label>>() {
+        call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(Call<List<Label>> call, Response<List<Label>> response) {
+            public void onResponse(@NonNull Call<List<Label>> call, @NonNull Response<List<Label>> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     List<Label> labels = response.body();
 
-                    // Convert userId (ObjectId) to String if needed
-                   /*  for (Label label : labels) {
-                        label.setUserId(label.getUserId().toString()); // <== זה קריטי
-                    }*/
-
                     // Save to Room
                     Executors.newSingleThreadExecutor().execute(() -> {
-                        dao.deleteAll(); // או delete by userId
+                        dao.deleteAll();
                         dao.insertList(labels);
                     });
                 }
             }
 
             @Override
-            public void onFailure(Call<List<Label>> call, Throwable t) {
+            public void onFailure(@NonNull Call<List<Label>> call, @NonNull Throwable t) {
                 Log.e("LabelAPI", "Failed to fetch labels", t);
             }
         });
@@ -73,7 +63,7 @@ public class LabelAPI {
         Call<Label> call = webServiceAPI.getLabelById(labelId, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(Call<Label> call, Response<Label> response) {
+            public void onResponse(@NonNull Call<Label> call, @NonNull Response<Label> response) {
                 if (!response.isSuccessful() || response.body() == null) {
                     System.out.println(response.message());
                     return;
@@ -82,7 +72,7 @@ public class LabelAPI {
             }
 
             @Override
-            public void onFailure(Call<Label> call, Throwable t) {
+            public void onFailure(@NonNull Call<Label> call, @NonNull Throwable t) {
                 System.out.println(t.getMessage());
             }
         });
@@ -93,19 +83,13 @@ public class LabelAPI {
     }
 
     public void createLabel(String name, Token token, LabelCreateCallback callback) {
-        Log.i("LabelAPI", "createLabel called with name: " + name);
-        Log.i("LabelAPI", "Token header: " + token.authHeader());
-
         Map<String, String> body = new HashMap<>();
         body.put("name", name);
 
         Call<Label> call = webServiceAPI.createLabel(body, token.authHeader());
-        Log.i("LabelAPI", "Call created, enqueueing...");
-
-        call.enqueue(new Callback<Label>() {
+        call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(Call<Label> call, Response<Label> response) {
-                Log.i("LabelAPI", "onResponse called, success=" + response.isSuccessful());
+            public void onResponse(@NonNull Call<Label> call, @NonNull Response<Label> response) {
                 if (!response.isSuccessful() || response.body() == null) {
                     Log.e("LabelAPI", "Label creation failed: " + response.message());
                     callback.onComplete(false);
@@ -113,14 +97,11 @@ public class LabelAPI {
                 }
                 callback.onComplete(true);
 
-                executor.execute(() -> {
-                    dao.insert(response.body());
-                    Log.i("LabelAPI", "Label inserted in DB: " + response.body().getName());
-                });
+                executor.execute(() -> dao.insert(response.body()));
             }
 
             @Override
-            public void onFailure(Call<Label> call, Throwable t) {
+            public void onFailure(@NonNull Call<Label> call, @NonNull Throwable t) {
                 Log.e("LabelAPI", "CreateLabel failed", t);
                 callback.onComplete(false);
             }
@@ -131,7 +112,7 @@ public class LabelAPI {
         Call<Label> call = webServiceAPI.updateLabel(labelId, label, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(Call<Label> call, Response<Label> response) {
+            public void onResponse(@NonNull Call<Label> call, @NonNull Response<Label> response) {
                 if (!response.isSuccessful() || response.body() == null) {
                     System.out.println(response.message());
                     return;
@@ -140,7 +121,7 @@ public class LabelAPI {
             }
 
             @Override
-            public void onFailure(Call<Label> call, Throwable t) {
+            public void onFailure(@NonNull Call<Label> call, @NonNull Throwable t) {
                 System.out.println(t.getMessage());
             }
         });
@@ -150,7 +131,7 @@ public class LabelAPI {
         Call<Void> call = webServiceAPI.deleteLabel(labelId, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(Call<Void> call, Response<Void> response) {
+            public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> response) {
                 if (!response.isSuccessful()) {
                     System.out.println(response.message());
                     return;
@@ -159,7 +140,7 @@ public class LabelAPI {
             }
 
             @Override
-            public void onFailure(Call<Void> call, Throwable t) {
+            public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
                 System.out.println(t.getMessage());
             }
         });

@@ -10,7 +10,6 @@ import com.advancedprog.memail.model.dao.TokenDao;
 import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.model.entity.User;
 import com.advancedprog.memail.model.route.TokenRoute;
-import com.google.gson.annotations.SerializedName;
 
 import java.util.HashMap;
 import java.util.Map;
