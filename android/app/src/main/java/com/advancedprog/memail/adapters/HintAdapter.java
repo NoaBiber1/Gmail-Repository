@@ -1,4 +1,4 @@
-package com.advancedprog.memail.view.adapters;
+package com.advancedprog.memail.adapters;
 
 import android.content.Context;
 import android.view.View;

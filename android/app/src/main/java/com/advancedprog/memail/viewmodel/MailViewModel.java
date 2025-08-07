@@ -53,7 +53,6 @@ public class MailViewModel extends ViewModel {
         mailRepository.getMailsForLabel(token, queryMail);
     }
 
-
     public void getMailById(Token token, String  id) {
         mailRepository.getMailById(token, id);
     }

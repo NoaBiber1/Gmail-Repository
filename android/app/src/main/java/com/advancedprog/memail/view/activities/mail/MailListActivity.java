@@ -9,7 +9,6 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.PopupMenu;
-import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
@@ -26,17 +25,15 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class MailListActivity extends AppCompatActivity {
 
-    private RecyclerView recyclerView;
     private MailListAdapter adapter;
     private MailViewModel mailViewModel;
-    private EditText searchInput;
-
     private Token token;
     private String userId;
-    private Mail q = new Mail();
+    private final Mail q = new Mail();
     private FrameLayout leftMenuContainer;
     private View overlayView;
 
@@ -47,11 +44,10 @@ public class MailListActivity extends AppCompatActivity {
 
         // Get token and user ID from intent
         token = (Token) getIntent().getSerializableExtra("token");
-        Log.d("TOKEN_DEBUG", "Token: " + token);
 
         userId = getIntent().getStringExtra("userId");
-        recyclerView = findViewById(R.id.recyclerViewMails);
-        searchInput = findViewById(R.id.editTextSearch);
+        RecyclerView recyclerView = findViewById(R.id.recyclerViewMails);
+        EditText searchInput = findViewById(R.id.editTextSearch);
         leftMenuContainer = findViewById(R.id.leftMenuContainer);
         overlayView = findViewById(R.id.overlayView);
 
@@ -61,10 +57,7 @@ public class MailListActivity extends AppCompatActivity {
         recyclerView.setAdapter(adapter);
 
         ImageButton refreshButton = findViewById(R.id.buttonRefresh);
-        refreshButton.setOnClickListener(v -> {
-            Log.d("MAIL_REFRESH", "Manual refresh triggered");
-            loadMailsByFolder(userId, "inbox");
-        });
+        refreshButton.setOnClickListener(v -> loadMailsByFolder(userId, "inbox"));
 
 
         // Observe mails
@@ -77,9 +70,7 @@ public class MailListActivity extends AppCompatActivity {
                     ids.add(mail.getId());
                 }
                 mailViewModel.findEnhancedList(tokens, ids);
-                mailViewModel.getAllEnhanced().observe(this, enhMails -> {
-                    adapter.setMails(enhMails);
-                });
+                mailViewModel.getAllEnhanced().observe(this, enhMails -> adapter.setMails(enhMails));
             }
         });
 
@@ -138,7 +129,7 @@ public class MailListActivity extends AppCompatActivity {
                 overlayView.setVisibility(View.VISIBLE);
             } else {
                 getSupportFragmentManager().beginTransaction()
-                        .remove(getSupportFragmentManager().findFragmentById(R.id.leftMenuContainer))
+                        .remove(Objects.requireNonNull(getSupportFragmentManager().findFragmentById(R.id.leftMenuContainer)))
                         .commit();
                 leftMenuContainer.setVisibility(View.GONE);
                 overlayView.setVisibility(View.GONE);
@@ -148,7 +139,7 @@ public class MailListActivity extends AppCompatActivity {
         // Close menu if overlay clicked
         overlayView.setOnClickListener(v -> {
             getSupportFragmentManager().beginTransaction()
-                    .remove(getSupportFragmentManager().findFragmentById(R.id.leftMenuContainer))
+                    .remove(Objects.requireNonNull(getSupportFragmentManager().findFragmentById(R.id.leftMenuContainer)))
                     .commit();
             leftMenuContainer.setVisibility(View.GONE);
             overlayView.setVisibility(View.GONE);
@@ -180,9 +171,6 @@ public class MailListActivity extends AppCompatActivity {
                 break;
         } mailViewModel.getAllMails(token, query);
     }
-
-
-
 
     public void loadMailsByLabel(String userId, String labelId) {
         mailViewModel.getMailsForLabel(token, labelId);

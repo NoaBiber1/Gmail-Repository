@@ -12,7 +12,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.advancedprog.memail.R;
 import com.advancedprog.memail.view.activities.register.EnterNameActivity;
 
-
 public class EnterMailActivity extends AppCompatActivity {
 
    private boolean isValidEmail(CharSequence email) {
@@ -20,17 +19,15 @@ public class EnterMailActivity extends AppCompatActivity {
     }
 
     private EditText emailEditText;
-    private Button createAccountButton;
-    private Button nextButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_entermail);
 
+        Button createAccountButton = findViewById(R.id.createAccountButton);
+        Button nextButton = findViewById(R.id.nextButton);
         this.emailEditText = findViewById(R.id.emailEditText);
-        this.createAccountButton = findViewById(R.id.createAccountButton);
-        this.nextButton = findViewById(R.id.nextButton);
 
          createAccountButton.setOnClickListener(v -> { //Go to register page
             Intent intent = new Intent(EnterMailActivity.this, EnterNameActivity.class);

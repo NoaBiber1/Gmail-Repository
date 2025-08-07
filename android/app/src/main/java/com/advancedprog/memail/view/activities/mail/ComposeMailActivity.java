@@ -1,9 +1,6 @@
 package com.advancedprog.memail.view.activities.mail;
 
-import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
-import android.util.Log;
 import android.widget.ImageButton;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,18 +12,11 @@ import com.advancedprog.memail.viewmodel.MailViewModel;
 import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.model.entity.Mail;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Objects;
 
 public class ComposeMailActivity extends AppCompatActivity {
 
-    private static final int PICK_FILE_REQUEST_CODE = 1001;
-
     private TextInputEditText editTextTo, editTextSubject, editTextBody;
-    private MaterialButton sendButton;
-    private ImageButton btnAttach, btnClose;
-
-    private List<Uri> attachedFiles = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,7 +27,6 @@ public class ComposeMailActivity extends AppCompatActivity {
         String userId = getIntent().getStringExtra("userId");
         long expiresAt = System.currentTimeMillis() + 3600000;
         Token token = new Token(jwtToken, expiresAt);
-        Log.d("TOKEN_DEBUG1", "Token: " + token);
 
         // forward/reply scenario
         String receiver = getIntent().getStringExtra("receiver");
@@ -46,12 +35,13 @@ public class ComposeMailActivity extends AppCompatActivity {
 
         MailViewModel mailViewModel = new ViewModelProvider(this).get(MailViewModel.class);
 
+        MaterialButton sendButton = findViewById(R.id.sendButton);
+        ImageButton btnClose = findViewById(R.id.btnClose);
         editTextTo = findViewById(R.id.editTextTo);
         editTextSubject = findViewById(R.id.editTextSubject);
         editTextBody = findViewById(R.id.editTextBody);
-        sendButton = findViewById(R.id.sendButton);
-        //btnAttach = findViewById(R.id.btnAttach);
-        btnClose = findViewById(R.id.btnClose);
+
+
 
         if (receiver != null) {
             editTextTo.setText(receiver);
@@ -63,54 +53,22 @@ public class ComposeMailActivity extends AppCompatActivity {
             editTextBody.setText(content);
         }
 
-        btnClose.setOnClickListener(v -> {
-           /* String to = editTextTo.getText().toString().trim();
-            String subject = editTextSubject.getText().toString().trim();
-            String body = editTextBody.getText().toString().trim();
-
-            DraftViewModel draftViewModel = new ViewModelProvider(this).get(DraftViewModel.class);
-            Draft draft = new Draft("", subject, body, "", userId, System.currentTimeMillis());
-
-            draftViewModel.createDraft(draft, token);
-            Toast.makeText(this, "Draft saved", Toast.LENGTH_SHORT).show();*/
-            finish();
-        });
-
-       /* btnAttach.setOnClickListener(v -> {
-     //       Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-       //     intent.setType("*///*");
-         //   intent.addCategory(Intent.CATEGORY_OPENABLE);
-          //  startActivityForResult(Intent.createChooser(intent, "Select Attachment"), PICK_FILE_REQUEST_CODE);
-        //});
+        btnClose.setOnClickListener(v -> finish());
 
         sendButton.setOnClickListener(v -> {
-            String to = editTextTo.getText().toString().trim();
-            String subject = editTextSubject.getText().toString().trim();
-            String body = editTextBody.getText().toString().trim();
+            String to = Objects.requireNonNull(editTextTo.getText()).toString().trim();
+            String subject = Objects.requireNonNull(editTextSubject.getText()).toString().trim();
+            String body = Objects.requireNonNull(editTextBody.getText()).toString().trim();
 
             if (to.isEmpty()) {
                 editTextTo.setError("Recipient required");
                 return;
             }
 
-            // TODO: develop one more endPoint to send mail by emails
             Mail mail = new Mail(to, subject, body);
             mailViewModel.sendMail(token, mail);
             Toast.makeText(this, "Mail sent to: " + to, Toast.LENGTH_SHORT).show();
             finish();
         });
-    }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-
-        if (requestCode == PICK_FILE_REQUEST_CODE && resultCode == RESULT_OK && data != null) {
-            Uri fileUri = data.getData();
-            if (fileUri != null) {
-                attachedFiles.add(fileUri);
-                Toast.makeText(this, "File attached: " + fileUri.getLastPathSegment(), Toast.LENGTH_SHORT).show();
-            }
-        }
     }
 }

@@ -9,8 +9,6 @@ import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
-import java.util.Objects;
-
 @Entity
 public class User {
     @PrimaryKey
@@ -36,7 +34,7 @@ public class User {
         if (extras == null) {
             return;
         }
-        this.id = Objects.requireNonNull(extras.getString("id"));
+        this.id = extras.getString("id");
         this.name = extras.getString("name");
         if (extras.getString("surname") != null) {
             this.surname = extras.getString("surname");
@@ -142,7 +140,7 @@ public class User {
         return avatar;
     }
 
-    public void setId(@NonNull String id) {
+    public void setId(String id) {
         this.id = id;
     }
 

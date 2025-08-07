@@ -9,7 +9,7 @@ import android.widget.TextView;
 
 import com.advancedprog.memail.R;
 import com.advancedprog.memail.model.helpers.Date;
-import com.advancedprog.memail.view.adapters.HintAdapter;
+import com.advancedprog.memail.adapters.HintAdapter;
 
 public class DateAndGenActivity extends Activity {
 

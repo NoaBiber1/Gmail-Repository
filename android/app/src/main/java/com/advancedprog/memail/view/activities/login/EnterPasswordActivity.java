@@ -4,7 +4,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 
@@ -20,7 +19,6 @@ import com.advancedprog.memail.viewmodel.TokenViewModel;
 
 public class EnterPasswordActivity extends AppCompatActivity {
     private EditText passwordEditText;
-    private Button nextButton;
     private String email;
     private TokenViewModel tokenViewModel;
 
@@ -31,9 +29,9 @@ public class EnterPasswordActivity extends AppCompatActivity {
 
         tokenViewModel = new ViewModelProvider(this).get(TokenViewModel.class);
 
+        Button nextButton = findViewById(R.id.nextButton);
         this.email = getIntent().getStringExtra("email");  //Get the email from the previous activity
         this.passwordEditText = findViewById(R.id.passwordEditText);
-        this.nextButton = findViewById(R.id.nextButton);
 
         nextButton.setOnClickListener(v -> {
             String password = passwordEditText.getText().toString().trim();
@@ -53,8 +51,6 @@ public class EnterPasswordActivity extends AppCompatActivity {
 
                 Intent mainIntent = new Intent(this, MailListActivity.class);
                 mainIntent.putExtra("token", token);
-                Log.d("Enter Password activity", "token = " + token);
-                Log.d("Enter Password activity", "ownerId = " + token.getOwnerId());
                 mainIntent.putExtra("userId", token.getOwnerId());
                 startActivity(mainIntent);
                 finish();
