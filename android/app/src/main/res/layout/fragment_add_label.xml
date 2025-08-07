@@ -9,7 +9,7 @@
         android:id="@+id/inputLabelName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Label Name" />
+        android:hint="@string/label_name" />
 
     <LinearLayout
         android:orientation="horizontal"
@@ -21,7 +21,7 @@
             android:id="@+id/btnCancel"
             android:layout_width="0dp"
             android:layout_weight="1"
-            android:text="Cancel"
+            android:text="@string/cancel"
             style="@style/blueBtn"
             android:layout_height="wrap_content" />
 
@@ -29,7 +29,7 @@
             android:id="@+id/btnAddLabel"
             android:layout_width="0dp"
             android:layout_weight="1"
-            android:text="Add"
+            android:text="@string/add"
             style="@style/blueBtn"
             android:layout_height="wrap_content" />
     </LinearLayout>
