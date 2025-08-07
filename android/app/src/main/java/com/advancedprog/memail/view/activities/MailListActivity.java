@@ -59,6 +59,11 @@ public class MailListActivity extends AppCompatActivity {
         adapter = new MailListAdapter(this, new ArrayList<>(), q, token, mailViewModel);
         recyclerView.setAdapter(adapter);
 
+        ImageButton refreshButton = findViewById(R.id.buttonRefresh);
+        refreshButton.setOnClickListener(v -> {
+            Log.d("MAIL_REFRESH", "Manual refresh triggered");
+            mailViewModel.getAllMails(token, q);
+        });
 
         // Observe mails
         mailViewModel.getAll().observe(this, mails -> {
