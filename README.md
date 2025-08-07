@@ -38,7 +38,7 @@ To simplify deployment and development, the system supports Docker Compose with 
 - react-app: Frontend UI built with React.
 
 ### Setup
-1. Build and start all services with Docker Compose:
+1. Clone the project and build and start all services with Docker Compose (via VS code):
 
 ```bash
 docker compose up --build
@@ -49,8 +49,7 @@ Navigate to `http://localhost:3000` to access the client application.
 3. Running Android App
 - Clone the project and open the Android module in Android Studio (branch Main)
 -  Make sure the backend is running (Docker Compose in step 1)
-- Click ▶️ Run from the top toolbar in Android Studio.
-
+- Click ▶️ Run from the top toolbar in Android Studio, it might take some time.
 
 ### Ports
 - React App: `http://localhost:3000`
