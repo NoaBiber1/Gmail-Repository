@@ -54,7 +54,7 @@ public class LabelAPI {
         });
     }
 
-    public void getLabelById(String labelId, MutableLiveData<Label> labelData, Token token) {
+    public void getLabelById(int labelId, MutableLiveData<Label> labelData, Token token) {
         Call<Label> call = webServiceAPI.getLabelById(labelId, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override
@@ -78,23 +78,27 @@ public class LabelAPI {
     }
 
     public void createLabel(String name, Token token, LabelCreateCallback callback) {
-        System.out.println("LabelAPI: creating label with name = " + name);
+        Log.i("LabelAPI", "createLabel called with name: " + name);
+        Log.i("LabelAPI", "Token header: " + token.authHeader());
 
         Map<String, String> body = new HashMap<>();
         body.put("name", name);
 
         Call<Label> call = webServiceAPI.createLabel(body, token.authHeader());
+        Log.i("LabelAPI", "Call created, enqueueing...");
+
         call.enqueue(new Callback<Label>() {
             @Override
             public void onResponse(Call<Label> call, Response<Label> response) {
+                Log.i("LabelAPI", "onResponse called, success=" + response.isSuccessful());
                 if (!response.isSuccessful() || response.body() == null) {
-                    System.out.println("Label creation failed: " + response.message());
+                    Log.e("LabelAPI", "Label creation failed: " + response.message());
                     callback.onComplete(false);
                     return;
                 }
                 executor.execute(() -> {
                     dao.insert(response.body());
-                    System.out.println("Label created and inserted in DB: " + response.body().getName());
+                    Log.i("LabelAPI", "Label created: " + response.body().getName());
                     new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> callback.onComplete(true));
                 });
             }
@@ -107,7 +111,8 @@ public class LabelAPI {
         });
     }
 
-    public void updateLabel(String labelId, Label label, String userId, Token token) {
+
+    public void updateLabel(int labelId, Label label, String userId, Token token) {
         Call<Label> call = webServiceAPI.updateLabel(labelId, label, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override
@@ -126,7 +131,7 @@ public class LabelAPI {
         });
     }
 
-    public void deleteLabel(String labelId, String userId, Token token) {
+    public void deleteLabel(int labelId, int userId, Token token) {
         Call<Void> call = webServiceAPI.deleteLabel(labelId, token.authHeader());
         call.enqueue(new Callback<>() {
             @Override

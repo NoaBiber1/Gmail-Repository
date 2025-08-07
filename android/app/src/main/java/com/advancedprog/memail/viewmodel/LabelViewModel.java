@@ -1,5 +1,7 @@
 package com.advancedprog.memail.viewmodel;
 
+import android.util.Log;
+
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
@@ -19,6 +21,8 @@ public class LabelViewModel extends ViewModel {
     }
 
     public LiveData<List<Label>> getLabels(String userId) {
+        Log.d("LabelViewModel", "getAll called with userId: " + userId);
+
         return repository.getAll(userId);
     }
 
@@ -26,7 +30,7 @@ public class LabelViewModel extends ViewModel {
         repository.getAllLabels(userId, token);
     }
 
-    public void getLabelById(String labelId, MutableLiveData<Label> labelData, Token token) {
+    public void getLabelById(int labelId, MutableLiveData<Label> labelData, Token token) {
         repository.getLabelById(labelId, labelData, token);
     }
 
@@ -34,11 +38,11 @@ public class LabelViewModel extends ViewModel {
         repository.createLabel(name, token, callback);
     }
 
-    public void updateLabel(String labelId, Label label, String userId, Token token) {
+    public void updateLabel(int labelId, Label label, String userId, Token token) {
         repository.updateLabel(labelId, label, userId, token);
     }
 
-    public void deleteLabel(String labelId, String userId, Token token) {
+    public void deleteLabel(int labelId, int userId, Token token) {
         repository.deleteLabel(labelId, userId, token);
     }
 

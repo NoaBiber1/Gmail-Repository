@@ -37,12 +37,13 @@ public class ComposeMailActivity extends AppCompatActivity {
         setContentView(R.layout.activity_compose_mail);
 
         Token jwtToken = (Token) getIntent().getSerializableExtra("token");
-        String userId = getIntent().getStringExtra("userId");
+        int userId = getIntent().getIntExtra("userId", -1);
         long expiresAt = System.currentTimeMillis() + 3600000;
         Token token = new Token(jwtToken, expiresAt);
         Log.d("TOKEN_DEBUG1", "Token: " + token);
 
-        // forward/reply scenario
+
+        //forward/reply scenario
         String receiver = getIntent().getStringExtra("receiver");
         String title = getIntent().getStringExtra("title");
         String content = getIntent().getStringExtra("content");
@@ -53,38 +54,51 @@ public class ComposeMailActivity extends AppCompatActivity {
         editTextSubject = findViewById(R.id.editTextSubject);
         editTextBody = findViewById(R.id.editTextBody);
         sendButton = findViewById(R.id.sendButton);
-        btnAttach = findViewById(R.id.btnAttach);
+        //btnAttach = findViewById(R.id.btnAttach);
         btnClose = findViewById(R.id.btnClose);
 
-        if (receiver != null) {
+        if(receiver != null) {
             editTextTo.setText(receiver);
         }
-        if (title != null) {
+        if(title != null) {
             editTextSubject.setText(title);
         }
-        if (content != null) {
+        if(content != null) {
             editTextBody.setText(content);
         }
 
         btnClose.setOnClickListener(v -> {
-            String to = editTextTo.getText().toString().trim();
+                new androidx.appcompat.app.AlertDialog.Builder(this)
+                        .setTitle("Discard Email?")
+                        .setMessage("Are you sure you want to discard this email?")
+                        .setPositiveButton("Yes", (dialog, which) -> {
+                            // Return to the previous screen (e.g., main inbox)
+                            finish();
+                        })
+                        .setNegativeButton("No", (dialog, which) -> {
+                            dialog.dismiss(); // Just close the popup and stay
+                        })
+                        .show();
+
+
+        /*    String to = editTextTo.getText().toString().trim();
             String subject = editTextSubject.getText().toString().trim();
             String body = editTextBody.getText().toString().trim();
 
             DraftViewModel draftViewModel = new ViewModelProvider(this).get(DraftViewModel.class);
-            Draft draft = new Draft("", subject, body, "", userId, System.currentTimeMillis());
+            Draft draft = new Draft(0, subject, body, to, userId, System.currentTimeMillis());
 
             draftViewModel.createDraft(draft, token);
             Toast.makeText(this, "Draft saved", Toast.LENGTH_SHORT).show();
-            finish();
+            finish();*/
         });
 
-        btnAttach.setOnClickListener(v -> {
-            Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-            intent.setType("*/*");
-            intent.addCategory(Intent.CATEGORY_OPENABLE);
-            startActivityForResult(Intent.createChooser(intent, "Select Attachment"), PICK_FILE_REQUEST_CODE);
-        });
+        //btnAttach.setOnClickListener(v -> {
+        //    Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+          //  intent.setType("*/*");
+           // intent.addCategory(Intent.CATEGORY_OPENABLE);
+           // startActivityForResult(Intent.createChooser(intent, "Select Attachment"), PICK_FILE_REQUEST_CODE);
+        //});
 
         sendButton.setOnClickListener(v -> {
             String to = editTextTo.getText().toString().trim();
@@ -96,8 +110,9 @@ public class ComposeMailActivity extends AppCompatActivity {
                 return;
             }
 
-            // TODO: develop one more endPoint to send mail by emails
-            Mail mail = new Mail(to, subject, body);
+
+            //TODO: develop one more endPoint to send mail by emails
+            Mail mail = new Mail(to,subject,body);
             mailViewModel.sendMail(token, mail);
             Toast.makeText(this, "Mail sent to: " + to, Toast.LENGTH_SHORT).show();
             finish();

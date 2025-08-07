@@ -10,6 +10,7 @@ import com.advancedprog.memail.model.entity.Label;
 import com.advancedprog.memail.model.entity.Token;
 
 import java.util.List;
+import android.util.Log;
 
 public class LabelRepository {
     private final LabelDao dao;
@@ -22,14 +23,15 @@ public class LabelRepository {
     }
 
     public LiveData<List<Label>> getAll(String userId){
-        return dao.getAllLabels(userId);
+        Log.d("LabelRepository", "getAll called with userId: " + userId);
+        return dao.getAllLabels();
     }
 
     public void getAllLabels(String userId, Token token) {
         api.getAllLabels(userId, token);
     }
 
-    public void getLabelById(String labelId, MutableLiveData<Label> labelData, Token token) {
+    public void getLabelById(int labelId, MutableLiveData<Label> labelData, Token token) {
         api.getLabelById(labelId, labelData, token);
     }
 
@@ -37,11 +39,11 @@ public class LabelRepository {
         api.createLabel(name, token, callback);
     }
 
-    public void updateLabel(String labelId, Label label, String userId, Token token) {
+    public void updateLabel(int labelId, Label label, String userId, Token token) {
         api.updateLabel(labelId, label, userId, token);
     }
 
-    public void deleteLabel(String labelId, String userId, Token token) {
+    public void deleteLabel(int labelId, int userId, Token token) {
         api.deleteLabel(labelId, userId, token);
     }
 }
