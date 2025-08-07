@@ -70,7 +70,10 @@ public class MailListActivity extends AppCompatActivity {
                     ids.add(mail.getId());
                 }
                 mailViewModel.findEnhancedList(tokens, ids);
-                mailViewModel.getAllEnhanced().observe(this, enhMails -> adapter.setMails(enhMails));
+                mailViewModel.getAllEnhanced().observe(this, enhMails -> {
+                    enhMails.sort((a, b) -> b.getTime().compareTo(a.getTime()));
+                    adapter.setMails(enhMails);
+                });
             }
         });
 
