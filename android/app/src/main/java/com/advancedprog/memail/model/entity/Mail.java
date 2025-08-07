@@ -36,7 +36,7 @@ public class Mail implements Serializable {
     private String label;
 
     private String draftId;
-    public Mail(String id, String sender, String receiver, String title, String content, Date time,
+    public Mail(@NonNull String id, String sender, String receiver, String title, String content, Date time,
                 String folder, boolean isRead, boolean isFavorite, boolean isSpam, String label,
                 String draftId) {
         this.id = id;
@@ -132,6 +132,7 @@ public class Mail implements Serializable {
         this.draftId = mail.getDraftId();
     }
 
+    @NonNull
     public String getId() {
         return id;
     }

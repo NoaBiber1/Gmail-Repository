@@ -15,7 +15,7 @@ public class Draft {
     private final String sender;
     private long time;
 
-    public Draft(String id, String title, String content, String receiver, String sender, long time) {
+    public Draft(@NonNull String id, String title, String content, String receiver, String sender, long time) {
         this.id = id;
         this.title = title;
         this.content = content;
@@ -24,6 +24,7 @@ public class Draft {
         this.time = time;
     }
 
+    @NonNull
     public String getId() {
         return id;
     }
