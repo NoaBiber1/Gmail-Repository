@@ -1,5 +1,5 @@
 ### Setup
-1. Build and start all services with Docker Compose:
+1. Clone the project and build and start all services with Docker Compose (via VS code):
 
 ```bash
 docker compose up --build
