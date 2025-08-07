@@ -122,7 +122,9 @@ By clicking the 3-dots located at the top-right corner of the mail window, you c
 * Detach a label from an email, removing its association with that category.
 
 #### Search For A Mail:
-<img width="247" height="122" alt="image" src="https://github.com/user-attachments/assets/f19764ad-7061-4580-94a6-51ee73c3d67c" />
+<img width="227" height="464" alt="image" src="https://github.com/user-attachments/assets/509d22c4-8b58-4e19-83c2-1a5ee45f279f" />
+<img width="222" height="464" alt="image" src="https://github.com/user-attachments/assets/609b4b42-4b5d-4ff0-aad0-63825cfbb55d" />
 
 Allows searching for emails based on content and subject.
 You can also use advanced-search by clicking the filtering button.
+
