@@ -17,6 +17,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.advancedprog.memail.R;
+import com.advancedprog.memail.model.entity.EnhancedMail;
 import com.advancedprog.memail.model.entity.Mail;
 import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.view.MailWindowActivity;
@@ -28,12 +29,12 @@ import java.util.List;
 public class MailListAdapter extends RecyclerView.Adapter<MailListAdapter.MailViewHolder> {
 
     private Context context;
-    private List<Mail> mails;
+    private List<EnhancedMail> mails;
     private Mail query;
     private final Token token;
     private MailViewModel mvm;
 
-    public MailListAdapter(Context context, List<Mail> mails, Mail query, Token token, MailViewModel mvm) {
+    public MailListAdapter(Context context, List<EnhancedMail> mails, Mail query, Token token, MailViewModel mvm) {
         this.context = context;
         this.mails = mails;
         this.query = query;
@@ -51,14 +52,14 @@ public class MailListAdapter extends RecyclerView.Adapter<MailListAdapter.MailVi
 
     @Override
     public void onBindViewHolder(@NonNull MailViewHolder holder, int position) {
-        Mail mail = mails.get(position);
+        EnhancedMail mail = mails.get(position);
         holder.itemView.setOnClickListener(v -> {
             Intent i = new Intent(context, MailWindowActivity.class);
             i.putExtra("token", token);
-            i.putExtra("id", mail.getId());
+            i.putExtra("mail", mail);
             startActivity(context, i, null);
         });
-        holder.senderName.setText(String.valueOf(mail.getSender()));
+        holder.senderName.setText(mail.getSenderName());
         SimpleDateFormat sdf = new SimpleDateFormat("HH:mm", Locale.getDefault());
         holder.mailTime.setText(sdf.format(mail.getTime()));
         holder.mailTitle.setText(mail.getTitle());
@@ -115,7 +116,7 @@ public class MailListAdapter extends RecyclerView.Adapter<MailListAdapter.MailVi
         }
     }
 
-    public void setMails(List<Mail> newMails) {
+    public void setMails(List<EnhancedMail> newMails) {
         this.mails = newMails;
         notifyDataSetChanged();
     }

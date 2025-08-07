@@ -14,11 +14,13 @@ public class MailViewModel extends ViewModel {
     MailRepository mailRepository;
     LiveData<List<Mail>> mailData;
     LiveData<EnhancedMail> enhancedMailData;
+    LiveData<List<EnhancedMail>> enhMails;
 
     public MailViewModel() {
         mailRepository = new MailRepository();
         mailData = mailRepository.getAll();
         enhancedMailData = mailRepository.getEnhanced();
+        enhMails = mailRepository.getAllEnhanced();
     }
 
     public LiveData<List<Mail>> getAll() {
@@ -27,6 +29,10 @@ public class MailViewModel extends ViewModel {
 
     public LiveData<EnhancedMail> getEnhanced() {
         return enhancedMailData;
+    }
+
+    public LiveData<List<EnhancedMail>> getAllEnhanced() {
+        return this.enhMails;
     }
 
     public void sendMail(Token token, Mail mail) {
@@ -79,5 +85,9 @@ public class MailViewModel extends ViewModel {
 
     public void unmarkAsFavorite(Token token, String id) {
         mailRepository.unmarkAsFavorite(token, id);
+    }
+
+    public void findEnhancedList(List<Token> tokens, List<String> ids) {
+        mailRepository.findEnhancedList(tokens, ids);
     }
 }

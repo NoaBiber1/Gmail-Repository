@@ -23,7 +23,7 @@ public class MailWindowActivity extends AppCompatActivity {
     private final MailViewModel mvm = new MailViewModel();
     private final LabelViewModel lvm = new LabelViewModel();
     private Token token;
-    private String id;
+    private EnhancedMail mail;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,21 +31,18 @@ public class MailWindowActivity extends AppCompatActivity {
         setContentView(R.layout.activity_mail_window);
 
         token = (Token) getIntent().getSerializableExtra("token");
-        id = getIntent().getStringExtra("id");
-        mvm.getMailById(token, id);
+        mail = (EnhancedMail) getIntent().getSerializableExtra("mail");
         TextView subject = findViewById(R.id.subject);
         TextView sender = findViewById(R.id.sender);
         TextView date = findViewById(R.id.date);
         TextView body = findViewById(R.id.body);
 
-        mvm.getEnhanced().observe(this, mail -> {
-            lvm.getAllLabels(mail.getReceiver(), token);
-            subject.setText(mail.getTitle());
-            sender.setText(mail.getSender());
-            date.setText(mail.getTime().toString());
-            body.setText(mail.getContent());
-            setBtnsOnClick();
-        });
+        lvm.getAllLabels(mail.getReceiver(), token);
+        subject.setText(mail.getTitle());
+        sender.setText(mail.getSenderName());
+        date.setText(mail.getTime().toString());
+        body.setText(mail.getContent());
+        setBtnsOnClick();
     }
 
     private void setBtnsOnClick() {
@@ -99,7 +96,7 @@ public class MailWindowActivity extends AppCompatActivity {
         markAsFavorite(favorite);
         //deletes the mail and ends the activity
         delete.setOnClickListener(v -> {
-            mvm.deleteMail(token, id);
+            mvm.deleteMail(token, mail.getId());
             finish();
         });
         if(mail == null) {
@@ -134,12 +131,12 @@ public class MailWindowActivity extends AppCompatActivity {
             if(mail.getIsFavorite()) {
                 favoriteBtn.setOnClickListener(v -> {
                     favoriteBtn.setImageResource(R.drawable.baseline_unfavorite_24);
-                    mvm.unmarkAsFavorite(token, id);
+                    mvm.unmarkAsFavorite(token, mail.getId());
                 });
             } else {
                 favoriteBtn.setOnClickListener(v -> {
                     favoriteBtn.setImageResource(R.drawable.baseline_favorite_24);
-                    mvm.markAsFavorite(token, id);
+                    mvm.markAsFavorite(token, mail.getId());
                 });
             }
         });
@@ -148,9 +145,9 @@ public class MailWindowActivity extends AppCompatActivity {
     private void markAsSpam(ImageButton spamBtn) {
         mvm.getEnhanced().observe(this, mail -> {
             if (mail.getIsSpam()) {
-                spamBtn.setOnClickListener(v -> mvm.unmarkAsSpam(token, id));
+                spamBtn.setOnClickListener(v -> mvm.unmarkAsSpam(token, mail.getId()));
             } else {
-                spamBtn.setOnClickListener(v -> mvm.markAsSpam(token, id));
+                spamBtn.setOnClickListener(v -> mvm.markAsSpam(token, mail.getId()));
             }
         });
     }
