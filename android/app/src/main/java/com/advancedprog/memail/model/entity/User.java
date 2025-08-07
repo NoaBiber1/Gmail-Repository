@@ -25,14 +25,18 @@ public class User {
     private String confirmPassword;
     private String avatar = "temp";
 
+    public User() {
+    }
+
+    @Ignore
     public User(Intent intent) {
         Bundle extras = intent.getExtras();
-        if(extras == null) {
+        if (extras == null) {
             return;
         }
         this.id = extras.getString("id");
         this.name = extras.getString("name");
-        if(extras.getString("surname") != null) {
+        if (extras.getString("surname") != null) {
             this.surname = extras.getString("surname");
         }
         this.gender = extras.getString("gender");
@@ -42,8 +46,21 @@ public class User {
         this.username = extras.getString("username");
         this.password = extras.getString("password");
         this.confirmPassword = extras.getString("password");
+
+        Log.d("RegisterDebug",
+                "name=" + name +
+                        ", surname=" + surname +
+                        ", gender=" + gender +
+                        ", day=" + day +
+                        ", month=" + month +
+                        ", year=" + year +
+                        ", username=" + username +
+                        ", password=" + password +
+                        ", confirmPassword=" + confirmPassword +
+                        ", avatar =" + avatar);
     }
 
+    @Ignore
     public User(
             @NonNull String id,
             String name,
@@ -119,8 +136,51 @@ public class User {
         return confirmPassword;
     }
 
-    public  String getAvatar() {
+    public String getAvatar() {
         return avatar;
     }
-}
 
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setSurname(String surname) {
+        this.surname = surname;
+    }
+
+    public void setGender(String gender) {
+        this.gender = gender;
+    }
+
+    public void setDay(int day) {
+        this.day = day;
+    }
+
+    public void setMonth(int month) {
+        this.month = month;
+    }
+
+    public void setYear(int year) {
+        this.year = year;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public void setConfirmPassword(String confirmPassword) {
+        this.confirmPassword = confirmPassword;
+    }
+
+    public void setAvatar(String avatar) {
+        this.avatar = avatar;
+    }
+}
