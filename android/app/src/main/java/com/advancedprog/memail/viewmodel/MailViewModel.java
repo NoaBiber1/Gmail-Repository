@@ -83,4 +83,13 @@ public class MailViewModel extends ViewModel {
     public void unmarkAsFavorite(Token token, String id) {
         mailRepository.unmarkAsFavorite(token, id);
     }
+
+    public void getMailsByFolder(Token token, String folder) {
+        mailRepository.getMailsByFolder(token, folder);
+    }
+
+    public void getFavoriteMails(Token token) {
+        mailRepository.getFavoriteMails(token);
+    }
+
 }
