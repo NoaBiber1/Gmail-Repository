@@ -415,4 +415,72 @@ public class MailAPI {
             }
         });
     }
+
+    public void getMailsByLabel(Token token, String labelId) {
+        Mail queryMail = new Mail();
+        queryMail.setLabel(labelId);
+        getMailsForLabel(token, queryMail);
+    }
+    public void getMailsByFolder(Token token, String folder) {
+        Call<List<Mail>> call = webServiceAPI.getAllMails(
+                token.authHeader(),
+                folder,
+                null,  // isSpam
+                null,  // isFavorite
+                null,  // sender
+                null   // label
+        );
+        call.enqueue(new Callback<>() {
+            @Override
+            public void onResponse(@NonNull Call<List<Mail>> call, @NonNull Response<List<Mail>> response) {
+                if (!response.isSuccessful()) {
+                    Log.e("MailAPI", "Failed to get mails by folder: " + response.message());
+                    return;
+                }
+                executor.execute(() -> {
+                    List<Mail> mails = response.body() != null ? response.body() : new ArrayList<>();
+                    mailDao.clear();
+                    mailDao.insert(mails);
+                    mailData.postValue(mails);
+                });
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<List<Mail>> call, @NonNull Throwable t) {
+                Log.e("MailAPI", "Failed to get mails by folder: " + t.getMessage());
+            }
+        });
+    }
+
+    public void getFavoriteMails(Token token) {
+        Call<List<Mail>> call = webServiceAPI.getAllMails(
+                token.authHeader(),
+                null,       // folder
+                null,       // isSpam
+                true,       // isFavorite
+                null,       // sender
+                null        // label
+        );
+        call.enqueue(new Callback<>() {
+            @Override
+            public void onResponse(@NonNull Call<List<Mail>> call, @NonNull Response<List<Mail>> response) {
+                if (!response.isSuccessful()) {
+                    Log.e("MailAPI", "Failed to get favorite mails: " + response.message());
+                    return;
+                }
+                executor.execute(() -> {
+                    List<Mail> mails = response.body() != null ? response.body() : new ArrayList<>();
+                    mailDao.clear();
+                    mailDao.insert(mails);
+                    mailData.postValue(mails);
+                });
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<List<Mail>> call, @NonNull Throwable t) {
+                Log.e("MailAPI", "Failed to get favorite mails: " + t.getMessage());
+            }
+        });
+    }
+
 }

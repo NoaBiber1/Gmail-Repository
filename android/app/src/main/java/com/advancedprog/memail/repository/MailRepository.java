@@ -92,6 +92,17 @@ public class MailRepository {
         mailApi.unmarkAsFavorite(token, id);
     }
 
+    public void getMailsByLabel(Token token, String labelId) {
+        mailApi.getMailsByLabel(token, labelId);
+    }
+    public void getMailsByFolder(Token token, String folder) {
+        mailApi.getMailsByFolder(token, folder);
+    }
+
+    public void getFavoriteMails(Token token) {
+        mailApi.getFavoriteMails(token);
+    }
+
     public void findEnhancedList(List<Token> tokens, List<String> ids) {
         enhMails.postValue(new ArrayList<>());
         for(int i = 0; i < ids.size(); i++) {
