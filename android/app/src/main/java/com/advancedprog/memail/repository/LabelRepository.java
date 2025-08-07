@@ -46,4 +46,8 @@ public class LabelRepository {
     public void deleteLabel(String labelId, String userId, Token token) {
         api.deleteLabel(labelId, userId, token);
     }
+
+    public void addLabelToMail(String mailId, String labelId, String token) {
+        api.addLabelToMail(mailId, labelId, token);
+    }
 }

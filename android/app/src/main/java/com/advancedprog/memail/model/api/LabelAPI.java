@@ -2,13 +2,17 @@ package com.advancedprog.memail.model.api;
 
 import android.util.Log;
 
+import androidx.annotation.NonNull;
 import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.advancedprog.memail.MeMailApplication;
 import com.advancedprog.memail.model.dao.LabelDao;
 import com.advancedprog.memail.model.entity.Label;
+import com.advancedprog.memail.model.entity.Mail;
 import com.advancedprog.memail.model.entity.Token;
 import com.advancedprog.memail.model.route.LabelRoute;
+import com.advancedprog.memail.viewmodel.MailViewModel;
 
 import java.util.HashMap;
 import java.util.List;
@@ -19,6 +23,9 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 import retrofit2.Retrofit;
+import retrofit2.http.Body;
+import retrofit2.http.Header;
+
 import java.util.concurrent.Executors;
 
 public class LabelAPI {
@@ -154,6 +161,23 @@ public class LabelAPI {
             @Override
             public void onFailure(Call<Void> call, Throwable t) {
                 System.out.println(t.getMessage());
+            }
+        });
+    }
+
+    public void addLabelToMail(String mailId, String labelId, String token) {
+        Call<Void> call = webServiceAPI.addLabelToMail(mailId, labelId, token);
+        call.enqueue(new Callback<>() {
+            @Override
+            public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> response) {
+                if(!response.isSuccessful()) {
+                    Log.e("Label", "Error: Couldn't add label to mail. " + response.message());
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
+                Log.e("Label", "Error: Couldn't add label to mail. " + t.getMessage());
             }
         });
     }

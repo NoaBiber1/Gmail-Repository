@@ -137,7 +137,7 @@ public class MailWindowActivity extends AppCompatActivity {
 
                 menu.setOnMenuItemClickListener(item -> {
                     Label chosenLabel = labels.get(item.getItemId());
-                    lvm.updateLabel(chosenLabel.getId(), chosenLabel, mail.getReceiver(), token);
+                    lvm.addLabelToMail(mail.getId(), chosenLabel.getId(), token.authHeader());
                     return true;
                 });
 
